@@ -1127,7 +1127,7 @@
 
   function collectParts(){
     var parts = [];
-    document.querySelectorAll(".part-row").forEach(function(row){
+    document.querySelectorAll("#partsList .part-row").forEach(function(row){
       var name = row.querySelector(".part-name").value.trim();
       var qty = num(row.querySelector(".part-qty").value) || 1;
       var value = num(row.querySelector(".part-value").value);
