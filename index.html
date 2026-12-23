@@ -292,6 +292,167 @@
     .doc-toolbar{display:none !important}
     #printDoc{border:none;border-radius:0;padding:6mm}
   }
+
+  /* ================= INTERFACE ANDROID ================= */
+  body{
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(232,106,23,.38), transparent 60%),
+      radial-gradient(800px 600px at -10% 30%, rgba(20,140,160,.45), transparent 60%),
+      linear-gradient(160deg,#0b1e33 0%,#0d2b3d 45%,#123a2e 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .wrap{max-width:1020px;padding:16px 16px 30px}
+  .topbar{
+    background:transparent;border:none;box-shadow:none;color:#fff;padding:6px 2px 2px;
+  }
+  .brand .mark{background:linear-gradient(145deg,#ff8a2a,#e85d04);border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .brand img{border:none;background:#fff;border-radius:16px}
+  .brand h1{color:#fff;font-size:1.25rem}
+  .brand p{color:rgba(255,255,255,.78)}
+  .save-status{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#b9f4d8;backdrop-filter:blur(8px)}
+  .save-status.saving{color:#ffe1a8;border-color:rgba(255,225,168,.5)}
+  .gear-btn{
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s;
+  }
+  .gear-btn svg{width:27px;height:27px}
+  .gear-btn:hover{background:rgba(255,255,255,.28);transform:rotate(40deg) scale(1.06)}
+  .gear-btn:active{transform:rotate(40deg) scale(.92)}
+  section.panel{border-radius:26px;border:none;padding:22px}
+  /* tela inicial */
+  #tab-inicio{background:transparent;border:none;box-shadow:none;padding:8px 0 0;color:#fff}
+  .home-widget{
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:28px;
+    padding:20px 22px;backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.30);
+    display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+    animation:homeIn .55s cubic-bezier(.22,1,.36,1) both;
+  }
+  .home-clock{font-size:2.6rem;font-weight:300;line-height:1;letter-spacing:-.02em}
+  .home-date{color:rgba(255,255,255,.85);margin-top:6px;font-size:.98rem;text-transform:capitalize}
+  .home-summary{display:flex;gap:10px;flex-wrap:wrap}
+  .home-chip{
+    background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.22);border-radius:18px;
+    padding:10px 14px;min-width:104px;text-align:center;
+  }
+  .home-chip b{display:block;font-size:1.18rem;line-height:1.15}
+  .home-chip span{font-size:.78rem;color:rgba(255,255,255,.82)}
+  .app-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 12px;
+    margin:34px auto 6px;max-width:680px;
+  }
+  .app-icon{
+    background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:9px;
+    padding:4px 2px;font-weight:600;font-size:.92rem;text-shadow:0 1px 6px rgba(0,0,0,.55);
+    animation:iconPop .5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .app-icon:nth-child(1){animation-delay:.05s}.app-icon:nth-child(2){animation-delay:.11s}
+  .app-icon:nth-child(3){animation-delay:.17s}.app-icon:nth-child(4){animation-delay:.23s}
+  .app-icon:nth-child(5){animation-delay:.29s}.app-icon:nth-child(6){animation-delay:.35s}
+  .app-icon:nth-child(7){animation-delay:.41s}.app-icon:nth-child(8){animation-delay:.47s}
+  .app-tile{
+    position:relative;width:74px;height:74px;border-radius:22px;display:grid;place-items:center;color:#fff;
+    box-shadow:0 12px 24px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .28s cubic-bezier(.34,1.8,.64,1),box-shadow .28s;
+  }
+  .app-tile svg{width:36px;height:36px}
+  .app-icon:hover .app-tile,.app-icon:focus-visible .app-tile{transform:translateY(-6px) scale(1.09) rotate(-2deg);box-shadow:0 20px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.5)}
+  .app-icon:active .app-tile{transform:scale(.88)}
+  .tile-bancada{background:linear-gradient(145deg,#ff9a3d,#e85d04)}
+  .tile-os{background:linear-gradient(145deg,#34c759,#12805c)}
+  .tile-clientes{background:linear-gradient(145deg,#4da3ff,#1f6fd6)}
+  .tile-produtos{background:linear-gradient(145deg,#b06ee8,#7c3aed)}
+  .tile-vendas{background:linear-gradient(145deg,#ffd60a,#f59e0b);color:#5b4300}
+  .tile-relatorios{background:linear-gradient(145deg,#2dd4bf,#0e7490)}
+  .tile-config{background:linear-gradient(145deg,#9aa7b4,#4b5a6a)}
+  .tile-whats{background:linear-gradient(145deg,#3ddc84,#128c4a)}
+  .app-badge{
+    position:absolute;top:-7px;right:-7px;min-width:25px;height:25px;padding:0 6px;border-radius:999px;
+    background:#ff3b30;color:#fff;font-size:.8rem;font-weight:800;display:grid;place-items:center;
+    border:2.5px solid rgba(13,43,61,.9);box-shadow:0 4px 10px rgba(0,0,0,.35);
+  }
+  .app-badge[hidden]{display:none}
+  @keyframes iconPop{from{opacity:0;transform:translateY(22px) scale(.7)}to{opacity:1;transform:none}}
+  @keyframes homeIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  @keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+  section.panel:not([hidden]){animation:panelIn .38s cubic-bezier(.22,1,.36,1) both}
+  #tab-inicio:not([hidden]){animation:none}
+  /* dock inferior estilo Android */
+  .dock{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:60;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;gap:4px;align-items:flex-end;
+    background:rgba(16,28,40,.72);border:1px solid rgba(255,255,255,.28);border-radius:30px;
+    padding:9px 12px;backdrop-filter:blur(16px);box-shadow:0 18px 42px rgba(0,0,0,.45);
+    max-width:calc(100vw - 16px);
+  }
+  .dock .tab{
+    border:none;background:transparent;color:rgba(255,255,255,.86);border-radius:20px;
+    padding:7px 12px 5px;font-weight:650;font-size:.72rem;min-height:0;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    transition:transform .25s cubic-bezier(.34,1.8,.64,1),background .2s,color .2s;
+  }
+  .dock .tab svg{width:25px;height:25px}
+  .dock .tab:hover{transform:translateY(-4px)}
+  .dock .tab:active{transform:scale(.9)}
+  .dock .tab[aria-selected="true"]{background:rgba(255,255,255,.92);color:#12303f}
+  .dock .tab.dock-new{
+    background:linear-gradient(145deg,#ff9a3d,#e85d04);color:#fff;border-radius:22px;
+    padding:12px 16px 8px;margin-top:-26px;box-shadow:0 14px 28px rgba(232,93,4,.5);
+  }
+  .dock .tab.dock-new svg{width:28px;height:28px}
+  .dock .tab.dock-new[aria-selected="true"]{background:linear-gradient(145deg,#ffb067,#f06a08);color:#fff}
+  /* configurações */
+  .config-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
+  .config-item{
+    display:flex;gap:13px;align-items:center;text-align:left;width:100%;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:18px;padding:14px 16px;
+    transition:transform .22s cubic-bezier(.34,1.6,.64,1),border-color .2s;
+  }
+  .config-item:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .config-item:active{transform:scale(.98)}
+  .config-item .ci-tile{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;color:#fff}
+  .config-item .ci-tile svg{width:23px;height:23px}
+  .config-item b{display:block}
+  .config-item span{color:var(--muted);font-size:.87rem;line-height:1.35}
+  /* senha padrão (desenho) */
+  .pattern-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:4px}
+  .pattern-pad{
+    display:grid;grid-template-columns:repeat(3,58px);gap:10px;padding:14px;
+    background:#0d2233;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+  }
+  .pattern-dot{
+    width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:1rem;min-height:0;
+    transition:transform .2s cubic-bezier(.34,1.8,.64,1),background .2s,border-color .2s;
+  }
+  .pattern-dot:hover{transform:scale(1.1)}
+  .pattern-dot:active{transform:scale(.9)}
+  .pattern-dot.on{background:var(--accent);border-color:#ffb067;transform:scale(1.08);box-shadow:0 0 0 6px rgba(232,106,23,.28)}
+  .pattern-info{color:var(--muted);font-size:.93rem;line-height:1.55;max-width:320px}
+  .pattern-info b{color:var(--ink)}
+  .service-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px}
+  @media (max-width:640px){
+    .app-grid{gap:22px 4px;margin-top:28px}
+    .app-tile{width:62px;height:62px;border-radius:19px}
+    .app-tile svg{width:31px;height:31px}
+    .app-icon{font-size:.82rem}
+    .home-clock{font-size:2.1rem}
+    .home-chip{min-width:88px;padding:8px 10px}
+    .config-menu{grid-template-columns:1fr}
+    .service-row{grid-template-columns:1fr}
+    .dock{gap:1px;padding:8px 7px;border-radius:26px}
+    .dock .tab{padding:6px 8px 4px;font-size:.66rem}
+    .dock .tab.dock-new{padding:10px 13px 7px}
+    section.panel{padding:18px 14px;border-radius:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .app-icon,.home-widget,section.panel:not([hidden]){animation:none}
+    .app-tile,.dock .tab,.gear-btn,.config-item,.pattern-dot{transition:none}
+  }
+
 </style>
 </head>
 <body>
@@ -299,9 +460,7 @@
   <header class="topbar">
     <div class="brand">
       <img id="brandLogo" alt="Logo da empresa" hidden />
-      <div class="mark" id="brandMark" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
-      </div>
+      <div class="mark" id="brandMark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
       <div>
         <h1 id="companyTitle">Assistência Técnica</h1>
         <p id="companySub">Celulares · Notebooks · Impressoras</p>
@@ -309,26 +468,44 @@
     </div>
     <div class="top-actions">
       <span class="save-status" id="saveStatus">Salvo automaticamente</span>
-      <button class="btn" id="btnDownloadTop" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
-        Baixar cópia do app
-      </button>
-      <button class="btn primary" id="btnNewTop" type="button">+ Nova OS</button>
+      <button class="gear-btn" id="btnConfigTop" type="button" data-go="empresa" aria-label="Configurações" title="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Áreas do sistema">
-    <button class="tab" role="tab" data-tab="bancada" aria-selected="true" type="button">Bancada</button>
-    <button class="tab" role="tab" data-tab="os" aria-selected="false" type="button" id="tabOsLabel">Nova OS</button>
-    <button class="tab" role="tab" data-tab="clientes" aria-selected="false" type="button">Clientes</button>
-    <button class="tab" role="tab" data-tab="produtos" aria-selected="false" type="button">Produtos</button>
-    <button class="tab" role="tab" data-tab="vendas" aria-selected="false" type="button">Vendas</button>
-    <button class="tab" role="tab" data-tab="relatorios" aria-selected="false" type="button">Relatórios</button>
-    <button class="tab" role="tab" data-tab="empresa" aria-selected="false" type="button">Empresa &amp; Garantia</button>
+  <!-- ================= TELA INICIAL (ANDROID) ================= -->
+  <section class="panel" id="tab-inicio" role="tabpanel">
+    <div class="home-widget">
+      <div>
+        <div class="home-clock" id="homeClock">--:--</div>
+        <div class="home-date" id="homeDate"></div>
+      </div>
+      <div class="home-summary">
+        <div class="home-chip"><b id="homeOpen">0</b><span>OS na bancada</span></div>
+        <div class="home-chip"><b id="homeReady">0</b><span>prontas p/ retirada</span></div>
+        <div class="home-chip"><b id="homeReceive">R$ 0,00</b><span>a receber</span></div>
+      </div>
+    </div>
+    <div class="app-grid">
+      <button class="app-icon" type="button" data-go="bancada"><span class="app-tile tile-bancada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg><span class="app-badge" id="badgeBancada" hidden>0</span></span>Bancada</button>
+      <button class="app-icon" type="button" data-go="os"><span class="app-tile tile-os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Nova OS</button>
+      <button class="app-icon" type="button" data-go="clientes"><span class="app-tile tile-clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.4 15.4c1.4.7 2.3 2.2 2.6 4.6"/></svg><span class="app-badge" id="badgeClientes" hidden>0</span></span>Clientes</button>
+      <button class="app-icon" type="button" data-go="produtos"><span class="app-tile tile-produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span class="app-badge" id="badgeProdutos" hidden>0</span></span>Produtos</button>
+      <button class="app-icon" type="button" data-go="vendas"><span class="app-tile tile-vendas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 11h10.4l2-8H7"/></svg></span>Vendas</button>
+      <button class="app-icon" type="button" data-go="relatorios"><span class="app-tile tile-relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>Relatórios</button>
+      <button class="app-icon" type="button" data-go="empresa"><span class="app-tile tile-config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>Configurações</button>
+    </div>
+  </section>
+
+  <nav class="dock" role="tablist" aria-label="Navegação principal">
+    <button class="tab" role="tab" data-tab="inicio" aria-selected="true" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>Início</span></button>
+    <button class="tab" role="tab" data-tab="bancada" aria-selected="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg><span>Bancada</span></button>
+    <button class="tab dock-new" role="tab" data-tab="os" aria-selected="false" type="button" id="btnNewTop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="tabOsLabel">Nova OS</span></button>
+    <button class="tab" role="tab" data-tab="clientes" aria-selected="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.4 15.4c1.4.7 2.3 2.2 2.6 4.6"/></svg><span>Clientes</span></button>
+    <button class="tab" role="tab" data-tab="produtos" aria-selected="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span>Produtos</span></button>
   </nav>
 
   <!-- ================= BANCADA ================= -->
-  <section class="panel" id="tab-bancada" role="tabpanel">
+  <section class="panel" id="tab-bancada" role="tabpanel" hidden>
     <h2>Bancada de serviços</h2>
     <p class="hint">Acompanhe cada aparelho do recebimento até a entrega. Use os botões de cada OS para falar com o cliente no WhatsApp ou gerar o documento para imprimir.</p>
     <div class="stats">
@@ -361,7 +538,7 @@
       <span id="emptyText">Configure sua empresa e a logo, depois cadastre o primeiro aparelho que entrar na bancada.</span>
       <div class="row">
         <button class="btn primary" id="btnEmptyNew" type="button">+ Criar primeira OS</button>
-        <button class="btn" id="btnEmptyCompany" type="button">Configurar empresa</button>
+        <button class="btn" id="btnEmptyCompany" type="button">Configurações</button>
       </div>
     </div>
   </section>
@@ -369,7 +546,7 @@
   <!-- ================= NOVA / EDITAR OS ================= -->
   <section class="panel" id="tab-os" role="tabpanel" hidden>
     <h2 id="formTitle">Nova ordem de serviço</h2>
-    <p class="hint">Preencha o cliente, o aparelho e o defeito. Diagnóstico, peças e valores podem ser completados depois, editando a OS na bancada.</p>
+    <p class="hint">Preencha o cliente, o aparelho e o defeito. Cliente novo entra no cadastro sozinho ao salvar. Diagnóstico, serviço e valores podem ser completados depois, editando a OS na bancada.</p>
     <form id="osForm" novalidate>
       <h3>Cliente</h3>
       <div class="grid">
@@ -387,10 +564,34 @@
         <div class="field"><label for="fType">Tipo de aparelho *</label>
           <select id="fType"><option>Celular</option><option>Notebook</option><option>Impressora</option><option>Outro</option></select>
         </div>
-        <div class="field"><label for="fBrand">Marca</label><input type="text" id="fBrand" placeholder="Ex.: Samsung, Dell, Epson" autocomplete="off" /></div>
-        <div class="field"><label for="fModel">Modelo *</label><input type="text" id="fModel" placeholder="Ex.: Galaxy A54, Inspiron 15, L3250" autocomplete="off" /></div>
+        <div class="field"><label for="fBrand">Marca</label>
+          <select id="fBrand"></select>
+          <input type="text" id="fBrandNew" placeholder="Digite a nova marca" autocomplete="off" hidden style="margin-top:8px" />
+        </div>
+        <div class="field"><label for="fModel">Modelo *</label>
+          <select id="fModel"></select>
+          <input type="text" id="fModelNew" placeholder="Digite o novo modelo" autocomplete="off" hidden style="margin-top:8px" />
+        </div>
         <div class="field"><label for="fSerial" id="serialLabel">IMEI</label><input type="text" id="fSerial" placeholder="IMEI do aparelho" autocomplete="off" /></div>
-        <div class="field"><label for="fPassword" id="passwordLabel">Senha / padrão de desbloqueio</label><input type="text" id="fPassword" placeholder="Para testar após o reparo" autocomplete="off" /></div>
+        <div class="field"><label for="fPasswordType">Tipo de senha</label>
+          <select id="fPasswordType">
+            <option value="senha">Senha / PIN</option>
+            <option value="padrao">Senha padrão (desenho)</option>
+            <option value="sem">Sem senha</option>
+          </select>
+        </div>
+        <div class="field" id="passwordTextBox"><label for="fPassword" id="passwordLabel">Senha / PIN de desbloqueio</label><input type="text" id="fPassword" placeholder="Para testar após o reparo" autocomplete="off" /></div>
+        <div class="field span3" id="patternBox" hidden>
+          <label>Senha padrão — toque nos pontos na ordem do desenho do cliente</label>
+          <div class="pattern-wrap">
+            <div class="pattern-pad" id="patternPad" role="group" aria-label="Desenho da senha padrão"></div>
+            <div class="pattern-info">
+              <div id="patternSeq">Nenhum ponto marcado ainda.</div>
+              <p>Toque nos pontos na mesma ordem que o cliente desenha para desbloquear. A sequência fica salva na OS para você testar depois do reparo.</p>
+              <button class="btn small" type="button" id="btnClearPattern">Limpar desenho</button>
+            </div>
+          </div>
+        </div>
         <div class="field"><label for="fAccessories">Acessórios entregues</label><input type="text" id="fAccessories" placeholder="Ex.: capinha, carregador, cabo" autocomplete="off" /></div>
         <div class="field span3"><label for="fCondition">Estado do aparelho na entrada</label>
           <textarea id="fCondition" placeholder="Ex.: tela trincada no canto, carcaça com riscos, bateria inchada, sem tampa traseira…"></textarea>
@@ -410,9 +611,17 @@
         </div>
       </div>
 
-      <h3>Peças</h3>
-      <div id="partsList"></div>
-      <button class="btn small" id="btnAddPart" type="button">+ Adicionar peça</button>
+      <h3>Serviço — peça já com mão de obra</h3>
+      <p class="hint">Escolha o serviço cadastrado em <b>Produtos</b> (ex.: “Tela Galaxy A54 já instalada”) que o valor entra sozinho na OS. Se precisar, <b>altere o valor</b> aqui mesmo antes de salvar — vale o valor que ficar neste campo.</p>
+      <div class="service-row">
+        <div class="field"><label for="fServiceItem">Tela / serviço com mão de obra</label>
+          <select id="fServiceItem"></select>
+          <input type="text" id="fServiceItemName" placeholder="Nome do serviço (ex.: Troca de tela já instalada)" autocomplete="off" hidden style="margin-top:8px" />
+        </div>
+        <div class="field"><label for="fServiceValue">Valor total (R$) <span class="sub">(editável)</span></label>
+          <input type="number" id="fServiceValue" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
 
       <h3>Andamento e prazos</h3>
       <div class="grid">
@@ -428,7 +637,6 @@
 
       <h3>Valores</h3>
       <div class="grid">
-        <div class="field"><label for="fLabor">Mão de obra (R$)</label><input type="number" id="fLabor" min="0" step="0.01" placeholder="0,00" /></div>
         <div class="field"><label for="fDiscount">Desconto (R$)</label><input type="number" id="fDiscount" min="0" step="0.01" placeholder="0,00" /></div>
         <div class="field"><label for="fPaid">Sinal / já pago (R$)</label><input type="number" id="fPaid" min="0" step="0.01" placeholder="0,00" /></div>
         <div class="field span3"><label for="fClientNotes">Observações para o cliente <span class="sub">(sai no documento)</span></label>
@@ -440,7 +648,7 @@
       </div>
 
       <div class="calc" aria-live="polite">
-        <div><div class="v" id="calcParts">R$ 0,00</div><div class="l">Peças</div></div>
+        <div><div class="v" id="calcParts">R$ 0,00</div><div class="l">Serviço (peça + mão de obra)</div></div>
         <div><div class="v" id="calcTotal">R$ 0,00</div><div class="l">Total da OS</div></div>
         <div class="balance"><div class="v" id="calcBalance">R$ 0,00</div><div class="l">Saldo a receber</div></div>
       </div>
@@ -490,18 +698,18 @@
   <!-- ================= PRODUTOS ================= -->
   <section class="panel" id="tab-produtos" role="tabpanel" hidden>
     <h2>Produtos</h2>
-    <p class="hint">Cadastre acessórios, peças e aparelhos para venda, com custo, preço e estoque. O estoque baixa sozinho a cada venda e o sistema avisa quando estiver acabando.</p>
+    <p class="hint">Cadastre aqui as <b>telas e serviços já com a mão de obra</b> (ex.: “Tela Galaxy A54 já instalada — R$ 450”) para escolher na hora de criar a OS: o valor entra automático e dá para ajustar na OS. Acessórios e peças para venda têm custo, preço e estoque, que baixa sozinho a cada venda.</p>
     <div class="form-box">
       <h3 id="productFormTitle">Novo produto</h3>
       <form id="productForm" novalidate>
         <div class="grid">
-          <div class="field span2"><label for="prName">Nome do produto *</label><input type="text" id="prName" placeholder="Ex.: Capinha Galaxy A54, Carregador turbo 25W, Tela iPhone 11" autocomplete="off" /></div>
+          <div class="field span2"><label for="prName">Nome do produto *</label><input type="text" id="prName" placeholder="Ex.: Tela Galaxy A54 já instalada, Capinha, Carregador turbo 25W" autocomplete="off" /></div>
           <div class="field"><label for="prCategory">Categoria</label>
-            <select id="prCategory"><option>Acessório</option><option>Peça</option><option>Celular</option><option>Notebook</option><option>Impressora</option><option>Outro</option></select>
+            <select id="prCategory"><option>Serviço (tela + mão de obra)</option><option>Acessório</option><option>Peça</option><option>Celular</option><option>Notebook</option><option>Impressora</option><option>Outro</option></select>
           </div>
           <div class="field"><label for="prSku">Código / SKU <span class="sub">(opcional)</span></label><input type="text" id="prSku" placeholder="Ex.: CAP-A54-01" autocomplete="off" /></div>
           <div class="field"><label for="prCost">Custo (R$)</label><input type="number" id="prCost" min="0" step="0.01" placeholder="0,00" /></div>
-          <div class="field"><label for="prPrice">Preço de venda (R$) *</label><input type="number" id="prPrice" min="0" step="0.01" placeholder="0,00" /></div>
+          <div class="field"><label for="prPrice">Preço final (R$) * <span class="sub">(serviço: já com mão de obra)</span></label><input type="number" id="prPrice" min="0" step="0.01" placeholder="0,00" /></div>
           <div class="field"><label for="prStock">Estoque atual</label><input type="number" id="prStock" min="0" step="1" value="0" /></div>
           <div class="field"><label for="prMinStock">Estoque mínimo <span class="sub">(alerta)</span></label><input type="number" id="prMinStock" min="0" step="1" value="2" /></div>
           <div class="field span3"><label for="prDescription">Descrição <span class="sub">(opcional)</span></label><textarea id="prDescription" placeholder="Detalhes do produto, compatibilidade, garantia…"></textarea></div>
@@ -517,7 +725,7 @@
       <div class="field"><label for="productSearch">Buscar produto</label>
         <input type="text" id="productSearch" placeholder="Nome, código, categoria…" autocomplete="off" /></div>
       <div class="field"><label for="productCategoryFilter">Categoria</label>
-        <select id="productCategoryFilter"><option value="">Todas</option><option>Acessório</option><option>Peça</option><option>Celular</option><option>Notebook</option><option>Impressora</option><option>Outro</option></select></div>
+        <select id="productCategoryFilter"><option value="">Todas</option><option>Serviço (tela + mão de obra)</option><option>Acessório</option><option>Peça</option><option>Celular</option><option>Notebook</option><option>Impressora</option><option>Outro</option></select></div>
     </div>
     <div class="list" id="productsList"></div>
     <div class="empty" id="productsEmpty" hidden>
@@ -608,10 +816,16 @@
 
   <!-- ================= EMPRESA ================= -->
   <section class="panel" id="tab-empresa" role="tabpanel" hidden>
-    <h2>Empresa, logo e garantia</h2>
-    <p class="hint">Esses dados saem no documento impresso da OS, no recibo de venda e nas mensagens de WhatsApp. Tudo é <b>salvo automaticamente</b> neste computador/celular ao digitar — o botão Salvar confirma na hora. Não precisa baixar um novo programa para guardar.</p>
+    <h2>Configurações</h2>
+    <p class="hint">Dados da empresa, logo, garantia, mensagens e backup — tudo <b>salvo automaticamente</b> neste aparelho ao digitar.</p>
+    <div class="config-menu">
+      <button class="config-item" type="button" data-cfg-go="cfgEmpresa"><span class="ci-tile tile-bancada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><span><b>Dados da empresa</b><span>Nome, endereço, telefone, CNPJ e cor do documento</span></span></button>
+      <button class="config-item" type="button" data-cfg-go="cfgLogo"><span class="ci-tile tile-produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span><b>Logo</b><span>Imagem que sai no documento impresso</span></span></button>
+      <button class="config-item" type="button" data-cfg-go="cfgGarantia"><span class="ci-tile tile-os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span><span><b>Garantia e WhatsApp</b><span>Texto do termo e modelo da mensagem ao cliente</span></span></button>
+      <button class="config-item" type="button" data-cfg-go="cfgBackup"><span class="ci-tile tile-config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span><span><b>Backup e ajustes</b><span>Garantia padrão, marcas cadastradas e cópia de segurança</span></span></button>
+    </div>
 
-    <h3>Dados da empresa</h3>
+    <h3 id="cfgEmpresa">Dados da empresa</h3>
     <div class="grid">
       <div class="field span2"><label for="cName">Nome da assistência</label><input type="text" id="cName" placeholder="Ex.: Tech Pessoa Assistência" autocomplete="off" /></div>
       <div class="field"><label for="cPhone">Telefone / WhatsApp da loja</label><input type="tel" id="cPhone" placeholder="(99) 99999-9999" autocomplete="off" /></div>
@@ -628,7 +842,7 @@
       <span class="save-status" id="saveStatusCompany">Salvo automaticamente</span>
     </div>
 
-    <h3>Logo da empresa</h3>
+    <h3 id="cfgLogo">Logo da empresa</h3>
     <div class="logo-box">
       <img id="logoPreview" alt="Pré-visualização da logo" hidden />
       <div class="logo-empty" id="logoEmpty">Sem logo ainda</div>
@@ -642,7 +856,7 @@
       </div>
     </div>
 
-    <h3>Termo de garantia</h3>
+    <h3 id="cfgGarantia">Termo de garantia</h3>
     <div class="field">
       <label for="warrantyText">Texto que sai no documento de cada OS</label>
       <textarea id="warrantyText" rows="9"></textarea>
@@ -661,16 +875,19 @@
       <button class="btn primary save-company-btn" type="button">Salvar empresa, logo e garantia</button>
     </div>
 
-    <h3>Cópia do app e backup</h3>
-    <div class="download-box">
+    <h3 id="cfgBackup">Ajustes e backup</h3>
+    <div class="grid">
+      <div class="field"><label for="cfgWarrantyDays">Garantia padrão das novas OS (dias)</label>
+        <input type="number" id="cfgWarrantyDays" min="0" step="1" value="90" /></div>
+      <div class="field span2"><label>Marcas e modelos que você cadastrou</label>
+        <div class="hint" id="customCatalog" style="margin:0">Nenhuma marca ou modelo novo cadastrado ainda. Ao criar uma OS, escolha “+ Cadastrar nova…” e ele fica salvo aqui para as próximas.</div>
+      </div>
+    </div>
+    <div class="download-box" style="margin-top:16px">
       <h3>Seus dados já ficam salvos automaticamente</h3>
-      <p class="hint">Clientes, produtos, vendas, OS e empresa são salvos sozinhos neste navegador, neste computador/celular — pode fechar e voltar que está tudo aqui, sem baixar nada. Use a cópia do app ou o backup só para levar o sistema para outro aparelho ou guardar uma cópia de segurança. Atenção: se limpar os dados do navegador sem backup, os cadastros se perdem.</p>
+      <p class="hint">Clientes, produtos, vendas, OS e empresa são salvos sozinhos neste navegador, neste computador/celular — pode fechar e voltar que está tudo aqui. Use o backup só para levar os dados para outro aparelho ou guardar uma cópia de segurança. Atenção: se limpar os dados do navegador sem backup, os cadastros se perdem.</p>
       <div class="row">
-        <button class="btn primary" id="btnDownload2" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
-          Baixar cópia do app com meus dados
-        </button>
-        <button class="btn" id="btnBackupExport" type="button">Exportar backup (.json)</button>
+        <button class="btn primary" id="btnBackupExport" type="button">Exportar backup (.json)</button>
         <label class="btn" for="importInput">Importar backup</label>
         <input type="file" id="importInput" accept="application/json,.json" hidden />
       </div>
@@ -754,9 +971,14 @@
   }
   function deviceName(o){ return [o.brand, o.model].filter(Boolean).join(" ") || o.type; }
   function totals(o){
-    var parts = (o.parts || []).reduce(function(s,p){ return s + num(p.qty || 1) * num(p.value); }, 0);
-    var total = Math.max(0, parts + num(o.labor) - num(o.discount));
-    return { parts: parts, total: total, balance: Math.max(0, total - num(o.paid)) };
+    var service;
+    if(o.itemValue != null && o.itemValue !== "" || o.itemName){
+      service = num(o.itemValue);
+    } else {
+      service = (o.parts || []).reduce(function(s,p){ return s + num(p.qty || 1) * num(p.value); }, 0) + num(o.labor);
+    }
+    var total = Math.max(0, service - num(o.discount));
+    return { parts: service, service: service, total: total, balance: Math.max(0, total - num(o.paid)) };
   }
 
   function defaultState(){
@@ -770,6 +992,9 @@
       sales: [],
       nextNumber: 1,
       nextSaleNumber: 1,
+      customBrands: [],
+      customModels: {},
+      settings: { warrantyDays: 90 },
       savedAt: 0
     };
   }
@@ -803,6 +1028,15 @@
     if(+raw.nextSaleNumber > 0) s.nextSaleNumber = +raw.nextSaleNumber;
     s.sales.forEach(function(v){ if(+v.number >= s.nextSaleNumber) s.nextSaleNumber = +v.number + 1; });
     if(+raw.savedAt > 0) s.savedAt = +raw.savedAt;
+    if(Array.isArray(raw.customBrands)) s.customBrands = raw.customBrands.filter(function(x){ return typeof x === "string" && x.trim(); });
+    if(raw.customModels && typeof raw.customModels === "object"){
+      Object.keys(raw.customModels).forEach(function(k){
+        if(Array.isArray(raw.customModels[k]))
+          s.customModels[k] = raw.customModels[k].filter(function(x){ return typeof x === "string" && x.trim(); });
+      });
+    }
+    if(raw.settings && typeof raw.settings === "object" && +raw.settings.warrantyDays >= 0)
+      s.settings.warrantyDays = Math.round(+raw.settings.warrantyDays);
     s.company.accent = safeAccent(s.company.accent);
     s.company.logo = safeLogo(s.company.logo);
     [s.orders, s.clients, s.products, s.sales].forEach(function(list){
@@ -888,13 +1122,35 @@
     document.querySelectorAll(".tab").forEach(function(t){
       t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false");
     });
-    ["bancada","os","clientes","produtos","vendas","relatorios","empresa"].forEach(function(n){ $("tab-" + n).hidden = n !== name; });
+    ["inicio","bancada","os","clientes","produtos","vendas","relatorios","empresa"].forEach(function(n){ $("tab-" + n).hidden = n !== name; });
     if(name === "relatorios") renderReports();
     window.scrollTo({top:0, behavior:"smooth"});
   }
   document.querySelectorAll(".tab").forEach(function(t){
-    t.addEventListener("click", function(){ switchTab(t.getAttribute("data-tab")); });
+    t.addEventListener("click", function(){
+      if(t.getAttribute("data-tab") === "os") startNew();
+      else switchTab(t.getAttribute("data-tab"));
+    });
   });
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(b.getAttribute("data-go") === "os") startNew();
+      else switchTab(b.getAttribute("data-go"));
+    });
+  });
+  document.querySelectorAll("[data-cfg-go]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var el = $(b.getAttribute("data-cfg-go"));
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  function updateHomeClock(){
+    var now = new Date();
+    $("homeClock").textContent = now.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+    $("homeDate").textContent = now.toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"});
+  }
+  updateHomeClock();
+  setInterval(updateHomeClock, 30000);
 
   /* ---------- empresa ---------- */
   var companyFields = { cName:"name", cLegal:"legal", cCnpj:"cnpj", cPhone:"phone", cEmail:"email", cAddress:"address", cCity:"city" };
@@ -917,6 +1173,7 @@
     Object.keys(companyFields).forEach(function(id){ $(id).value = state.company[companyFields[id]] || ""; });
     $("cAccent").value = state.company.accent || "#e86a17";
     $("warrantyText").value = state.warranty;
+    $("cfgWarrantyDays").value = state.settings.warrantyDays;
     $("whatsappText").value = state.whatsapp;
     renderBrand();
   }
@@ -983,6 +1240,27 @@
     $("statWaiting").textContent = waiting;
     $("statReceive").textContent = money(receive);
     $("statMonth").textContent = money(month);
+    $("homeOpen").textContent = open;
+    $("homeReady").textContent = ready;
+    $("homeReceive").textContent = money(receive);
+    var bb = $("badgeBancada"); bb.textContent = open; bb.hidden = open === 0;
+    var bc = $("badgeClientes"); bc.textContent = state.clients.length; bc.hidden = state.clients.length === 0;
+    var low = state.products.filter(function(pr){
+      return pr.category !== "Serviço (tela + mão de obra)" && num(pr.stock) <= num(pr.minStock);
+    }).length;
+    var bp = $("badgeProdutos"); bp.textContent = low; bp.hidden = low === 0;
+    renderCustomCatalog();
+  }
+  function renderCustomCatalog(){
+    var el = $("customCatalog");
+    if(!el) return;
+    var parts = [];
+    if(state.customBrands.length) parts.push("Marcas: " + state.customBrands.join(", "));
+    Object.keys(state.customModels).forEach(function(brand){
+      if(state.customModels[brand].length) parts.push(brand + ": " + state.customModels[brand].join(", "));
+    });
+    el.textContent = parts.length ? parts.join(" · ")
+      : "Nenhuma marca ou modelo novo cadastrado ainda. Ao criar uma OS, escolha “+ Cadastrar nova…” e ele fica salvo aqui para as próximas.";
   }
 
   function renderOrders(){
@@ -1021,6 +1299,7 @@
           '<div class="who">' + esc(o.client) + " — " + esc(deviceName(o)) + "</div>" +
           '<div class="meta">' + esc(meta) + "</div>" +
           (o.defect ? '<div class="defect">' + esc(o.defect) + "</div>" : "") +
+          (o.itemName ? '<div class="meta">Serviço: ' + esc(o.itemName) + "</div>" : "") +
         "</div>" +
         '<div class="order-side"><div class="total">' + money(t.total) + "</div>" +
           '<div class="balance">' + (t.balance > 0 ? "Saldo <b>" + money(t.balance) + "</b>" : "Quitado") + "</div></div>" +
@@ -1094,6 +1373,136 @@
   });
 
   /* ---------- formulário da OS ---------- */
+  var BRAND_MODELS = {
+    "Celular": {
+      "Samsung": ["Galaxy A05","Galaxy A06","Galaxy A14","Galaxy A15","Galaxy A16","Galaxy A24","Galaxy A25","Galaxy A34","Galaxy A35","Galaxy A54","Galaxy A55","Galaxy M14","Galaxy M15","Galaxy M34","Galaxy M54","Galaxy S21","Galaxy S21 FE","Galaxy S22","Galaxy S23","Galaxy S23 FE","Galaxy S24","Galaxy S24 FE","Galaxy Z Flip","Galaxy Z Fold"],
+      "Apple (iPhone)": ["iPhone 8","iPhone 8 Plus","iPhone X","iPhone XR","iPhone XS","iPhone 11","iPhone 11 Pro","iPhone 12","iPhone 12 Pro","iPhone 13","iPhone 13 Pro","iPhone 14","iPhone 14 Pro","iPhone 15","iPhone 15 Pro","iPhone 16","iPhone 16 Pro","iPhone SE"],
+      "Motorola": ["Moto G04","Moto G14","Moto G15","Moto G24","Moto G34","Moto G35","Moto G54","Moto G55","Moto G75","Moto G84","Moto G85","Moto E13","Moto E14","Moto E22","Edge 30","Edge 40","Edge 50","Edge 50 Fusion"],
+      "Xiaomi": ["Redmi 12","Redmi 13C","Redmi 14C","Redmi Note 11","Redmi Note 12","Redmi Note 13","Redmi Note 13 Pro","Redmi Note 14","Redmi Note 14 Pro","Poco C65","Poco M6","Poco X5","Poco X6","Poco X6 Pro","Xiaomi 13","Xiaomi 14"],
+      "Realme": ["Realme C53","Realme C55","Realme C61","Realme C65","Realme Note 50","Realme 11","Realme 12","Realme 12 Pro","Realme GT"],
+      "LG": ["LG K41S","LG K51S","LG K61","LG K62","LG K71","LG Velvet","LG Wing"],
+      "Infinix": ["Hot 30","Hot 40","Hot 50","Note 30","Note 40","Smart 8","Smart 9"],
+      "Tecno": ["Spark 10","Spark 20","Spark 30","Camon 30","Pova 5","Pova 6"],
+      "Asus": ["Zenfone 9","Zenfone 10","Zenfone 11","ROG Phone 7","ROG Phone 8"],
+      "Nokia": ["Nokia G21","Nokia G42","Nokia C32","Nokia X30"],
+      "Huawei": ["P40","P50","P60","Nova 10","Nova 11","Mate 50"],
+      "Honor": ["Honor 90","Honor 200","Honor Magic 6","Honor X8"],
+      "Oppo": ["Oppo A58","Oppo A78","Oppo Reno 11","Oppo Reno 12"],
+      "Vivo": ["Vivo Y27","Vivo Y36","Vivo V29","Vivo V30"],
+      "Positivo": ["Positivo Twist 5","Positivo Q20","Positivo S650"],
+      "Multilaser": ["Multilaser G Max","Multilaser F Pro"],
+      "Sony": ["Xperia 1","Xperia 5","Xperia 10"]
+    },
+    "Notebook": {
+      "Dell": ["Inspiron 15","Inspiron 14","Vostro 15","Latitude","G15"],
+      "Lenovo": ["IdeaPad 1","IdeaPad 3","IdeaPad S145","ThinkPad","Legion"],
+      "HP": ["HP 256","Pavilion 15","ProBook","EliteBook","Victus"],
+      "Acer": ["Aspire 3","Aspire 5","Nitro 5","Predator"],
+      "Asus": ["VivoBook 15","ZenBook","TUF Gaming","ROG Strix"],
+      "Apple": ["MacBook Air","MacBook Pro"],
+      "Samsung": ["Galaxy Book","Galaxy Book2","Galaxy Book4","Essentials"],
+      "Positivo": ["Positivo Motion","Positivo Master","Positivo Duo"]
+    },
+    "Impressora": {
+      "Epson": ["EcoTank L3250","EcoTank L3210","EcoTank L4260","EcoTank L5590","WorkForce"],
+      "HP": ["DeskJet 2774","DeskJet Ink Advantage","LaserJet MFP","Smart Tank"],
+      "Canon": ["Pixma G3110","Pixma G4110","MegaTank G7010","Laser"],
+      "Brother": ["DCP-T420W","DCP-T720DW","HL-L2370DW","MFC-L3770CDW"]
+    },
+    "Outro": {}
+  };
+  function catalogForType(){
+    return BRAND_MODELS[$("fType").value] || {};
+  }
+  function fillBrandOptions(selected){
+    var catalog = catalogForType();
+    var brands = Object.keys(catalog);
+    state.customBrands.forEach(function(b){ if(brands.indexOf(b) === -1) brands.push(b); });
+    if(selected && brands.indexOf(selected) === -1) brands.push(selected);
+    $("fBrand").innerHTML = '<option value="">Selecione a marca</option>' +
+      brands.map(function(b){
+        return '<option' + (b === selected ? " selected" : "") + '>' + esc(b) + "</option>";
+      }).join("") + '<option value="__new__">+ Cadastrar nova marca…</option>';
+    $("fBrandNew").hidden = true; $("fBrandNew").value = "";
+  }
+  function currentBrand(){
+    if($("fBrand").value === "__new__") return $("fBrandNew").value.trim();
+    return $("fBrand").value;
+  }
+  function fillModelOptions(selected){
+    var catalog = catalogForType();
+    var brand = currentBrand();
+    var models = (catalog[brand] || []).slice();
+    (state.customModels[brand] || []).forEach(function(m){
+      if(models.indexOf(m) === -1) models.push(m);
+    });
+    if(selected && models.indexOf(selected) === -1) models.push(selected);
+    $("fModel").innerHTML = '<option value="">Selecione o modelo</option>' +
+      models.map(function(m){
+        return '<option' + (m === selected ? " selected" : "") + '>' + esc(m) + "</option>";
+      }).join("") + '<option value="__new__">+ Cadastrar novo modelo…</option>';
+    $("fModelNew").hidden = true; $("fModelNew").value = "";
+  }
+  function currentModel(){
+    if($("fModel").value === "__new__") return $("fModelNew").value.trim();
+    return $("fModel").value;
+  }
+  $("fBrand").addEventListener("change", function(){
+    var isNew = $("fBrand").value === "__new__";
+    $("fBrandNew").hidden = !isNew;
+    if(isNew) $("fBrandNew").focus();
+    fillModelOptions("");
+    if(isNew){ $("fModel").value = "__new__"; $("fModelNew").hidden = false; }
+  });
+  $("fModel").addEventListener("change", function(){
+    var isNew = $("fModel").value === "__new__";
+    $("fModelNew").hidden = !isNew;
+    if(isNew) $("fModelNew").focus();
+  });
+  function registerBrandModel(brand, model){
+    var catalog = catalogForType();
+    if(brand && !catalog[brand] && state.customBrands.indexOf(brand) === -1)
+      state.customBrands.push(brand);
+    if(brand && model && (catalog[brand] || []).indexOf(model) === -1){
+      if(!state.customModels[brand]) state.customModels[brand] = [];
+      if(state.customModels[brand].indexOf(model) === -1) state.customModels[brand].push(model);
+    }
+  }
+
+  /* senha padrão (desenho 3x3) */
+  var selectedPattern = [];
+  function renderPatternPad(){
+    var pad = $("patternPad");
+    pad.innerHTML = "";
+    for(var i = 1; i <= 9; i++){
+      (function(n){
+        var pos = selectedPattern.indexOf(n);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pattern-dot" + (pos !== -1 ? " on" : "");
+        btn.textContent = pos !== -1 ? String(pos + 1) : "·";
+        btn.setAttribute("aria-label", "Ponto " + n + (pos !== -1 ? ", posição " + (pos + 1) + " do desenho" : ""));
+        btn.addEventListener("click", function(){
+          if(selectedPattern.indexOf(n) === -1) selectedPattern.push(n);
+          renderPatternPad();
+        });
+        pad.appendChild(btn);
+      })(i);
+    }
+    $("patternSeq").innerHTML = selectedPattern.length
+      ? "Desenho registrado: <b>" + selectedPattern.join(" → ") + "</b>"
+      : "Nenhum ponto marcado ainda.";
+  }
+  $("btnClearPattern").addEventListener("click", function(){
+    selectedPattern = []; renderPatternPad();
+  });
+  function applyPasswordType(){
+    var type = $("fPasswordType").value;
+    $("patternBox").hidden = type !== "padrao";
+    $("passwordTextBox").hidden = type !== "senha";
+  }
+  $("fPasswordType").addEventListener("change", applyPasswordType);
+
   function applyTypeHints(){
     var h = TYPE_HINTS[$("fType").value] || TYPE_HINTS["Outro"];
     $("serialLabel").textContent = h.serial;
@@ -1101,43 +1510,62 @@
     $("passwordLabel").textContent = h.pass;
     $("fAccessories").placeholder = h.acc;
   }
-  $("fType").addEventListener("change", applyTypeHints);
-
-  function addPartRow(part){
-    part = part || {name:"", qty:1, value:""};
-    var row = document.createElement("div");
-    row.className = "part-row";
-    row.innerHTML =
-      '<div class="field"><label>Peça</label><input type="text" class="part-name" aria-label="Nome da peça" placeholder="Ex.: tela, bateria, cabeça de impressão" autocomplete="off" /></div>' +
-      '<div class="field"><label>Qtd.</label><input type="number" class="part-qty" aria-label="Quantidade da peça" min="1" step="1" /></div>' +
-      '<div class="field"><label>Valor unit. (R$)</label><input type="number" class="part-value" aria-label="Valor unitário da peça em reais" min="0" step="0.01" placeholder="0,00" /></div>' +
-      '<button class="btn danger small" type="button" data-remove-part aria-label="Remover peça">Remover</button>';
-    row.querySelector(".part-name").value = part.name || "";
-    row.querySelector(".part-qty").value = part.qty || 1;
-    row.querySelector(".part-value").value = part.value === "" || part.value == null ? "" : part.value;
-    $("partsList").appendChild(row);
-  }
-  $("btnAddPart").addEventListener("click", function(){ addPartRow(); });
-  $("partsList").addEventListener("click", function(ev){
-    var btn = ev.target.closest("[data-remove-part]");
-    if(btn){ btn.closest(".part-row").remove(); recalcForm(); }
+  $("fType").addEventListener("change", function(){
+    applyTypeHints(); fillBrandOptions(""); fillModelOptions("");
   });
-  $("partsList").addEventListener("input", recalcForm);
-  ["fLabor","fDiscount","fPaid"].forEach(function(id){ $(id).addEventListener("input", recalcForm); });
 
-  function collectParts(){
-    var parts = [];
-    document.querySelectorAll("#partsList .part-row").forEach(function(row){
-      var name = row.querySelector(".part-name").value.trim();
-      var qty = num(row.querySelector(".part-qty").value) || 1;
-      var value = num(row.querySelector(".part-value").value);
-      if(name || value > 0) parts.push({name: name || "Peça", qty: qty, value: value});
+  /* campo único: serviço/tela com mão de obra vindo de Produtos */
+  function serviceProducts(){
+    return state.products.slice().sort(function(a,b){
+      var as = a.category === "Serviço (tela + mão de obra)" ? 0 : 1;
+      var bs = b.category === "Serviço (tela + mão de obra)" ? 0 : 1;
+      return as - bs || String(a.name || "").localeCompare(String(b.name || ""));
     });
-    return parts;
+  }
+  function fillServiceItemOptions(selectedId){
+    var sel = $("fServiceItem");
+    if(!sel) return;
+    var current = selectedId != null ? selectedId : sel.value;
+    var list = serviceProducts();
+    sel.innerHTML = '<option value="">Selecione o serviço cadastrado</option>' +
+      list.map(function(p){
+        return '<option value="' + esc(p.id) + '">' + esc(p.name) + " — " + money(num(p.price)) +
+          (p.category === "Serviço (tela + mão de obra)" ? "" : " (" + esc(p.category || "produto") + ")") + "</option>";
+      }).join("") + '<option value="__manual__">Digitar manualmente…</option>';
+    sel.value = current;
+    if(sel.value !== current) sel.value = "";
+    $("fServiceItemName").hidden = sel.value !== "__manual__";
+  }
+  $("fServiceItem").addEventListener("change", function(){
+    var isManual = $("fServiceItem").value === "__manual__";
+    $("fServiceItemName").hidden = !isManual;
+    if(isManual){ $("fServiceItemName").focus(); recalcForm(); return; }
+    var p = findProduct($("fServiceItem").value);
+    if(p){
+      $("fServiceValue").value = num(p.price);
+      toast(p.name + ": " + money(num(p.price)) + " já entrou na OS. Dá para alterar o valor se precisar.");
+    }
+    recalcForm();
+  });
+  ["fServiceValue","fDiscount","fPaid"].forEach(function(id){
+    $(id).addEventListener("input", recalcForm);
+  });
+  function currentServiceItem(){
+    var sel = $("fServiceItem").value;
+    var name = "";
+    if(sel === "__manual__") name = $("fServiceItemName").value.trim();
+    else {
+      var p = findProduct(sel);
+      if(p) name = p.name;
+    }
+    return { productId: (sel && sel !== "__manual__") ? sel : "",
+             name: name, value: num($("fServiceValue").value) };
   }
   function recalcForm(){
-    var t = totals({parts: collectParts(), labor: $("fLabor").value, discount: $("fDiscount").value, paid: $("fPaid").value});
-    $("calcParts").textContent = money(t.parts);
+    var item = currentServiceItem();
+    var t = totals({itemName:item.name, itemValue:item.value,
+      discount:$("fDiscount").value, paid:$("fPaid").value});
+    $("calcParts").textContent = money(t.service);
     $("calcTotal").textContent = money(t.total);
     $("calcBalance").textContent = money(t.balance);
   }
@@ -1147,9 +1575,11 @@
     $("osForm").reset();
     if($("fClientSelect")) $("fClientSelect").value = "";
     $("fType").value = "Celular"; applyTypeHints();
+    fillBrandOptions(""); fillModelOptions("");
+    $("fPasswordType").value = "senha"; selectedPattern = []; renderPatternPad(); applyPasswordType();
+    fillServiceItemOptions(""); $("fServiceItemName").value = ""; $("fServiceValue").value = "";
     $("fStatus").value = "Recebido"; $("fPriority").value = "Normal";
-    $("fWarrantyDays").value = 90; $("fEntry").value = todayISO();
-    $("partsList").innerHTML = ""; addPartRow();
+    $("fWarrantyDays").value = state.settings.warrantyDays; $("fEntry").value = todayISO();
     $("formTitle").textContent = "Nova ordem de serviço";
     $("tabOsLabel").textContent = "Nova OS";
     $("btnSaveOrder").textContent = "Salvar OS";
@@ -1162,25 +1592,39 @@
     $("fEmail").value = o.email || ""; $("fDoc").value = o.doc || "";
     fillClientSelects(); $("fClientSelect").value = o.clientId || "";
     $("fType").value = o.type || "Celular"; applyTypeHints();
-    $("fBrand").value = o.brand || ""; $("fModel").value = o.model || "";
+    fillBrandOptions(o.brand || ""); fillModelOptions(o.model || "");
     $("fSerial").value = o.serial || ""; $("fPassword").value = o.password || "";
+    $("fPasswordType").value = o.passwordType || (o.pattern ? "padrao" : "senha");
+    selectedPattern = String(o.pattern || "").split("-").map(Number).filter(function(n){ return n >= 1 && n <= 9; });
+    renderPatternPad(); applyPasswordType();
     $("fAccessories").value = o.accessories || ""; $("fCondition").value = o.condition || "";
     $("fDefect").value = o.defect || ""; $("fDiagnosis").value = o.diagnosis || "";
     $("fService").value = o.service || "";
-    $("partsList").innerHTML = "";
-    (o.parts && o.parts.length ? o.parts : [null]).forEach(addPartRow);
+    if(o.itemName || o.itemValue != null){
+      fillServiceItemOptions(o.itemProductId || "__manual__");
+      if(!o.itemProductId){ $("fServiceItem").value = "__manual__"; $("fServiceItemName").hidden = false; }
+      $("fServiceItemName").value = o.itemName || "";
+      $("fServiceValue").value = o.itemValue == null ? "" : o.itemValue;
+    } else {
+      /* OS antiga (peças + mão de obra): junta tudo no campo único */
+      var legacyName = (o.parts || []).map(function(pp){ return pp.name; }).join(", ");
+      fillServiceItemOptions(legacyName ? "__manual__" : "");
+      if(legacyName){ $("fServiceItem").value = "__manual__"; $("fServiceItemName").hidden = false; }
+      $("fServiceItemName").value = legacyName;
+      var legacyValue = totals(o).service;
+      $("fServiceValue").value = legacyValue > 0 ? legacyValue : "";
+    }
     $("fStatus").value = o.status || "Recebido"; $("fPriority").value = o.priority || "Normal";
     $("fWarrantyDays").value = o.warrantyDays == null ? 90 : o.warrantyDays;
     $("fEntry").value = o.entry || todayISO(); $("fForecast").value = o.forecast || "";
     $("fDelivery").value = o.delivery || "";
-    $("fLabor").value = o.labor || ""; $("fDiscount").value = o.discount || ""; $("fPaid").value = o.paid || "";
+    $("fDiscount").value = o.discount || ""; $("fPaid").value = o.paid || "";
     $("fClientNotes").value = o.clientNotes || ""; $("fInternalNotes").value = o.internalNotes || "";
     $("formTitle").textContent = "Editar OS-" + String(o.number).padStart(4,"0");
     $("tabOsLabel").textContent = "Editar OS";
     $("btnSaveOrder").textContent = "Salvar alterações";
     recalcForm(); switchTab("os");
   }
-  $("btnNewTop").addEventListener("click", startNew);
   $("btnEmptyNew").addEventListener("click", startNew);
   $("btnEmptyCompany").addEventListener("click", function(){ switchTab("empresa"); });
   $("btnCancelEdit").addEventListener("click", function(){ resetForm(); switchTab("bancada"); });
@@ -1188,36 +1632,48 @@
   $("osForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     var client = $("fClient").value.trim(), phone = $("fPhone").value.trim();
-    var model = $("fModel").value.trim(), defect = $("fDefect").value.trim();
+    var brand = currentBrand(), model = currentModel(), defect = $("fDefect").value.trim();
     if(!client){ toast("Informe o nome do cliente."); $("fClient").focus(); return; }
     if(phone.replace(/\D/g,"").length < 10){ toast("Informe o WhatsApp do cliente com DDD."); $("fPhone").focus(); return; }
-    if(!model){ toast("Informe o modelo do aparelho."); $("fModel").focus(); return; }
+    if(!model){ toast("Selecione ou cadastre o modelo do aparelho."); $("fModel").focus(); return; }
     if(!defect){ toast("Descreva o defeito relatado."); $("fDefect").focus(); return; }
+    var clientExisted = state.clients.some(function(c){
+      return c.phone.replace(/\D/g,"") === phone.replace(/\D/g,"");
+    });
     var linkedClient = upsertClient(client, phone, $("fEmail").value.trim(), $("fDoc").value.trim(), "", "", "");
+    registerBrandModel(brand, model);
+    var serviceItem = currentServiceItem();
+    var passType = $("fPasswordType").value;
     var data = {
       clientId: linkedClient ? linkedClient.id : "",
       client: client, phone: phone, email: $("fEmail").value.trim(), doc: $("fDoc").value.trim(),
-      type: $("fType").value, brand: $("fBrand").value.trim(), model: model,
-      serial: $("fSerial").value.trim(), password: $("fPassword").value.trim(),
+      type: $("fType").value, brand: brand, model: model,
+      serial: $("fSerial").value.trim(),
+      passwordType: passType,
+      password: passType === "senha" ? $("fPassword").value.trim() : "",
+      pattern: passType === "padrao" ? selectedPattern.join("-") : "",
       accessories: $("fAccessories").value.trim(), condition: $("fCondition").value.trim(),
       defect: defect, diagnosis: $("fDiagnosis").value.trim(), service: $("fService").value.trim(),
-      parts: collectParts(),
+      parts: [], labor: 0,
+      itemProductId: serviceItem.productId, itemName: serviceItem.name, itemValue: serviceItem.value,
       status: $("fStatus").value, priority: $("fPriority").value,
       warrantyDays: num($("fWarrantyDays").value),
       entry: $("fEntry").value || todayISO(), forecast: $("fForecast").value, delivery: $("fDelivery").value,
-      labor: num($("fLabor").value), discount: num($("fDiscount").value), paid: num($("fPaid").value),
+      discount: num($("fDiscount").value), paid: num($("fPaid").value),
       clientNotes: $("fClientNotes").value.trim(), internalNotes: $("fInternalNotes").value.trim()
     };
     if(data.status === "Entregue" && !data.delivery) data.delivery = todayISO();
     if(editingId != null){
       var o = findOrder(editingId);
       if(o) Object.assign(o, data);
-      toast("OS-" + String(o.number).padStart(4,"0") + " atualizada.");
+      toast("OS-" + String(o.number).padStart(4,"0") + " atualizada." +
+        (clientExisted ? "" : " Cliente " + client + " cadastrado automaticamente."));
     } else {
       data.id = Date.now() + "-" + Math.floor(Math.random() * 100000);
       data.number = state.nextNumber++;
       state.orders.push(data);
-      toast("OS-" + String(data.number).padStart(4,"0") + " criada para " + client + ".");
+      toast("OS-" + String(data.number).padStart(4,"0") + " criada para " + client + "." +
+        (clientExisted ? "" : " Cliente cadastrado automaticamente."));
     }
     markDirty(); resetForm(); renderOrders(); switchTab("bancada");
   });
@@ -1273,7 +1729,8 @@
       '<div class="box"><h3>Aparelho</h3>' +
         "<p><b>" + esc(o.type) + " — " + esc(deviceName(o)) + "</b></p>" +
         (o.serial ? "<p>Série/IMEI: " + esc(o.serial) + "</p>" : "") +
-        "<p>Senha informada: " + (o.password ? "Sim" : "Não") + "</p>" +
+        "<p>Senha informada: " + (o.passwordType === "padrao" ? (o.pattern ? "Sim (padrão/desenho)" : "Não")
+          : o.passwordType === "sem" ? "Sem senha" : (o.password ? "Sim" : "Não")) + "</p>" +
         (o.accessories ? "<p>Acessórios: " + esc(o.accessories) + "</p>" : "") +
         "<p>Entrada: " + fmtDate(o.entry) + (o.forecast ? " · Previsão: " + fmtDate(o.forecast) : "") +
         (o.delivery ? " · Entrega: " + fmtDate(o.delivery) : "") + "</p></div>" +
@@ -1282,11 +1739,15 @@
     "<section><h3>Defeito relatado</h3><p>" + esc(o.defect) + "</p></section>" +
     (o.diagnosis ? "<section><h3>Diagnóstico</h3><p>" + esc(o.diagnosis) + "</p></section>" : "") +
     "<section><h3>Serviço</h3><p>" + esc(o.service || "A definir após a análise.") + "</p></section>" +
-    (partsRows ? "<section><h3>Peças</h3><table><thead><tr><th>Peça</th><th class='r'>Qtd.</th><th class='r'>Unit.</th><th class='r'>Subtotal</th></tr></thead><tbody>" + partsRows + "</tbody></table></section>" : "") +
+    (o.itemName ? "<section><h3>Serviço contratado (peça + mão de obra)</h3><table><tbody><tr><td>" + esc(o.itemName) +
+      "</td><td class='r'>" + money(num(o.itemValue)) + "</td></tr></tbody></table></section>"
+      : partsRows ? "<section><h3>Peças</h3><table><thead><tr><th>Peça</th><th class='r'>Qtd.</th><th class='r'>Unit.</th><th class='r'>Subtotal</th></tr></thead><tbody>" + partsRows + "</tbody></table></section>" : "") +
     (o.clientNotes ? "<section><h3>Observações</h3><p>" + esc(o.clientNotes) + "</p></section>" : "") +
     '<section><table class="totals"><tbody>' +
-      "<tr><td>Peças</td><td class='r'>" + money(t.parts) + "</td></tr>" +
-      "<tr><td>Mão de obra</td><td class='r'>" + money(num(o.labor)) + "</td></tr>" +
+      (o.itemName || o.itemValue != null
+        ? "<tr><td>Serviço (peça + mão de obra)</td><td class='r'>" + money(t.service) + "</td></tr>"
+        : "<tr><td>Peças</td><td class='r'>" + money((o.parts || []).reduce(function(a,pp){ return a + num(pp.qty || 1) * num(pp.value); }, 0)) + "</td></tr>" +
+          "<tr><td>Mão de obra</td><td class='r'>" + money(num(o.labor)) + "</td></tr>") +
       (num(o.discount) > 0 ? "<tr><td>Desconto</td><td class='r'>− " + money(num(o.discount)) + "</td></tr>" : "") +
       '<tr class="grand"><td>Total</td><td class="r">' + money(t.total) + "</td></tr>" +
       (num(o.paid) > 0 ? "<tr><td>Sinal / já pago</td><td class='r'>" + money(num(o.paid)) + "</td></tr>" : "") +
@@ -1364,26 +1825,6 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
   }
-  function downloadApp(){
-    persistNow();
-    var clone = document.documentElement.cloneNode(true);
-    var embedded = clone.querySelector("#embeddedState");
-    embedded.textContent = JSON.stringify(state).replace(/</g, "\\u003c");
-    clone.querySelectorAll(".overlay.open").forEach(function(m){ m.classList.remove("open"); });
-    var badge = clone.querySelector("#saveStatus");
-    if(badge) badge.textContent = "Salvo automaticamente";
-    var badge2 = clone.querySelector("#saveStatusCompany");
-    if(badge2) badge2.textContent = "Salvo automaticamente";
-    var toastEl = clone.querySelector("#toast");
-    if(toastEl){ toastEl.textContent = ""; toastEl.classList.remove("show"); }
-    var doc = clone.querySelector("#printDoc");
-    if(doc) doc.innerHTML = "";
-    var html = "<!doctype html>\n" + clone.outerHTML;
-    downloadBlob(new Blob([html], {type:"text/html;charset=utf-8"}), "assistencia-tecnica.html");
-    toast("Cópia baixada com seus dados. No uso do dia a dia não precisa baixar: tudo já salva sozinho aqui.");
-  }
-  $("btnDownloadTop").addEventListener("click", downloadApp);
-  $("btnDownload2").addEventListener("click", downloadApp);
   $("btnBackupExport").addEventListener("click", function(){
     downloadBlob(new Blob([JSON.stringify(state, null, 2)], {type:"application/json"}),
       "backup-assistencia-" + todayISO() + ".json");
@@ -1441,10 +1882,14 @@
     return "https://wa.me/" + d + "?text=" + encodeURIComponent(text);
   }
 
+  $("cfgWarrantyDays").addEventListener("input", function(){
+    state.settings.warrantyDays = Math.max(0, Math.round(num($("cfgWarrantyDays").value)));
+    markDirty();
+  });
   /* ----- botão salvar empresa ----- */
   document.querySelectorAll(".save-company-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
-      if(persistNow()) toast("Dados da empresa salvos. Ficam guardados aqui, sem precisar baixar um novo programa.");
+      if(persistNow()) toast("Configurações salvas. Ficam guardadas aqui neste aparelho.");
     });
   });
 
@@ -1624,29 +2069,34 @@
     });
     $("productsEmpty").hidden = list.length > 0;
     $("productsList").innerHTML = list.map(function(p){
+      var isService = p.category === "Serviço (tela + mão de obra)";
       var stock = num(p.stock), min = num(p.minStock);
-      var low = stock <= min;
+      var low = !isService && stock <= min;
       var margin = num(p.price) - num(p.cost);
       var meta = [p.category, p.sku ? "Cód. " + p.sku : "",
         "Custo " + money(num(p.cost)), "Margem " + money(margin)].filter(Boolean).join(" · ");
       return '<article class="item"><div>' +
         '<div class="item-head"><span class="item-title">' + esc(p.name) + "</span>" +
-        '<span class="badge ' + (stock <= 0 ? "low" : low ? "low" : "ok") + '">' +
-        (stock <= 0 ? "Sem estoque" : "Estoque: " + stock + (low ? " (acabando)" : "")) + "</span></div>" +
+        (isService ? '<span class="badge type">Serviço p/ OS</span>'
+          : '<span class="badge ' + (stock <= 0 ? "low" : low ? "low" : "ok") + '">' +
+            (stock <= 0 ? "Sem estoque" : "Estoque: " + stock + (low ? " (acabando)" : "")) + "</span>") + "</div>" +
         '<div class="item-meta">' + esc(meta) + "</div>" +
         (p.description ? '<div class="item-meta">' + esc(p.description) + "</div>" : "") +
         '</div><div class="item-side"><div class="total">' + money(num(p.price)) + '</div>' +
-        '<div class="balance">preço de venda</div></div>' +
+        '<div class="balance">' + (isService ? "valor na OS (c/ mão de obra)" : "preço de venda") + '</div></div>' +
         '<div class="item-actions">' +
-        '<button class="btn primary small" type="button" data-paction="sell" data-id="' + esc(p.id) + '">Vender</button>' +
-        '<button class="btn small" type="button" data-paction="os" data-id="' + esc(p.id) + '">Usar em OS</button>' +
-        '<button class="btn small" type="button" data-paction="stock-minus" data-id="' + esc(p.id) + '" aria-label="Diminuir estoque de ' + esc(p.name) + '">Estoque −</button>' +
-        '<button class="btn small" type="button" data-paction="stock-plus" data-id="' + esc(p.id) + '" aria-label="Aumentar estoque de ' + esc(p.name) + '">Estoque +</button>' +
+        (isService
+          ? '<button class="btn primary small" type="button" data-paction="os" data-id="' + esc(p.id) + '">Usar em nova OS</button>'
+          : '<button class="btn primary small" type="button" data-paction="sell" data-id="' + esc(p.id) + '">Vender</button>' +
+            '<button class="btn small" type="button" data-paction="os" data-id="' + esc(p.id) + '">Usar em OS</button>' +
+            '<button class="btn small" type="button" data-paction="stock-minus" data-id="' + esc(p.id) + '" aria-label="Diminuir estoque de ' + esc(p.name) + '">Estoque −</button>' +
+            '<button class="btn small" type="button" data-paction="stock-plus" data-id="' + esc(p.id) + '" aria-label="Aumentar estoque de ' + esc(p.name) + '">Estoque +</button>') +
         '<button class="btn small" type="button" data-paction="edit" data-id="' + esc(p.id) + '">Editar</button>' +
         '<button class="btn danger small" type="button" data-paction="delete" data-id="' + esc(p.id) + '">Excluir</button>' +
         "</div></article>";
     }).join("");
     refreshSaleItemOptions();
+    fillServiceItemOptions();
   }
   $("productSearch").addEventListener("input", renderProducts);
   $("productCategoryFilter").addEventListener("change", renderProducts);
@@ -1654,6 +2104,7 @@
     editingProductId = null;
     $("productForm").reset();
     $("prStock").value = 0; $("prMinStock").value = 2;
+    $("prCategory").value = "Serviço (tela + mão de obra)";
     $("productFormTitle").textContent = "Novo produto";
     $("btnSaveProduct").textContent = "Salvar produto";
   }
@@ -1677,7 +2128,9 @@
     } else {
       data.id = uid(); data.createdAt = todayISO();
       state.products.push(data);
-      toast("Produto " + name + " cadastrado e salvo.");
+      toast(data.category === "Serviço (tela + mão de obra)"
+        ? "Serviço " + name + " cadastrado. Ele já aparece para escolher na criação da OS."
+        : "Produto " + name + " cadastrado e salvo.");
     }
     markDirty(); resetProductForm(); renderOrders();
   });
@@ -1717,10 +2170,10 @@
     }
     else if(action === "os"){
       startNew();
-      $("partsList").innerHTML = "";
-      addPartRow({name:p.name, qty:1, value:num(p.price)});
+      fillServiceItemOptions(p.id);
+      $("fServiceValue").value = num(p.price);
       recalcForm();
-      toast(p.name + " adicionado como peça na nova OS.");
+      toast(p.name + ": " + money(num(p.price)) + " já entrou na nova OS. Dá para alterar o valor.");
     }
     else if(action === "delete"){
       askDelete("produto", p.id, "Excluir este produto?",
@@ -1730,7 +2183,9 @@
 
   /* ----- vendas ----- */
   function productOptions(selectedId){
-    return '<option value="">Selecione o produto</option>' + state.products.slice().sort(function(a,b){
+    return '<option value="">Selecione o produto</option>' + state.products
+      .filter(function(p){ return p.category !== "Serviço (tela + mão de obra)"; })
+      .slice().sort(function(a,b){
       return String(a.name || "").localeCompare(String(b.name || ""));
     }).map(function(p){
       return '<option value="' + esc(p.id) + '"' + (String(p.id) === String(selectedId) ? " selected" : "") + ">" +
@@ -2087,7 +2542,9 @@
             return {label:name, value:byProduct[name].revenue,
               display:byProduct[name].qty + "× · " + money(byProduct[name].revenue)};
           }));
-      var low = state.products.filter(function(p){ return num(p.stock) <= num(p.minStock); });
+      var low = state.products.filter(function(p){
+        return p.category !== "Serviço (tela + mão de obra)" && num(p.stock) <= num(p.minStock);
+      });
       if(low.length){
         html += "<h3>Estoque acabando (agora)</h3>" + low.map(function(p){
           return '<div class="tx-row"><span class="tx-date">' + esc(p.category || "") + '</span>' +
