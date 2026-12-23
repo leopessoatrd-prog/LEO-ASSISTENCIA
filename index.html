@@ -453,6 +453,96 @@
     .app-tile,.dock .tab,.gear-btn,.config-item,.pattern-dot{transition:none}
   }
 
+  /* ================= BANCADA EM ÍCONES ================= */
+  .stats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .legend-chip{
+    display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);
+    background:var(--panel-2);color:var(--ink);border-radius:999px;padding:7px 13px;
+    font-weight:650;font-size:.86rem;min-height:38px;
+    transition:transform .2s cubic-bezier(.34,1.6,.64,1),border-color .2s,background .2s;
+  }
+  .legend-chip:hover{transform:translateY(-2px)}
+  .legend-chip:active{transform:scale(.95)}
+  .legend-chip .dot{width:13px;height:13px;border-radius:4px;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .legend-chip.active{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+  .orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px;align-items:stretch}
+  .order-group-title{
+    grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:10px 0 -2px;
+    font-weight:800;font-size:.98rem;
+  }
+  .order-group-title:first-child{margin-top:0}
+  .order-group-title .dot{width:15px;height:15px;border-radius:5px;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .order-group-title .count{color:var(--muted);font-weight:650;font-size:.88rem}
+  .order{
+    --tile:#5d6b7a;--tile2:#3a4756;
+    display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;cursor:pointer;
+    border:none;border-radius:24px;background:var(--panel-2);
+    box-shadow:0 10px 24px rgba(23,32,43,.16),inset 0 0 0 1px var(--line);
+    transition:transform .25s cubic-bezier(.34,1.6,.64,1),box-shadow .25s;
+    animation:iconPop .45s cubic-bezier(.34,1.56,.64,1) backwards;
+  }
+  .order:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(23,32,43,.24),inset 0 0 0 1px var(--line)}
+  .order:active{transform:scale(.98)}
+  .order-top{
+    background:linear-gradient(145deg,var(--tile),var(--tile2));color:#fff;
+    padding:16px 16px 13px;display:flex;flex-direction:column;gap:9px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .order-top-row{display:flex;align-items:center;gap:12px}
+  .order-icon{
+    width:54px;height:54px;border-radius:17px;flex:0 0 auto;display:grid;place-items:center;
+    background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.22);
+  }
+  .order-icon svg{width:30px;height:30px}
+  .order .os-num{font-size:1.06rem;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .order-status{font-size:.82rem;font-weight:750;opacity:.96;line-height:1.3}
+  .order .who{margin:0;font-size:1.04rem;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .order-body{padding:13px 16px 4px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .order .defect{margin:0;font-size:.93rem}
+  .order .meta{margin:0;font-size:.88rem}
+  .order-values{
+    display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;
+    padding:11px 16px 13px;border-top:1px dashed var(--line);margin-top:10px;
+  }
+  .order-values .total{font-size:1.22rem;font-weight:800}
+  .order-values .balance{color:var(--muted);font-size:.9rem}
+  .order-values .balance b{color:var(--accent)}
+  .order-values .paid-ok{color:var(--good);font-weight:750;font-size:.9rem}
+  .order-actions{
+    border-top:1px solid var(--line);padding:11px 12px 13px;gap:7px;
+    display:grid;grid-template-columns:1fr 1fr;
+  }
+  .order-actions select{grid-column:1/-1;width:100%}
+  .order-actions .btn{width:100%;padding-left:8px;padding-right:8px}
+  @media (max-width:860px){.stats .stat.money{grid-column:auto}}
+  .order.is-late{box-shadow:0 12px 28px rgba(220,38,38,.35),inset 0 0 0 2px #dc2626}
+  .late-tag{
+    align-self:flex-start;background:#fff;color:#b91c1c;font-weight:850;font-size:.8rem;
+    border-radius:999px;padding:4px 11px;box-shadow:0 4px 10px rgba(0,0,0,.25);
+  }
+  .internal-box{
+    border:1.5px dashed color-mix(in srgb,var(--warn) 65%,transparent);border-radius:16px;
+    padding:16px;margin-top:14px;background:color-mix(in srgb,var(--warn) 6%,var(--panel));
+  }
+  .internal-box h4{margin:0 0 4px;font-size:.98rem}
+  .internal-box .hint{margin-bottom:12px}
+  @media (max-width:560px){
+    .orders{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .order{border-radius:20px}
+    .order-top{padding:13px 12px 11px}
+    .order-icon{width:44px;height:44px;border-radius:14px}
+    .order-icon svg{width:25px;height:25px}
+    .order-body{padding:11px 12px 2px}
+    .order-values{padding:9px 12px 11px}
+    .order-actions{padding:10px 10px 12px}
+    .order-actions .btn{font-size:.84rem;padding:7px 8px}
+  }
+  @media (max-width:380px){.orders{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){
+    .order,.legend-chip{animation:none;transition:none}
+  }
+
 </style>
 </head>
 <body>
@@ -507,14 +597,16 @@
   <!-- ================= BANCADA ================= -->
   <section class="panel" id="tab-bancada" role="tabpanel" hidden>
     <h2>Bancada de serviços</h2>
-    <p class="hint">Acompanhe cada aparelho do recebimento até a entrega. Use os botões de cada OS para falar com o cliente no WhatsApp ou gerar o documento para imprimir.</p>
+    <p class="hint">Cada serviço é um ícone retangular colorido pelo estado — <b>vermelho = atrasado</b>, laranja = aguardando peça, verde = pronto/entregue. Toque num ícone para abrir a OS. Ao marcar <b>Entregue</b>, o valor entra automaticamente no faturamento.</p>
     <div class="stats">
       <div class="stat"><div class="num" id="statOpen">0</div><div class="lbl">OS abertas na bancada</div></div>
+      <div class="stat"><div class="num" id="statLate">0</div><div class="lbl">Atrasadas (passou da previsão)</div></div>
       <div class="stat"><div class="num" id="statReady">0</div><div class="lbl">Prontas para retirada</div></div>
       <div class="stat"><div class="num" id="statWaiting">0</div><div class="lbl">Aguardando aprovação ou peça</div></div>
       <div class="stat money"><div class="num" id="statReceive">R$ 0,00</div><div class="lbl">Saldo a receber</div></div>
-      <div class="stat money"><div class="num" id="statMonth">R$ 0,00</div><div class="lbl">Entregue neste mês</div></div>
+      <div class="stat money"><div class="num" id="statMonth">R$ 0,00</div><div class="lbl">Faturamento do mês (OS entregues)</div></div>
     </div>
+    <div class="legend" id="statusLegend" role="group" aria-label="Filtrar a bancada pela cor / estado"></div>
     <div class="filters">
       <div class="field">
         <label for="searchInput">Buscar</label>
@@ -620,6 +712,18 @@
         </div>
         <div class="field"><label for="fServiceValue">Valor total (R$) <span class="sub">(editável)</span></label>
           <input type="number" id="fServiceValue" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
+      <div class="internal-box">
+        <h4>Custos internos — só para você</h4>
+        <p class="hint">Informe o <b>custo da peça</b> e o <b>frete</b> que você pagou. Esses valores <b>não saem na OS impressa nem no WhatsApp</b> — aparecem somente nos <b>Relatórios</b>, para você ver o custo e o lucro de cada serviço entregue.</p>
+        <div class="grid">
+          <div class="field"><label for="fPartCost">Custo da peça (R$) <span class="sub">(interno)</span></label>
+            <input type="number" id="fPartCost" min="0" step="0.01" placeholder="0,00" />
+          </div>
+          <div class="field"><label for="fFreight">Frete (R$) <span class="sub">(interno)</span></label>
+            <input type="number" id="fFreight" min="0" step="0.01" placeholder="0,00" />
+          </div>
         </div>
       </div>
 
@@ -931,6 +1035,51 @@
     "Recebido":"#5d6b7a","Em análise":"#7c5cd6","Aguardando aprovação":"#b7791f","Aguardando peça":"#b7791f",
     "Em reparo":"#1f6fd6","Pronto para retirada":"#12805c","Entregue":"#3a4756","Cancelado":"#c0392b"
   };
+  /* cor de cada estado na bancada (ícones retangulares) */
+  var STATUS_VISUALS = {
+    "Atrasado":            {tile:"#ef4444", tile2:"#b91c1c", order:0},
+    "Pronto para retirada":{tile:"#22c55e", tile2:"#15803d", order:1},
+    "Aguardando peça":     {tile:"#f59e0b", tile2:"#d97706", order:2},
+    "Aguardando aprovação":{tile:"#eab308", tile2:"#a16207", order:3},
+    "Em reparo":           {tile:"#3b82f6", tile2:"#1d4ed8", order:4},
+    "Em análise":          {tile:"#a855f7", tile2:"#7e22ce", order:5},
+    "Recebido":            {tile:"#64748b", tile2:"#334155", order:6},
+    "Entregue":            {tile:"#14b8a6", tile2:"#0f766e", order:7},
+    "Cancelado":           {tile:"#9ca3af", tile2:"#4b5563", order:8}
+  };
+  var TYPE_ICONS = {
+    "Celular":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+    "Notebook":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="11" rx="1.5"/><path d="M2.5 19.5h19l-1.8-4H4.3l-1.8 4z"/></svg>',
+    "Impressora":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/></svg>',
+    "Outro":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>'
+  };
+  function isOverdue(o){
+    return !!o.forecast && o.forecast < todayISO() &&
+      o.status !== "Entregue" && o.status !== "Cancelado";
+  }
+  function daysLate(o){
+    if(!isOverdue(o)) return 0;
+    var a = o.forecast.split("-"), b = todayISO().split("-");
+    var ms = new Date(+b[0], +b[1]-1, +b[2]) - new Date(+a[0], +a[1]-1, +a[2]);
+    return Math.max(1, Math.round(ms / 86400000));
+  }
+  function orderVisual(o){
+    var label = isOverdue(o) ? "Atrasado" : (o.status || "Recebido");
+    var v = STATUS_VISUALS[label] || STATUS_VISUALS["Recebido"];
+    return {label:label, tile:v.tile, tile2:v.tile2, order:v.order, late:isOverdue(o)};
+  }
+  function internalCosts(o){
+    var partCost = num(o.partCost), freight = num(o.freight);
+    return {partCost:partCost, freight:freight, total:partCost + freight};
+  }
+  function monthBilling(){
+    var ym = todayISO().slice(0,7), sum = 0;
+    state.orders.forEach(function(o){
+      if(o.status === "Entregue" && String(o.delivery || o.entry || "").slice(0,7) === ym)
+        sum += totals(o).total;
+    });
+    return sum;
+  }
   var TYPE_HINTS = {
     "Celular":{serial:"IMEI",serialPh:"IMEI do aparelho",pass:"Senha / padrão de desbloqueio",acc:"Ex.: capinha, carregador, cabo"},
     "Notebook":{serial:"Número de série",serialPh:"Série do notebook",pass:"Senha de acesso (Windows)",acc:"Ex.: fonte/carregador, mouse, bolsa"},
@@ -1221,21 +1370,48 @@
       return '<option' + (s === selected ? " selected" : "") + '>' + esc(s) + "</option>";
     }).join("");
   }
-  $("filterStatus").innerHTML = '<option value="">Todos os status</option>' + statusOptions("");
+  $("filterStatus").innerHTML = '<option value="">Todos os status</option>' +
+    '<option value="__atrasados__">Atrasados</option>' + statusOptions("");
   $("fStatus").innerHTML = statusOptions("Recebido");
+  /* legenda de cores da bancada — tocar numa cor filtra por aquele estado */
+  (function buildLegend(){
+    var items = [{value:"", label:"Todos", tile:"#334155"},
+                 {value:"__atrasados__", label:"Atrasado", tile:STATUS_VISUALS["Atrasado"].tile}]
+      .concat(STATUSES.map(function(s){
+        return {value:s, label:s, tile:(STATUS_VISUALS[s] || {}).tile || "#5d6b7a"};
+      }));
+    $("statusLegend").innerHTML = items.map(function(i){
+      return '<button class="legend-chip" type="button" data-legend="' + esc(i.value) + '">' +
+        '<span class="dot" style="background:' + i.tile + '"></span>' + esc(i.label) + "</button>";
+    }).join("");
+    $("statusLegend").addEventListener("click", function(ev){
+      var chip = ev.target.closest("[data-legend]");
+      if(!chip) return;
+      $("filterStatus").value = chip.getAttribute("data-legend");
+      renderOrders();
+    });
+  })();
+  function syncLegend(){
+    var current = $("filterStatus").value;
+    document.querySelectorAll("[data-legend]").forEach(function(chip){
+      chip.classList.toggle("active", chip.getAttribute("data-legend") === current);
+    });
+  }
 
   function renderStats(){
-    var open = 0, ready = 0, waiting = 0, receive = 0, month = 0;
+    var open = 0, ready = 0, waiting = 0, receive = 0, month = 0, late = 0;
     var ym = todayISO().slice(0,7);
     state.orders.forEach(function(o){
       var t = totals(o);
       if(o.status !== "Entregue" && o.status !== "Cancelado") open++;
+      if(isOverdue(o)) late++;
       if(o.status === "Pronto para retirada") ready++;
       if(o.status === "Aguardando aprovação" || o.status === "Aguardando peça") waiting++;
       if(o.status !== "Cancelado") receive += t.balance;
       if(o.status === "Entregue" && String(o.delivery || o.entry || "").slice(0,7) === ym) month += t.total;
     });
     $("statOpen").textContent = open;
+    $("statLate").textContent = late;
     $("statReady").textContent = ready;
     $("statWaiting").textContent = waiting;
     $("statReceive").textContent = money(receive);
@@ -1265,16 +1441,22 @@
 
   function renderOrders(){
     renderStats();
+    syncLegend();
     var q = $("searchInput").value.trim().toLowerCase();
     var fs = $("filterStatus").value, ft = $("filterType").value;
-    var list = state.orders.slice().sort(function(a,b){
-      return String(b.entry || "").localeCompare(String(a.entry || "")) || (b.number - a.number);
-    }).filter(function(o){
-      if(fs && o.status !== fs) return false;
+    var list = state.orders.slice().filter(function(o){
+      if(fs === "__atrasados__"){ if(!isOverdue(o)) return false; }
+      else if(fs && o.status !== fs) return false;
       if(ft && o.type !== ft) return false;
       if(!q) return true;
       var hay = [o.client, o.phone, o.brand, o.model, o.type, "os-" + o.number, o.serial].join(" ").toLowerCase();
       return hay.indexOf(q) !== -1;
+    }).sort(function(a,b){
+      /* organizado por cor/estado: atrasados primeiro, entregues por último */
+      var va = orderVisual(a), vb = orderVisual(b);
+      if(va.order !== vb.order) return va.order - vb.order;
+      if(va.late && vb.late) return String(a.forecast).localeCompare(String(b.forecast));
+      return String(b.entry || "").localeCompare(String(a.entry || "")) || (b.number - a.number);
     });
     $("emptyState").hidden = list.length > 0;
     if(state.orders.length > 0 && list.length === 0){
@@ -1284,33 +1466,50 @@
       $("emptyTitle").textContent = "Nenhuma ordem de serviço ainda";
       $("emptyText").textContent = "Configure sua empresa e a logo, depois cadastre o primeiro aparelho que entrar na bancada.";
     }
-    $("ordersList").innerHTML = list.map(function(o){
-      var t = totals(o);
-      var color = STATUS_COLORS[o.status] || "#5d6b7a";
+    var html = "", lastGroup = null, groupCounts = {};
+    list.forEach(function(o){ var l = orderVisual(o).label; groupCounts[l] = (groupCounts[l] || 0) + 1; });
+    list.forEach(function(o, idx){
+      var t = totals(o), v = orderVisual(o);
+      if(v.label !== lastGroup){
+        lastGroup = v.label;
+        html += '<div class="order-group-title"><span class="dot" style="background:linear-gradient(145deg,' +
+          v.tile + "," + v.tile2 + ')"></span>' + esc(v.label) +
+          ' <span class="count">· ' + groupCounts[v.label] + (groupCounts[v.label] === 1 ? " serviço" : " serviços") + "</span></div>";
+      }
       var meta = [o.phone, "Entrada " + fmtDate(o.entry),
         o.forecast ? "Previsão " + fmtDate(o.forecast) : "",
+        o.status === "Entregue" && o.delivery ? "Entregue em " + fmtDate(o.delivery) : "",
         o.serial ? "Série/IMEI " + o.serial : ""].filter(Boolean).join(" · ");
-      return '<article class="order' + (o.priority === "Urgente" && o.status !== "Entregue" && o.status !== "Cancelado" ? " urgent" : "") + '">' +
-        "<div>" +
-          '<div class="order-head"><span class="os-num">OS-' + String(o.number).padStart(4,"0") + "</span>" +
-          '<span class="badge type">' + esc(o.type) + "</span>" +
-          '<span class="badge" style="color:' + color + ";border-color:" + color + '">' + esc(o.status) + "</span>" +
-          (o.priority === "Urgente" ? '<span class="badge urgent">Urgente</span>' : "") + "</div>" +
+      html += '<article class="order' + (v.late ? " is-late" : "") + '" data-order-id="' + esc(o.id) +
+        '" title="Toque para abrir a OS" style="--tile:' + v.tile + ";--tile2:" + v.tile2 +
+        ";animation-delay:" + Math.min(idx, 10) * 0.04 + 's">' +
+        '<div class="order-top">' +
+          '<div class="order-top-row">' +
+            '<span class="order-icon" aria-hidden="true">' + (TYPE_ICONS[o.type] || TYPE_ICONS["Outro"]) + "</span>" +
+            "<span><span class=\"os-num\">OS-" + String(o.number).padStart(4,"0") + "</span>" +
+            '<div class="order-status">' + esc(o.type) + " · " + esc(o.status) +
+            (o.priority === "Urgente" && o.status !== "Entregue" && o.status !== "Cancelado" ? " · Urgente" : "") + "</div></span>" +
+          "</div>" +
+          (v.late ? '<span class="late-tag">Atrasado há ' + daysLate(o) + (daysLate(o) === 1 ? " dia" : " dias") + "</span>" : "") +
           '<div class="who">' + esc(o.client) + " — " + esc(deviceName(o)) + "</div>" +
-          '<div class="meta">' + esc(meta) + "</div>" +
+        "</div>" +
+        '<div class="order-body">' +
           (o.defect ? '<div class="defect">' + esc(o.defect) + "</div>" : "") +
           (o.itemName ? '<div class="meta">Serviço: ' + esc(o.itemName) + "</div>" : "") +
+          '<div class="meta">' + esc(meta) + "</div>" +
         "</div>" +
-        '<div class="order-side"><div class="total">' + money(t.total) + "</div>" +
-          '<div class="balance">' + (t.balance > 0 ? "Saldo <b>" + money(t.balance) + "</b>" : "Quitado") + "</div></div>" +
+        '<div class="order-values"><span class="total">' + money(t.total) + "</span>" +
+          (t.balance > 0 ? '<span class="balance">Saldo <b>' + money(t.balance) + "</b></span>"
+                         : '<span class="paid-ok">Quitado</span>') + "</div>" +
         '<div class="order-actions">' +
           '<select data-action="status" data-id="' + esc(o.id) + '" aria-label="Mudar status da OS-' + o.number + '">' + statusOptions(o.status) + "</select>" +
           '<button class="btn whats small" type="button" data-action="whats" data-id="' + esc(o.id) + '">WhatsApp</button>' +
-          '<button class="btn small" type="button" data-action="doc" data-id="' + esc(o.id) + '">Documento / Imprimir</button>' +
+          '<button class="btn small" type="button" data-action="doc" data-id="' + esc(o.id) + '">Documento</button>' +
           '<button class="btn small" type="button" data-action="edit" data-id="' + esc(o.id) + '">Editar</button>' +
           '<button class="btn danger small" type="button" data-action="delete" data-id="' + esc(o.id) + '">Excluir</button>' +
         "</div></article>";
-    }).join("");
+    });
+    $("ordersList").innerHTML = html;
     renderClients(); renderProducts(); renderSales(); renderReports(); fillClientSelects();
   }
   ["searchInput","filterStatus","filterType"].forEach(function(id){
@@ -1322,7 +1521,15 @@
 
   $("ordersList").addEventListener("click", function(ev){
     var btn = ev.target.closest("[data-action]");
-    if(!btn || btn.tagName === "SELECT") return;
+    if(!btn || btn.tagName === "SELECT"){
+      /* tocar no ícone (fora dos botões) abre a OS */
+      var tile = ev.target.closest(".order[data-order-id]");
+      if(tile && !ev.target.closest("button,select,input,a")){
+        var opened = findOrder(tile.getAttribute("data-order-id"));
+        if(opened) startEdit(opened);
+      }
+      return;
+    }
     var o = findOrder(btn.getAttribute("data-id"));
     if(!o) return;
     var action = btn.getAttribute("data-action");
@@ -1339,8 +1546,23 @@
     if(!sel) return;
     var o = findOrder(sel.getAttribute("data-id"));
     if(!o) return;
+    var previous = o.status;
     o.status = sel.value;
-    if(o.status === "Entregue" && !o.delivery) o.delivery = todayISO();
+    if(o.status === "Entregue" && previous !== "Entregue"){
+      /* entregue = faturamento na hora, com data de hoje */
+      o.delivery = todayISO();
+      o.billedAt = todayISO();
+      markDirty(); renderOrders();
+      toast("OS-" + String(o.number).padStart(4,"0") + " entregue! " + money(totals(o).total) +
+        " entrou no faturamento. Faturamento do mês: " + money(monthBilling()) + ".");
+      return;
+    }
+    if(previous === "Entregue" && o.status !== "Entregue"){
+      markDirty(); renderOrders();
+      toast("OS-" + String(o.number).padStart(4,"0") + " voltou para “" + o.status +
+        "” e saiu do faturamento. Faturamento do mês: " + money(monthBilling()) + ".");
+      return;
+    }
     markDirty(); renderOrders();
     toast("OS-" + String(o.number).padStart(4,"0") + " agora está: " + o.status + ".");
   });
@@ -1543,6 +1765,7 @@
     var p = findProduct($("fServiceItem").value);
     if(p){
       $("fServiceValue").value = num(p.price);
+      if(num(p.cost) > 0) $("fPartCost").value = num(p.cost);
       toast(p.name + ": " + money(num(p.price)) + " já entrou na OS. Dá para alterar o valor se precisar.");
     }
     recalcForm();
@@ -1578,6 +1801,7 @@
     fillBrandOptions(""); fillModelOptions("");
     $("fPasswordType").value = "senha"; selectedPattern = []; renderPatternPad(); applyPasswordType();
     fillServiceItemOptions(""); $("fServiceItemName").value = ""; $("fServiceValue").value = "";
+    $("fPartCost").value = ""; $("fFreight").value = "";
     $("fStatus").value = "Recebido"; $("fPriority").value = "Normal";
     $("fWarrantyDays").value = state.settings.warrantyDays; $("fEntry").value = todayISO();
     $("formTitle").textContent = "Nova ordem de serviço";
@@ -1614,6 +1838,8 @@
       var legacyValue = totals(o).service;
       $("fServiceValue").value = legacyValue > 0 ? legacyValue : "";
     }
+    $("fPartCost").value = num(o.partCost) > 0 ? num(o.partCost) : "";
+    $("fFreight").value = num(o.freight) > 0 ? num(o.freight) : "";
     $("fStatus").value = o.status || "Recebido"; $("fPriority").value = o.priority || "Normal";
     $("fWarrantyDays").value = o.warrantyDays == null ? 90 : o.warrantyDays;
     $("fEntry").value = o.entry || todayISO(); $("fForecast").value = o.forecast || "";
@@ -1656,24 +1882,36 @@
       defect: defect, diagnosis: $("fDiagnosis").value.trim(), service: $("fService").value.trim(),
       parts: [], labor: 0,
       itemProductId: serviceItem.productId, itemName: serviceItem.name, itemValue: serviceItem.value,
+      partCost: num($("fPartCost").value), freight: num($("fFreight").value),
       status: $("fStatus").value, priority: $("fPriority").value,
       warrantyDays: num($("fWarrantyDays").value),
       entry: $("fEntry").value || todayISO(), forecast: $("fForecast").value, delivery: $("fDelivery").value,
       discount: num($("fDiscount").value), paid: num($("fPaid").value),
       clientNotes: $("fClientNotes").value.trim(), internalNotes: $("fInternalNotes").value.trim()
     };
+    var previousStatus = editingId != null && findOrder(editingId) ? findOrder(editingId).status : "";
+    var becameDelivered = data.status === "Entregue" && previousStatus !== "Entregue";
     if(data.status === "Entregue" && !data.delivery) data.delivery = todayISO();
+    if(becameDelivered) data.billedAt = data.delivery || todayISO();
+    var savedOrder = null;
     if(editingId != null){
       var o = findOrder(editingId);
       if(o) Object.assign(o, data);
+      savedOrder = o;
       toast("OS-" + String(o.number).padStart(4,"0") + " atualizada." +
         (clientExisted ? "" : " Cliente " + client + " cadastrado automaticamente."));
     } else {
       data.id = Date.now() + "-" + Math.floor(Math.random() * 100000);
       data.number = state.nextNumber++;
       state.orders.push(data);
+      savedOrder = data;
       toast("OS-" + String(data.number).padStart(4,"0") + " criada para " + client + "." +
         (clientExisted ? "" : " Cliente cadastrado automaticamente."));
+    }
+    if(becameDelivered && savedOrder){
+      toast("OS-" + String(savedOrder.number).padStart(4,"0") + " entregue! " +
+        money(totals(savedOrder).total) + " entrou no faturamento. Faturamento do mês: " +
+        money(monthBilling()) + ".");
     }
     markDirty(); resetForm(); renderOrders(); switchTab("bancada");
   });
@@ -2172,6 +2410,7 @@
       startNew();
       fillServiceItemOptions(p.id);
       $("fServiceValue").value = num(p.price);
+      if(num(p.cost) > 0) $("fPartCost").value = num(p.cost);
       recalcForm();
       toast(p.name + ": " + money(num(p.price)) + " já entrou na nova OS. Dá para alterar o valor.");
     }
@@ -2465,6 +2704,11 @@
       return v.status !== "Cancelada" && inPeriod(v.date, start, end);
     });
     var serviceRevenue = delivered.reduce(function(s2,o){ return s2 + totals(o).total; }, 0);
+    /* custos internos das OS entregues: só aparecem aqui, nos relatórios */
+    var partCosts = delivered.reduce(function(s2,o){ return s2 + num(o.partCost); }, 0);
+    var freightCosts = delivered.reduce(function(s2,o){ return s2 + num(o.freight); }, 0);
+    var serviceCosts = partCosts + freightCosts;
+    var serviceProfit = serviceRevenue - serviceCosts;
     var salesRevenue = sales.reduce(function(s2,v){ return s2 + saleTotals(v).total; }, 0);
     var salesProfit = sales.reduce(function(s2,v){ return s2 + saleTotals(v).profit; }, 0);
     var discounts = delivered.reduce(function(s2,o){ return s2 + num(o.discount); }, 0) +
@@ -2473,21 +2717,25 @@
       sales.reduce(function(s2,v){ return s2 + saleTotals(v).balance; }, 0);
     var transactions = [];
     delivered.forEach(function(o){
-      var t = totals(o);
+      var t = totals(o), costs = internalCosts(o);
       transactions.push({date:o.delivery || o.entry, kind:"Serviço",
         desc:"OS-" + String(o.number).padStart(4,"0") + " — " + deviceName(o),
-        client:o.client, total:t.total, paid:num(o.paid), balance:t.balance});
+        client:o.client, total:t.total, paid:num(o.paid), balance:t.balance,
+        partCost:costs.partCost, freight:costs.freight, profit:t.total - costs.total});
     });
     sales.forEach(function(v){
       var t = saleTotals(v);
       transactions.push({date:v.date, kind:"Venda",
         desc:"VENDA-" + String(v.number).padStart(4,"0") + " — " +
           (v.items || []).map(function(i){ return i.qty + "× " + i.name; }).join(", "),
-        client:v.client || "Cliente avulso", total:t.total, paid:num(v.paid), balance:t.balance});
+        client:v.client || "Cliente avulso", total:t.total, paid:num(v.paid), balance:t.balance,
+        partCost:0, freight:0, profit:t.profit});
     });
     transactions.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
     return {start:start, end:end, type:type, delivered:delivered, entered:entered, sales:sales,
-      serviceRevenue:serviceRevenue, salesRevenue:salesRevenue, salesProfit:salesProfit,
+      serviceRevenue:serviceRevenue, partCosts:partCosts, freightCosts:freightCosts,
+      serviceCosts:serviceCosts, serviceProfit:serviceProfit,
+      salesRevenue:salesRevenue, salesProfit:salesProfit,
       discounts:discounts, balance:balance, revenue:serviceRevenue + salesRevenue,
       transactions:transactions};
   }
@@ -2504,7 +2752,10 @@
       "Serviço conta pela data de entrega, OS recebida pela entrada e venda pela data da venda. Canceladas ficam fora.</p>";
     html += '<div class="report-grid">';
     if(showFinance || showServices && showSales) html += statCard(money(r.revenue), "Receita total do período", true);
-    if(showServices) html += statCard(money(r.serviceRevenue), "Serviços entregues (" + r.delivered.length + " OS)", true);
+    if(showServices) html += statCard(money(r.serviceRevenue), "Faturamento de serviços — entregues (" + r.delivered.length + " OS)", true);
+    if(showServices || showFinance) html += statCard(money(r.partCosts), "Custo das peças (OS entregues)", true);
+    if(showServices || showFinance) html += statCard(money(r.freightCosts), "Frete pago (OS entregues)", true);
+    if(showServices || showFinance) html += statCard(money(r.serviceProfit), "Lucro dos serviços (faturamento − peça − frete)", true);
     if(showSales) html += statCard(money(r.salesRevenue), "Vendas de produtos (" + r.sales.length + ")", true);
     if(showFinance) html += statCard(money(r.balance), "Saldo a receber do período", true);
     if(showFinance) html += statCard(ticketCount ? money(r.revenue / ticketCount) : money(0), "Ticket médio", true);
@@ -2575,7 +2826,11 @@
       html += txs.map(function(t){
         return '<div class="tx-row"><span class="tx-date">' + fmtDate(t.date) + "</span>" +
           '<span class="tx-desc"><b>' + esc(t.kind) + "</b> · " + esc(t.desc) +
-          '<span class="sub"><br />' + esc(t.client) + "</span></span>" +
+          '<span class="sub"><br />' + esc(t.client) +
+          (t.kind === "Serviço"
+            ? " · Custo da peça " + money(num(t.partCost)) + " · Frete " + money(num(t.freight)) +
+              " · Lucro " + money(num(t.profit))
+            : "") + "</span></span>" +
           '<span class="tx-amount">' + money(t.total) +
           '<span class="sub">' + (t.balance > 0 ? "saldo " + money(t.balance) : "pago") + "</span></span></div>";
       }).join("");
@@ -2587,12 +2842,14 @@
     if(!r.transactions.length){ toast("Sem lançamentos neste período para exportar."); return; }
     function cell(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
     function amount(v){ return num(v).toFixed(2).replace(".", ","); }
-    var lines = [["Data","Tipo","Descrição","Cliente","Total","Pago","Saldo"].map(cell).join(";")];
+    var lines = [["Data","Tipo","Descrição","Cliente","Total","Pago","Saldo","Custo da peça","Frete","Lucro"].map(cell).join(";")];
     r.transactions.forEach(function(t){
       lines.push([fmtDate(t.date), t.kind, t.desc, t.client,
-        amount(t.total), amount(t.paid), amount(t.balance)].map(cell).join(";"));
+        amount(t.total), amount(t.paid), amount(t.balance),
+        amount(t.partCost), amount(t.freight), amount(t.profit)].map(cell).join(";"));
     });
-    lines.push(["","","","TOTAL DO PERÍODO", amount(r.revenue), "", amount(r.balance)].map(cell).join(";"));
+    lines.push(["","","","TOTAL DO PERÍODO", amount(r.revenue), "", amount(r.balance),
+      amount(r.partCosts), amount(r.freightCosts), amount(r.serviceProfit + r.salesProfit)].map(cell).join(";"));
     var name = "relatorio-" + (r.start || "inicio") + "-a-" + (r.end || "hoje") + ".csv";
     downloadBlob(new Blob(["\ufeff" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"}), name);
     toast("Planilha do relatório baixada. Abre direto no Excel.");
@@ -2602,13 +2859,20 @@
     var periodLabel = (!r.start && !r.end) ? "Todo o período" : fmtDate(r.start) + " até " + fmtDate(r.end);
     var rows = r.transactions.map(function(t){
       return "<tr><td>" + fmtDate(t.date) + "</td><td>" + esc(t.kind) + "</td><td>" + esc(t.desc) +
-        "<br /><span style='color:#4a5a6a'>" + esc(t.client) + "</span></td>" +
+        "<br /><span style='color:#4a5a6a'>" + esc(t.client) +
+        (t.kind === "Serviço"
+          ? " · Custo da peça " + money(num(t.partCost)) + " · Frete " + money(num(t.freight)) +
+            " · Lucro " + money(num(t.profit))
+          : "") + "</span></td>" +
         "<td class='r'>" + money(t.total) + "</td><td class='r'>" + money(t.balance) + "</td></tr>";
     }).join("");
     var html = companyHeadHtml() +
       '<div class="doc-title"><h2>Relatório — ' + esc(periodLabel) + "</h2></div>" +
       '<section><table class="totals" style="margin-left:0;width:min(420px,100%)"><tbody>' +
-      "<tr><td>Serviços entregues (" + r.delivered.length + " OS)</td><td class='r'>" + money(r.serviceRevenue) + "</td></tr>" +
+      "<tr><td>Faturamento de serviços — entregues (" + r.delivered.length + " OS)</td><td class='r'>" + money(r.serviceRevenue) + "</td></tr>" +
+      "<tr><td>Custo das peças (OS entregues)</td><td class='r'>− " + money(r.partCosts) + "</td></tr>" +
+      "<tr><td>Frete pago (OS entregues)</td><td class='r'>− " + money(r.freightCosts) + "</td></tr>" +
+      "<tr><td>Lucro dos serviços</td><td class='r'>" + money(r.serviceProfit) + "</td></tr>" +
       "<tr><td>Vendas de produtos (" + r.sales.length + ")</td><td class='r'>" + money(r.salesRevenue) + "</td></tr>" +
       "<tr><td>Lucro bruto das vendas</td><td class='r'>" + money(r.salesProfit) + "</td></tr>" +
       "<tr><td>Descontos concedidos</td><td class='r'>" + money(r.discounts) + "</td></tr>" +
