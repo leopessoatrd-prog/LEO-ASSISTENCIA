@@ -552,6 +552,8 @@
   .quote-info span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:650}
   .quote-info span.warn{border-color:color-mix(in srgb,var(--warn) 60%,transparent);color:var(--warn)}
   .quote-link{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:11px 12px;font-size:.86rem;word-break:break-all;min-height:64px;resize:vertical}
+  .quote-message{width:100%;border:1.5px solid color-mix(in srgb,#128c4a 55%,transparent);background:var(--panel);border-radius:14px;padding:13px 14px;font:inherit;font-size:.95rem;line-height:1.55;min-height:230px;resize:vertical;white-space:pre-wrap}
+  .quote-message:focus{outline:2px solid color-mix(in srgb,#128c4a 45%,transparent);outline-offset:1px}
   .quiz-overlay{position:fixed;inset:0;z-index:200;overflow-y:auto;display:none;
     background:radial-gradient(900px 600px at 85% -10%,rgba(255,138,42,.35),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(20,140,160,.45),transparent 60%),linear-gradient(160deg,#0b1e33 0%,#0d2b3d 45%,#123a2e 100%);
     padding:22px 14px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
@@ -1023,10 +1025,13 @@
         <button class="btn" id="btnTestQuiz" type="button">Testar o quiz agora</button>
       </div>
       <div id="quoteLinkWrap" hidden style="margin-top:14px">
-        <label for="quoteLink" style="font-weight:650;font-size:.92rem">Link pronto para enviar ao cliente</label>
+        <label for="quoteMessage" style="font-weight:700;font-size:.95rem">Mensagem pronta para enviar ao cliente <span class="sub">(pode editar antes de copiar)</span></label>
+        <textarea class="quote-message" id="quoteMessage" rows="11" style="margin-top:6px"></textarea>
+        <label for="quoteLink" style="font-weight:650;font-size:.92rem;display:block;margin-top:14px">Link do orçamento (já vai no final da mensagem, abaixo dela)</label>
         <textarea class="quote-link" id="quoteLink" readonly rows="3" style="margin-top:6px"></textarea>
         <div class="row" style="margin-top:10px">
-          <button class="btn primary" id="btnCopyQuoteLink" type="button">Copiar link</button>
+          <button class="btn primary" id="btnCopyQuoteMessage" type="button">Copiar mensagem + link</button>
+          <button class="btn" id="btnCopyQuoteLink" type="button">Copiar só o link</button>
           <button class="btn whats" id="btnShareQuoteLink" type="button">Enviar pelo WhatsApp</button>
         </div>
         <p class="hint" style="margin:10px 0 0">O link já vai <b>sincronizado com a tabela atual</b> (serviços e preços de Produtos + WhatsApp da loja). Se você alterar preços ou cadastrar serviços novos, gere e envie um <b>link novo</b> para o cliente ver os valores atualizados.</p>
@@ -1093,7 +1098,8 @@
     </div>
     <div class="download-box" style="margin-top:16px">
       <h3>Seus dados já ficam salvos automaticamente</h3>
-      <p class="hint">Clientes, produtos, vendas, OS e empresa são salvos sozinhos neste navegador, neste computador/celular — pode fechar e voltar que está tudo aqui. Use o backup só para levar os dados para outro aparelho ou guardar uma cópia de segurança. Atenção: se limpar os dados do navegador sem backup, os cadastros se perdem.</p>
+      <p class="hint">Clientes, produtos, vendas, OS e empresa são salvos sozinhos <b>neste navegador, neste computador/celular</b> — pode fechar e voltar que está tudo aqui.</p>
+      <p class="hint"><b>Importante:</b> o GitHub guarda só o <b>sistema</b> (a página/código), não os seus cadastros. Por isso, ao abrir o sistema em <b>outro aparelho ou outro navegador</b>, os dados <b>não aparecem automaticamente</b> — lá ele começa vazio, separado deste aqui. Para levar tudo para outro aparelho, toque em <b>Exportar backup</b> aqui e depois em <b>Importar backup</b> lá. Atenção: se limpar os dados do navegador sem backup, os cadastros se perdem.</p>
       <div class="row">
         <button class="btn primary" id="btnBackupExport" type="button">Exportar backup (.json)</button>
         <label class="btn" for="importInput">Importar backup</label>
@@ -3013,6 +3019,45 @@
   /* ---------- link de orçamento + quiz do cliente ---------- */
   var QUOTE_CATEGORIES = ["Serviço (tela + mão de obra)", "Peça"];
   var quoteLinkGenerated = false;
+  var lastQuoteLink = "";
+
+  function buildQuoteMessage(link){
+    var loja = state.company.name.trim() || "Assistência Técnica";
+    var cidade = String(state.company.city || "").trim();
+    var lines = [
+      "🔧 *ORÇAMENTO ONLINE — " + loja.toUpperCase() + "* 📱",
+      "",
+      "Olá! 👋 Seu aparelho quebrou ou está com algum problema?",
+      "Agora você faz seu orçamento *sem sair de casa* e já vê o valor na hora! 🚀",
+      "",
+      "✅ Responde em menos de 1 minuto",
+      "✅ Escolhe o aparelho, a marca, o modelo e o problema",
+      "✅ Vê o valor do serviço na hora",
+      "✅ Finaliza direto no nosso WhatsApp"
+    ];
+    if(cidade) lines.push("", "📍 " + loja + " — " + cidade);
+    lines.push(
+      "",
+      "_* Valor pode sofrer alteração, sujeito a análise do aparelho._",
+      "",
+      "👇 *Toque no link abaixo e faça seu orçamento agora:*",
+      link
+    );
+    return lines.join("\n");
+  }
+  function refreshQuoteMessage(link, force){
+    var box = $("quoteMessage");
+    if(!box || !link) return;
+    if(force || !box.value.trim()){
+      box.value = buildQuoteMessage(link);
+    } else if(lastQuoteLink && lastQuoteLink !== link && box.value.indexOf(lastQuoteLink) !== -1){
+      /* mantém a edição do usuário e só troca o link antigo pelo novo */
+      box.value = box.value.split(lastQuoteLink).join(link);
+    } else if(box.value.indexOf(link) === -1){
+      box.value = box.value.replace(/\s+$/, "") + "\n\n👇 *Toque no link abaixo e faça seu orçamento agora:*\n" + link;
+    }
+    lastQuoteLink = link;
+  }
 
   function quoteServicesFromState(){
     return state.products
@@ -3080,7 +3125,7 @@
         (digits ? "WhatsApp da loja: " + esc(state.company.phone) : "Cadastre o WhatsApp da loja em Dados da empresa") + "</span>";
     if(quoteLinkGenerated){
       var link = buildQuoteLink();
-      if(link) $("quoteLink").value = link;
+      if(link){ $("quoteLink").value = link; refreshQuoteMessage(link, false); }
     }
   }
   $("cfgPublicUrl").addEventListener("input", function(){
@@ -3098,33 +3143,38 @@
     }
     var services = quoteServicesFromState();
     quoteLinkGenerated = true;
-    $("quoteLink").value = buildQuoteLink();
+    var link = buildQuoteLink();
+    $("quoteLink").value = link;
+    refreshQuoteMessage(link, true);
     $("quoteLinkWrap").hidden = false;
     renderQuoteInfo();
     toast(services.length
-      ? "Link de orçamento gerado e sincronizado com " + services.length + " serviço(s) cadastrado(s)."
-      : "Link gerado, mas nenhum serviço com preço foi encontrado em Produtos — cadastre os serviços para o quiz mostrar valores.");
-    $("quoteLink").focus(); $("quoteLink").select();
+      ? "Mensagem + link gerados e sincronizados com " + services.length + " serviço(s) cadastrado(s). É só copiar e enviar."
+      : "Mensagem + link gerados, mas nenhum serviço com preço foi encontrado em Produtos — cadastre os serviços para o quiz mostrar valores.");
+    $("quoteMessage").focus(); $("quoteMessage").select();
+  });
+  function copyQuoteText(text, boxId, doneMsg){
+    if(!text) return;
+    function fallback(){
+      var box = $(boxId);
+      box.focus(); box.select();
+      toast("Texto selecionado — aperte Ctrl+C (ou segure e toque em Copiar).");
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+    } else fallback();
+  }
+  $("btnCopyQuoteMessage").addEventListener("click", function(){
+    copyQuoteText($("quoteMessage").value, "quoteMessage",
+      "Mensagem + link copiados. É só colar e enviar para o cliente.");
   });
   $("btnCopyQuoteLink").addEventListener("click", function(){
-    var link = $("quoteLink").value;
-    if(!link) return;
-    function done(){ toast("Link de orçamento copiado. É só colar e enviar para o cliente."); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(link).then(done, function(){
-        $("quoteLink").focus(); $("quoteLink").select();
-        toast("Link selecionado — aperte Ctrl+C (ou segure e toque em Copiar).");
-      });
-    } else {
-      $("quoteLink").focus(); $("quoteLink").select();
-      toast("Link selecionado — aperte Ctrl+C (ou segure e toque em Copiar).");
-    }
+    copyQuoteText($("quoteLink").value, "quoteLink",
+      "Link de orçamento copiado. É só colar e enviar para o cliente.");
   });
   $("btnShareQuoteLink").addEventListener("click", function(){
-    var link = $("quoteLink").value;
-    if(!link) return;
-    var loja = state.company.name.trim() || "Assistência Técnica";
-    var msg = "Olá! Aqui é da " + loja + ". Faça seu orçamento online em menos de 1 minuto, é só responder as perguntinhas neste link:\n" + link;
+    var msg = $("quoteMessage").value.trim();
+    if(!msg) return;
     window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(msg), "_blank", "noopener");
   });
   $("btnTestQuiz").addEventListener("click", function(){
