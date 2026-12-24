@@ -466,7 +466,9 @@
   .legend-chip:active{transform:scale(.95)}
   .legend-chip .dot{width:13px;height:13px;border-radius:4px;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
   .legend-chip.active{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-  .orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px;align-items:stretch}
+  /* 3 OS lado a lado em qualquer tela */
+  .orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+  .order{min-width:0}
   .order-group-title{
     grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:10px 0 -2px;
     font-weight:800;font-size:.98rem;
@@ -527,18 +529,42 @@
   }
   .internal-box h4{margin:0 0 4px;font-size:.98rem}
   .internal-box .hint{margin-bottom:12px}
-  @media (max-width:560px){
-    .orders{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .order{border-radius:20px}
+  @media (max-width:860px){
+    .orders{gap:10px}
     .order-top{padding:13px 12px 11px}
     .order-icon{width:44px;height:44px;border-radius:14px}
     .order-icon svg{width:25px;height:25px}
     .order-body{padding:11px 12px 2px}
     .order-values{padding:9px 12px 11px}
     .order-actions{padding:10px 10px 12px}
-    .order-actions .btn{font-size:.84rem;padding:7px 8px}
   }
-  @media (max-width:380px){.orders{grid-template-columns:1fr}}
+  /* celular: cartão compacto pra manter as 3 OS lado a lado */
+  @media (max-width:640px){
+    #tab-bancada{padding:16px 10px}
+    .orders{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .order{border-radius:16px}
+    .order:hover{transform:none}
+    .order-top{padding:10px 8px 8px;gap:6px}
+    .order-top-row{flex-direction:column;align-items:center;text-align:center;gap:5px}
+    .order-top-row>span{min-width:0}
+    .order-icon{width:36px;height:36px;border-radius:12px}
+    .order-icon svg{width:20px;height:20px}
+    .order .os-num{font-size:.8rem}
+    .order-status{font-size:.68rem;line-height:1.3;overflow-wrap:anywhere}
+    .order .who{font-size:.8rem;text-align:center;overflow-wrap:anywhere}
+    .late-tag{align-self:center;font-size:.66rem;padding:3px 8px;text-align:center}
+    .order-body{padding:8px 8px 2px;gap:4px}
+    .order .defect{font-size:.74rem;line-height:1.4}
+    .order .meta{font-size:.7rem;line-height:1.4}
+    .order-values{padding:7px 8px 8px;gap:2px 8px;margin-top:7px}
+    .order-values .total{font-size:.94rem}
+    .order-values .balance,.order-values .paid-ok{font-size:.72rem}
+    .order-actions{grid-template-columns:1fr;padding:8px 7px 9px;gap:5px}
+    .order-actions select{min-height:36px;padding:5px 6px;font-size:.74rem;border-radius:9px}
+    .order-actions .btn{font-size:.74rem;min-height:34px;padding:5px 4px;border-radius:9px}
+    .order-group-title{font-size:.9rem}
+    .legend-chip{font-size:.78rem;padding:6px 10px;min-height:34px}
+  }
   @media (prefers-reduced-motion:reduce){
     .order,.legend-chip{animation:none;transition:none}
   }
