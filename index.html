@@ -340,8 +340,8 @@
   .home-chip b{display:block;font-size:1.18rem;line-height:1.15}
   .home-chip span{font-size:.78rem;color:rgba(255,255,255,.82)}
   .app-grid{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 12px;
-    margin:34px auto 6px;max-width:680px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px;
+    margin:34px auto 6px;max-width:560px;
   }
   .app-icon{
     background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:9px;
@@ -543,6 +543,87 @@
     .order,.legend-chip{animation:none;transition:none}
   }
 
+  /* ================= LINK DE ORÇAMENTO / QUIZ DO CLIENTE ================= */
+  .config-item-wide{grid-column:1/-1;border-color:color-mix(in srgb,#128c4a 55%,transparent);background:color-mix(in srgb,#128c4a 10%,var(--panel-2))}
+  .config-item-wide:hover{border-color:#128c4a}
+  .quote-box{border:1.5px solid color-mix(in srgb,#128c4a 45%,transparent);border-radius:20px;padding:18px;background:color-mix(in srgb,#128c4a 6%,var(--panel-2));margin:6px 0 4px}
+  .quote-box h3{margin-top:0}
+  .quote-info{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .quote-info span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:650}
+  .quote-info span.warn{border-color:color-mix(in srgb,var(--warn) 60%,transparent);color:var(--warn)}
+  .quote-link{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:11px 12px;font-size:.86rem;word-break:break-all;min-height:64px;resize:vertical}
+  .quiz-overlay{position:fixed;inset:0;z-index:200;overflow-y:auto;display:none;
+    background:radial-gradient(900px 600px at 85% -10%,rgba(255,138,42,.35),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(20,140,160,.45),transparent 60%),linear-gradient(160deg,#0b1e33 0%,#0d2b3d 45%,#123a2e 100%);
+    padding:22px 14px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .quiz-overlay.open{display:block}
+  .quiz-shell{max-width:640px;margin:0 auto}
+  .quiz-head{color:#fff;text-align:center;margin:8px 0 16px;position:relative}
+  .quiz-head .q-mark{width:62px;height:62px;margin:0 auto 10px;border-radius:19px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#ff9a3d,#e85d04);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .quiz-head .q-mark svg{width:32px;height:32px}
+  .quiz-head h2{color:#fff;font-size:1.45rem;margin:0}
+  .quiz-head p{color:rgba(255,255,255,.85);margin:5px 0 0;font-size:.95rem}
+  .quiz-close{position:absolute;top:0;right:0;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px}
+  .quiz-card{background:var(--panel);color:var(--ink);border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:panelIn .38s cubic-bezier(.22,1,.36,1) both}
+  .quiz-progress{height:8px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+  .quiz-progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff9a3d,#e85d04);transition:width .45s cubic-bezier(.22,1,.36,1)}
+  .quiz-step-label{color:var(--muted);font-size:.83rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 4px}
+  .quiz-card h3{margin:0 0 6px;font-size:1.28rem;line-height:1.25}
+  .quiz-sub{color:var(--muted);margin:0 0 16px;line-height:1.5;font-size:.95rem}
+  .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .quiz-options.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quiz-opt{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;background:var(--panel-2);border:2px solid var(--line);border-radius:19px;padding:16px 10px;font-weight:700;font-size:.95rem;line-height:1.3;transition:transform .22s cubic-bezier(.34,1.6,.64,1),border-color .2s,background .2s}
+  .quiz-opt:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .quiz-opt:active{transform:scale(.96)}
+  .quiz-opt.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel-2))}
+  .quiz-opt .q-tile{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;color:#fff;box-shadow:0 9px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+  .quiz-opt .q-tile svg{width:28px;height:28px}
+  .quiz-opt small{color:var(--muted);font-weight:550;font-size:.8rem}
+  .quiz-chips{display:flex;flex-wrap:wrap;gap:9px;max-height:300px;overflow-y:auto;padding:2px}
+  .quiz-chip{border:2px solid var(--line);background:var(--panel-2);border-radius:999px;padding:10px 16px;font-weight:700;min-height:46px;transition:transform .2s cubic-bezier(.34,1.6,.64,1),border-color .2s,background .2s}
+  .quiz-chip:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .quiz-chip:active{transform:scale(.95)}
+  .quiz-chip.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--panel-2))}
+  .quiz-chip.unknown{border-style:dashed;color:var(--muted)}
+  .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .quiz-actions .btn{flex:1 1 150px;min-height:52px;font-size:1rem;border-radius:15px}
+  .quiz-photo{margin-top:16px;border:2px dashed var(--line);border-radius:19px;padding:15px;text-align:center;background:var(--panel-2)}
+  .quiz-photo b{display:block;margin-bottom:4px}
+  .quiz-photo p{color:var(--muted);margin:0 0 12px;font-size:.9rem;line-height:1.45}
+  .quiz-photo img{max-width:100%;max-height:230px;border-radius:14px;display:block;margin:0 auto 12px}
+  .quiz-scan{text-align:center;padding:26px 6px 14px}
+  .quiz-radar{width:104px;height:104px;margin:0 auto 18px;border-radius:50%;position:relative;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#34c759,#12805c);box-shadow:0 16px 36px rgba(18,128,92,.45)}
+  .quiz-radar svg{width:48px;height:48px}
+  .quiz-radar::before,.quiz-radar::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(52,199,89,.55);animation:quizPing 1.5s ease-out infinite}
+  .quiz-radar::after{animation-delay:.7s}
+  @keyframes quizPing{from{transform:scale(1);opacity:1}to{transform:scale(1.75);opacity:0}}
+  .quiz-scan p{color:var(--muted);margin:6px 0 0;line-height:1.5}
+  .quiz-result-service{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel-2);border:2px solid var(--line);border-radius:18px;padding:15px 17px;margin-top:11px;transition:border-color .2s,background .2s,transform .2s}
+  .quiz-result-service:hover{transform:translateY(-2px)}
+  .quiz-result-service.selected{border-color:#128c4a;background:color-mix(in srgb,#128c4a 10%,var(--panel-2))}
+  .quiz-result-service b{display:block;line-height:1.35}
+  .quiz-result-service small{color:var(--muted)}
+  .quiz-result-service .q-price{font-weight:850;font-size:1.12rem;color:#128c4a;white-space:nowrap}
+  .quiz-total{margin-top:18px;text-align:center;background:linear-gradient(145deg,#12805c,#0b5c40);color:#fff;border-radius:21px;padding:19px 16px 15px;box-shadow:0 16px 36px rgba(11,92,64,.4)}
+  .quiz-total span{display:block;font-size:.88rem;color:rgba(255,255,255,.85);font-weight:650}
+  .quiz-total b{display:block;font-size:2.35rem;line-height:1.15;letter-spacing:-.01em}
+  .quiz-disclaimer{font-size:.72rem;color:var(--muted);text-align:center;margin:9px 4px 0;line-height:1.4}
+  .quiz-notfound{text-align:center;padding:8px 2px 2px}
+  .quiz-notfound .q-tile-big{width:78px;height:78px;margin:4px auto 14px;border-radius:24px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#f59e0b,#d97706);box-shadow:0 14px 30px rgba(217,119,6,.42)}
+  .quiz-notfound .q-tile-big svg{width:40px;height:40px}
+  .quiz-summary{background:var(--panel-2);border:1px solid var(--line);border-radius:17px;padding:14px 16px;margin-top:16px;line-height:1.65;font-size:.95rem;overflow-wrap:anywhere}
+  .quiz-summary b{color:var(--muted);font-weight:650}
+  @media (max-width:520px){
+    .quiz-card{padding:18px 15px;border-radius:22px}
+    .quiz-options.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .quiz-total b{font-size:2rem}
+    .quiz-close{position:static;margin-bottom:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .quiz-card{animation:none}
+    .quiz-radar::before,.quiz-radar::after{animation:none}
+    .quiz-opt,.quiz-chip,.quiz-progress i{transition:none}
+  }
+
 </style>
 </head>
 <body>
@@ -582,7 +663,6 @@
       <button class="app-icon" type="button" data-go="produtos"><span class="app-tile tile-produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><span class="app-badge" id="badgeProdutos" hidden>0</span></span>Produtos</button>
       <button class="app-icon" type="button" data-go="vendas"><span class="app-tile tile-vendas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 11h10.4l2-8H7"/></svg></span>Vendas</button>
       <button class="app-icon" type="button" data-go="relatorios"><span class="app-tile tile-relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>Relatórios</button>
-      <button class="app-icon" type="button" data-go="empresa"><span class="app-tile tile-config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>Configurações</button>
     </div>
   </section>
 
@@ -923,10 +1003,34 @@
     <h2>Configurações</h2>
     <p class="hint">Dados da empresa, logo, garantia, mensagens e backup — tudo <b>salvo automaticamente</b> neste aparelho ao digitar.</p>
     <div class="config-menu">
+      <button class="config-item config-item-wide" type="button" data-cfg-go="cfgOrcamento"><span class="ci-tile tile-whats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></span><span><b>Gerar link de orçamento</b><span>Quiz interativo pro cliente preencher e ver o valor dos seus serviços cadastrados</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgEmpresa"><span class="ci-tile tile-bancada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><span><b>Dados da empresa</b><span>Nome, endereço, telefone, CNPJ e cor do documento</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgLogo"><span class="ci-tile tile-produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span><b>Logo</b><span>Imagem que sai no documento impresso</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgGarantia"><span class="ci-tile tile-os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span><span><b>Garantia e WhatsApp</b><span>Texto do termo e modelo da mensagem ao cliente</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgBackup"><span class="ci-tile tile-config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span><span><b>Backup e ajustes</b><span>Garantia padrão, marcas cadastradas e cópia de segurança</span></span></button>
+    </div>
+
+    <div class="quote-box" id="cfgOrcamento">
+      <h3>Link de orçamento para o cliente</h3>
+      <p class="hint">Gere um link e mande para o cliente (WhatsApp, Instagram, status…). Ao abrir, ele responde um <b>quiz com ícones</b>: nome, aparelho, marca e modelo (com opção de <b>mandar foto</b> se não souber) e o problema. O sistema faz a <b>varredura nos serviços cadastrados em Produtos</b> e mostra o valor na hora — ou avisa que o serviço não foi encontrado e oferece simular no privado. No final, o botão <b>Finalizar orçamento</b> manda todas as informações para o <b>WhatsApp da loja</b>.</p>
+      <div class="field">
+        <label for="cfgPublicUrl">Endereço público do sistema <span class="sub">(o link publicado onde o cliente vai abrir o quiz)</span></label>
+        <input type="url" id="cfgPublicUrl" placeholder="https://seu-sistema-publicado/" autocomplete="off" />
+      </div>
+      <div class="quote-info" id="quoteInfo"></div>
+      <div class="row">
+        <button class="btn whats" id="btnGenQuoteLink" type="button">Gerar link de orçamento</button>
+        <button class="btn" id="btnTestQuiz" type="button">Testar o quiz agora</button>
+      </div>
+      <div id="quoteLinkWrap" hidden style="margin-top:14px">
+        <label for="quoteLink" style="font-weight:650;font-size:.92rem">Link pronto para enviar ao cliente</label>
+        <textarea class="quote-link" id="quoteLink" readonly rows="3" style="margin-top:6px"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" id="btnCopyQuoteLink" type="button">Copiar link</button>
+          <button class="btn whats" id="btnShareQuoteLink" type="button">Enviar pelo WhatsApp</button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">O link já vai <b>sincronizado com a tabela atual</b> (serviços e preços de Produtos + WhatsApp da loja). Se você alterar preços ou cadastrar serviços novos, gere e envie um <b>link novo</b> para o cliente ver os valores atualizados.</p>
+      </div>
     </div>
 
     <h3 id="cfgEmpresa">Dados da empresa</h3>
@@ -1022,6 +1126,19 @@
       <button class="btn danger" id="btnConfirmDelete" type="button">Sim, excluir</button>
       <button class="btn" id="btnCancelDelete" type="button">Cancelar</button>
     </div>
+  </div>
+</div>
+
+<!-- ================= QUIZ DE ORÇAMENTO (CLIENTE) ================= -->
+<div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="Orçamento online">
+  <div class="quiz-shell">
+    <div class="quiz-head">
+      <button class="quiz-close" id="btnCloseQuiz" type="button" hidden>Fechar teste ✕</button>
+      <div class="q-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+      <h2 id="quizCompany">Assistência Técnica</h2>
+      <p>Orçamento online em menos de 1 minuto</p>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
   </div>
 </div>
 
@@ -1143,7 +1260,7 @@
       nextSaleNumber: 1,
       customBrands: [],
       customModels: {},
-      settings: { warrantyDays: 90 },
+      settings: { warrantyDays: 90, publicUrl: "https://leopessoatrd-prog.github.io/LEO-ASSISTENCIA/" },
       savedAt: 0
     };
   }
@@ -1184,8 +1301,12 @@
           s.customModels[k] = raw.customModels[k].filter(function(x){ return typeof x === "string" && x.trim(); });
       });
     }
-    if(raw.settings && typeof raw.settings === "object" && +raw.settings.warrantyDays >= 0)
-      s.settings.warrantyDays = Math.round(+raw.settings.warrantyDays);
+    if(raw.settings && typeof raw.settings === "object"){
+      if(+raw.settings.warrantyDays >= 0)
+        s.settings.warrantyDays = Math.round(+raw.settings.warrantyDays);
+      if(typeof raw.settings.publicUrl === "string" && raw.settings.publicUrl.trim())
+        s.settings.publicUrl = raw.settings.publicUrl.trim();
+    }
     s.company.accent = safeAccent(s.company.accent);
     s.company.logo = safeLogo(s.company.logo);
     [s.orders, s.clients, s.products, s.sales].forEach(function(list){
@@ -1323,6 +1444,7 @@
     $("cAccent").value = state.company.accent || "#e86a17";
     $("warrantyText").value = state.warranty;
     $("cfgWarrantyDays").value = state.settings.warrantyDays;
+    $("cfgPublicUrl").value = state.settings.publicUrl || "";
     $("whatsappText").value = state.whatsapp;
     renderBrand();
   }
@@ -1426,6 +1548,7 @@
     }).length;
     var bp = $("badgeProdutos"); bp.textContent = low; bp.hidden = low === 0;
     renderCustomCatalog();
+    if(typeof renderQuoteInfo === "function") renderQuoteInfo();
   }
   function renderCustomCatalog(){
     var el = $("customCatalog");
@@ -2887,6 +3010,528 @@
       "Relatório " + periodLabel);
   });
 
+  /* ---------- link de orçamento + quiz do cliente ---------- */
+  var QUOTE_CATEGORIES = ["Serviço (tela + mão de obra)", "Peça"];
+  var quoteLinkGenerated = false;
+
+  function quoteServicesFromState(){
+    return state.products
+      .filter(function(pr){ return QUOTE_CATEGORIES.indexOf(pr.category) !== -1 && num(pr.price) > 0 && String(pr.name || "").trim(); })
+      .map(function(pr){ return {n:String(pr.name).trim(), p:num(pr.price), c:pr.category}; });
+  }
+  function quoteDataFromState(){
+    return {
+      company:{ name: state.company.name.trim() || "Assistência Técnica",
+                phone: state.company.phone || "", city: state.company.city || "" },
+      services: quoteServicesFromState(),
+      customBrands: state.customBrands.slice(),
+      customModels: state.customModels
+    };
+  }
+  function storeWhatsDigits(phone){
+    var d = String(phone || "").replace(/\D/g, "");
+    if(d.length < 10) return "";
+    if(d.length <= 11) d = "55" + d;
+    return d;
+  }
+  function encodeQuotePayload(data){
+    var payload = {
+      v:1,
+      e:[data.company.name, data.company.phone, data.company.city],
+      s:data.services.map(function(sv){ return [sv.n, sv.p, sv.c]; }),
+      b:data.customBrands || [],
+      m:data.customModels || {}
+    };
+    var json = JSON.stringify(payload);
+    var b64 = btoa(unescape(encodeURIComponent(json)));
+    return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decodeQuotePayload(code){
+    try{
+      var b64 = String(code || "").replace(/-/g, "+").replace(/_/g, "/");
+      while(b64.length % 4) b64 += "=";
+      var payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if(!payload || !Array.isArray(payload.s)) return null;
+      var e = Array.isArray(payload.e) ? payload.e : [];
+      return {
+        company:{ name:String(e[0] || "Assistência Técnica"), phone:String(e[1] || ""), city:String(e[2] || "") },
+        services: payload.s.filter(function(x){ return Array.isArray(x) && x[0] && num(x[1]) > 0; })
+          .map(function(x){ return {n:String(x[0]), p:num(x[1]), c:String(x[2] || "")}; }),
+        customBrands: Array.isArray(payload.b) ? payload.b.filter(function(x){ return typeof x === "string"; }) : [],
+        customModels: (payload.m && typeof payload.m === "object") ? payload.m : {}
+      };
+    }catch(err){ return null; }
+  }
+  function buildQuoteLink(){
+    var base = String(state.settings.publicUrl || "").trim();
+    if(!/^https?:\/\//i.test(base)) return "";
+    base = base.split("#")[0];
+    if(!/\/$/.test(base) && !/\.html?$/i.test(base)) base += "/";
+    return base + "#orcamento=" + encodeQuotePayload(quoteDataFromState());
+  }
+  function renderQuoteInfo(){
+    var el = $("quoteInfo");
+    if(!el) return;
+    var services = quoteServicesFromState();
+    var digits = storeWhatsDigits(state.company.phone);
+    el.innerHTML =
+      '<span' + (services.length ? "" : ' class="warn"') + ">" + services.length + " serviço(s)/peça(s) com preço em Produtos</span>" +
+      '<span' + (digits ? "" : ' class="warn"') + ">" +
+        (digits ? "WhatsApp da loja: " + esc(state.company.phone) : "Cadastre o WhatsApp da loja em Dados da empresa") + "</span>";
+    if(quoteLinkGenerated){
+      var link = buildQuoteLink();
+      if(link) $("quoteLink").value = link;
+    }
+  }
+  $("cfgPublicUrl").addEventListener("input", function(){
+    state.settings.publicUrl = $("cfgPublicUrl").value.trim();
+    markDirty(); renderQuoteInfo();
+  });
+  $("btnGenQuoteLink").addEventListener("click", function(){
+    if(!/^https?:\/\//i.test(String(state.settings.publicUrl || "").trim())){
+      toast("Informe o endereço público do sistema (o link publicado) para gerar o link do cliente.");
+      $("cfgPublicUrl").focus(); return;
+    }
+    if(!storeWhatsDigits(state.company.phone)){
+      toast("Cadastre o Telefone / WhatsApp da loja em Dados da empresa — é para ele que o orçamento chega.");
+      $("cPhone").focus(); return;
+    }
+    var services = quoteServicesFromState();
+    quoteLinkGenerated = true;
+    $("quoteLink").value = buildQuoteLink();
+    $("quoteLinkWrap").hidden = false;
+    renderQuoteInfo();
+    toast(services.length
+      ? "Link de orçamento gerado e sincronizado com " + services.length + " serviço(s) cadastrado(s)."
+      : "Link gerado, mas nenhum serviço com preço foi encontrado em Produtos — cadastre os serviços para o quiz mostrar valores.");
+    $("quoteLink").focus(); $("quoteLink").select();
+  });
+  $("btnCopyQuoteLink").addEventListener("click", function(){
+    var link = $("quoteLink").value;
+    if(!link) return;
+    function done(){ toast("Link de orçamento copiado. É só colar e enviar para o cliente."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done, function(){
+        $("quoteLink").focus(); $("quoteLink").select();
+        toast("Link selecionado — aperte Ctrl+C (ou segure e toque em Copiar).");
+      });
+    } else {
+      $("quoteLink").focus(); $("quoteLink").select();
+      toast("Link selecionado — aperte Ctrl+C (ou segure e toque em Copiar).");
+    }
+  });
+  $("btnShareQuoteLink").addEventListener("click", function(){
+    var link = $("quoteLink").value;
+    if(!link) return;
+    var loja = state.company.name.trim() || "Assistência Técnica";
+    var msg = "Olá! Aqui é da " + loja + ". Faça seu orçamento online em menos de 1 minuto, é só responder as perguntinhas neste link:\n" + link;
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+  $("btnTestQuiz").addEventListener("click", function(){
+    openQuiz(quoteDataFromState(), true);
+  });
+  $("btnCloseQuiz").addEventListener("click", function(){
+    $("quizOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  });
+
+  /* ----- quiz ----- */
+  function qIcon(path, color){
+    return '<span class="q-tile" style="background:' + color + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg></span>";
+  }
+  var QUIZ_TYPES = [
+    {id:"Celular",    label:"Celular",    color:"linear-gradient(145deg,#4da3ff,#1f6fd6)", icon:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'},
+    {id:"Notebook",   label:"Notebook",   color:"linear-gradient(145deg,#b06ee8,#7c3aed)", icon:'<rect x="5" y="4.5" width="14" height="11" rx="1.5"/><path d="M2.5 19.5h19l-1.8-4H4.3l-1.8 4z"/>'},
+    {id:"Impressora", label:"Impressora", color:"linear-gradient(145deg,#2dd4bf,#0e7490)", icon:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/>'},
+    {id:"Outro",      label:"Outro aparelho", color:"linear-gradient(145deg,#ff9a3d,#e85d04)", icon:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>'}
+  ];
+  var QUIZ_PROBLEMS = {
+    "Celular":[
+      {id:"tela", label:"Tela quebrada ou trincada", color:"linear-gradient(145deg,#ef4444,#b91c1c)", icon:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="m9 6 3 4-2.5 2L13 16"/>', keys:["tela","display","frontal","lcd","vidro","touch"]},
+      {id:"bateria", label:"Bateria fraca ou inchada", color:"linear-gradient(145deg,#f59e0b,#d97706)", icon:'<rect x="2.5" y="8" width="17" height="9" rx="2"/><path d="M22 11v3M6 11.5v2M10 11.5v2"/>', keys:["bateria"]},
+      {id:"carga", label:"Não carrega", color:"linear-gradient(145deg,#eab308,#a16207)", icon:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/>', keys:["conector","carga","carregamento","dock","flex de carga"]},
+      {id:"liga", label:"Não liga", color:"linear-gradient(145deg,#64748b,#334155)", icon:'<path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/>', keys:["placa","curto","nao liga","power"]},
+      {id:"camera", label:"Câmera com defeito", color:"linear-gradient(145deg,#a855f7,#7e22ce)", icon:'<path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/>', keys:["camera","lente"]},
+      {id:"audio", label:"Som ou microfone", color:"linear-gradient(145deg,#3b82f6,#1d4ed8)", icon:'<path d="M4 10v4h3.5L12 18V6l-4.5 4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>', keys:["alto falante","autofalante","auricular","microfone","campainha","som"]},
+      {id:"molhou", label:"Molhou / caiu na água", color:"linear-gradient(145deg,#06b6d4,#0e7490)", icon:'<path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 1 1-12 0C6 10.7 9 7.5 12 3.5z"/>', keys:["banho","limpeza","oxidacao","desoxidacao","molhou"]},
+      {id:"lento", label:"Travando ou lento", color:"linear-gradient(145deg,#22c55e,#15803d)", icon:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>', keys:["formatacao","software","sistema","atualizacao","memoria"]},
+      {id:"botoes", label:"Botões com defeito", color:"linear-gradient(145deg,#ec4899,#be185d)", icon:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M17 8h2.5M17 12h2.5"/>', keys:["botao","botoes","flex","volume"]},
+      {id:"outro", label:"Outro problema", color:"linear-gradient(145deg,#9aa7b4,#4b5a6a)", icon:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', keys:[]}
+    ],
+    "Notebook":[
+      {id:"tela", label:"Tela quebrada ou sem imagem", color:"linear-gradient(145deg,#ef4444,#b91c1c)", icon:'<rect x="5" y="4.5" width="14" height="11" rx="1.5"/><path d="m8 7 3 3-2 1.5L12 14M2.5 19.5h19"/>', keys:["tela","display","lcd"]},
+      {id:"bateria", label:"Bateria ou carregador", color:"linear-gradient(145deg,#f59e0b,#d97706)", icon:'<rect x="2.5" y="8" width="17" height="9" rx="2"/><path d="M22 11v3M6 11.5v2"/>', keys:["bateria","fonte","carregador"]},
+      {id:"teclado", label:"Teclado com defeito", color:"linear-gradient(145deg,#3b82f6,#1d4ed8)", icon:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14.5h10"/>', keys:["teclado"]},
+      {id:"liga", label:"Não liga", color:"linear-gradient(145deg,#64748b,#334155)", icon:'<path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/>', keys:["placa","curto","nao liga"]},
+      {id:"lento", label:"Lento / quero SSD", color:"linear-gradient(145deg,#22c55e,#15803d)", icon:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>', keys:["ssd","hd","formatacao","memoria","upgrade","limpeza"]},
+      {id:"carcaca", label:"Dobradiça ou carcaça", color:"linear-gradient(145deg,#a855f7,#7e22ce)", icon:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>', keys:["dobradica","carcaca","reparo"]},
+      {id:"outro", label:"Outro problema", color:"linear-gradient(145deg,#9aa7b4,#4b5a6a)", icon:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', keys:[]}
+    ],
+    "Impressora":[
+      {id:"imprime", label:"Não imprime", color:"linear-gradient(145deg,#ef4444,#b91c1c)", icon:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/>', keys:["cabeca","impressao","reparo","manutencao"]},
+      {id:"papel", label:"Papel enroscando", color:"linear-gradient(145deg,#f59e0b,#d97706)", icon:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>', keys:["rolete","papel","tracionador","reparo"]},
+      {id:"tinta", label:"Falha na tinta / cores", color:"linear-gradient(145deg,#a855f7,#7e22ce)", icon:'<path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 1 1-12 0C6 10.7 9 7.5 12 3.5z"/>', keys:["cabeca","limpeza","tinta","desentupimento"]},
+      {id:"wifi", label:"Wi-Fi / instalação", color:"linear-gradient(145deg,#3b82f6,#1d4ed8)", icon:'<path d="M4 10.5a12 12 0 0 1 16 0M7 14a7.5 7.5 0 0 1 10 0"/><circle cx="12" cy="18" r="1.4"/>', keys:["wifi","instalacao","configuracao","rede"]},
+      {id:"outro", label:"Outro problema", color:"linear-gradient(145deg,#9aa7b4,#4b5a6a)", icon:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', keys:[]}
+    ]
+  };
+  QUIZ_PROBLEMS["Outro"] = QUIZ_PROBLEMS["Celular"];
+
+  var quiz = null;
+  function openQuiz(data, isPreview){
+    quiz = {
+      data:data, preview:!!isPreview, step:1,
+      name:"", phone:"", type:"", brand:"", brandUnknown:false,
+      model:"", modelUnknown:false, modelOther:"", photo:false,
+      problem:null, detail:"", results:[], selected:-1
+    };
+    $("quizCompany").textContent = data.company.name || "Assistência Técnica";
+    $("btnCloseQuiz").hidden = !isPreview;
+    $("quizOverlay").classList.add("open");
+    $("quizOverlay").scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    renderQuizStep();
+  }
+  function quizHead(stepLabel, title, sub, pct){
+    return '<div class="quiz-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="quiz-step-label">' + esc(stepLabel) + "</p><h3>" + esc(title) + "</h3>" +
+      (sub ? '<p class="quiz-sub">' + esc(sub) + "</p>" : "");
+  }
+  function renderQuizStep(){
+    var card = $("quizCard");
+    $("quizOverlay").scrollTop = 0;
+    if(quiz.step === 1){
+      card.innerHTML = quizHead("Passo 1 de 5", "Olá! Como você se chama?",
+        "Preencha rapidinho que já calculamos o orçamento do seu aparelho.", 12) +
+        '<div class="field"><label for="qName">Seu nome *</label>' +
+        '<input type="text" id="qName" placeholder="Ex.: Maria Silva" autocomplete="name" value="' + esc(quiz.name) + '" /></div>' +
+        '<div class="field" style="margin-top:12px"><label for="qPhone">Seu WhatsApp <span class="sub">(opcional, com DDD)</span></label>' +
+        '<input type="tel" id="qPhone" placeholder="(99) 99999-9999" autocomplete="tel" value="' + esc(quiz.phone) + '" /></div>' +
+        '<div class="quiz-actions"><button class="btn primary" type="button" id="qNext">Continuar →</button></div>';
+      $("qName").focus();
+      function go1(){
+        quiz.name = $("qName").value.trim();
+        quiz.phone = $("qPhone").value.trim();
+        if(quiz.name.length < 2){ toast("Conta pra gente seu nome para continuar."); $("qName").focus(); return; }
+        quiz.step = 2; renderQuizStep();
+      }
+      $("qNext").addEventListener("click", go1);
+      $("qName").addEventListener("keydown", function(ev){ if(ev.key === "Enter") go1(); });
+    }
+    else if(quiz.step === 2){
+      card.innerHTML = quizHead("Passo 2 de 5", quiz.name.split(" ")[0] + ", qual é o aparelho?",
+        "Toque no ícone do seu aparelho.", 32) +
+        '<div class="quiz-options">' + QUIZ_TYPES.map(function(t){
+          return '<button class="quiz-opt' + (quiz.type === t.id ? " selected" : "") + '" type="button" data-qtype="' + esc(t.id) + '">' +
+            qIcon(t.icon, t.color) + esc(t.label) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="quiz-actions"><button class="btn" type="button" id="qBack">← Voltar</button></div>';
+      card.querySelectorAll("[data-qtype]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var changed = quiz.type !== b.getAttribute("data-qtype");
+          quiz.type = b.getAttribute("data-qtype");
+          if(changed){ quiz.brand = ""; quiz.brandUnknown = false; quiz.model = ""; quiz.modelUnknown = false; quiz.problem = null; }
+          quiz.step = 3; renderQuizStep();
+        });
+      });
+      $("qBack").addEventListener("click", function(){ quiz.step = 1; renderQuizStep(); });
+    }
+    else if(quiz.step === 3){
+      var catalog = BRAND_MODELS[quiz.type] || {};
+      var brands = Object.keys(catalog);
+      (quiz.data.customBrands || []).forEach(function(b){ if(brands.indexOf(b) === -1) brands.push(b); });
+      card.innerHTML = quizHead("Passo 3 de 5", "Qual é a marca?",
+        brands.length ? "Toque na marca do seu " + quiz.type.toLowerCase() + ". Se não souber, sem problema: escolha “Não sei a marca”." : "Digite a marca do aparelho, ou escolha “Não sei a marca”.", 52) +
+        (brands.length ? '<div class="quiz-chips">' + brands.map(function(b){
+            return '<button class="quiz-chip' + (quiz.brand === b ? " selected" : "") + '" type="button" data-qbrand="' + esc(b) + '">' + esc(b) + "</button>";
+          }).join("") +
+          '<button class="quiz-chip unknown' + (quiz.brandUnknown ? " selected" : "") + '" type="button" data-qbrand="__unknown__">Não sei a marca</button></div>'
+        : '<div class="field"><label for="qBrandOther">Marca</label><input type="text" id="qBrandOther" placeholder="Ex.: Samsung" autocomplete="off" value="' + esc(quiz.brand) + '" /></div>' +
+          '<div class="quiz-chips" style="margin-top:12px"><button class="quiz-chip unknown" type="button" data-qbrand="__unknown__">Não sei a marca</button></div>') +
+        '<div class="quiz-actions"><button class="btn" type="button" id="qBack">← Voltar</button>' +
+        (brands.length ? "" : '<button class="btn primary" type="button" id="qNext">Continuar →</button>') + "</div>";
+      card.querySelectorAll("[data-qbrand]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var v = b.getAttribute("data-qbrand");
+          if(v === "__unknown__"){ quiz.brand = ""; quiz.brandUnknown = true; }
+          else { if(quiz.brand !== v){ quiz.model = ""; quiz.modelUnknown = false; } quiz.brand = v; quiz.brandUnknown = false; }
+          quiz.step = 4; renderQuizStep();
+        });
+      });
+      var next3 = $("qNext");
+      if(next3) next3.addEventListener("click", function(){
+        quiz.brand = $("qBrandOther").value.trim(); quiz.brandUnknown = !quiz.brand;
+        quiz.step = 4; renderQuizStep();
+      });
+      $("qBack").addEventListener("click", function(){ quiz.step = 2; renderQuizStep(); });
+    }
+    else if(quiz.step === 4){
+      var catalog4 = BRAND_MODELS[quiz.type] || {};
+      var models = quiz.brand ? (catalog4[quiz.brand] || []).slice() : [];
+      ((quiz.data.customModels || {})[quiz.brand] || []).forEach(function(m){
+        if(models.indexOf(m) === -1) models.push(m);
+      });
+      card.innerHTML = quizHead("Passo 4 de 5", "E qual é o modelo?",
+        quiz.brandUnknown
+          ? "Sem problema não saber! Mande uma foto do aparelho aqui embaixo, ou digite o que estiver escrito nele."
+          : "Toque no modelo do seu " + esc(quiz.brand) + ". Não achou ou não sabe? Digite abaixo ou mande uma foto.", 72) +
+        (models.length ? '<div class="quiz-chips">' + models.map(function(m){
+            return '<button class="quiz-chip' + (quiz.model === m && !quiz.modelUnknown ? " selected" : "") + '" type="button" data-qmodel="' + esc(m) + '">' + esc(m) + "</button>";
+          }).join("") + "</div>" : "") +
+        '<div class="field" style="margin-top:14px"><label for="qModelOther">Outro modelo <span class="sub">(digite se não estiver na lista)</span></label>' +
+        '<input type="text" id="qModelOther" placeholder="Ex.: Galaxy A05" autocomplete="off" value="' + esc(quiz.modelOther) + '" /></div>' +
+        '<div class="quiz-chips" style="margin-top:12px"><button class="quiz-chip unknown' + (quiz.modelUnknown ? " selected" : "") + '" type="button" id="qModelUnknown">Não sei o modelo</button></div>' +
+        '<div class="quiz-photo"><b>Não sabe o modelo? Mande uma foto do aparelho</b>' +
+        "<p>Tire ou escolha uma foto dele. Ao finalizar, você anexa a foto na conversa do WhatsApp para a loja identificar.</p>" +
+        '<img id="qPhotoPreview" alt="Foto do seu aparelho" hidden />' +
+        '<label class="btn" for="qPhotoInput" id="qPhotoLabel">Enviar foto do aparelho</label>' +
+        '<input type="file" id="qPhotoInput" accept="image/*" hidden /></div>' +
+        '<div class="quiz-actions"><button class="btn" type="button" id="qBack">← Voltar</button>' +
+        '<button class="btn primary" type="button" id="qNext">Continuar →</button></div>';
+      card.querySelectorAll("[data-qmodel]").forEach(function(b){
+        b.addEventListener("click", function(){
+          quiz.model = b.getAttribute("data-qmodel");
+          quiz.modelUnknown = false; quiz.modelOther = "";
+          quiz.step = 5; renderQuizStep();
+        });
+      });
+      $("qModelUnknown").addEventListener("click", function(){
+        quiz.modelUnknown = !quiz.modelUnknown;
+        if(quiz.modelUnknown){ quiz.model = ""; }
+        renderQuizStep();
+      });
+      $("qPhotoInput").addEventListener("change", function(){
+        var file = $("qPhotoInput").files && $("qPhotoInput").files[0];
+        if(!file) return;
+        var reader = new FileReader();
+        reader.onload = function(){
+          var img = $("qPhotoPreview");
+          img.src = reader.result; img.hidden = false;
+          $("qPhotoLabel").textContent = "Trocar a foto";
+          quiz.photo = true;
+          toast("Foto anexada. No final, envie ela na conversa do WhatsApp.");
+        };
+        reader.readAsDataURL(file);
+      });
+      $("qNext").addEventListener("click", function(){
+        quiz.modelOther = $("qModelOther").value.trim();
+        if(quiz.modelOther){ quiz.model = quiz.modelOther; quiz.modelUnknown = false; }
+        if(!quiz.model && !quiz.modelUnknown && !quiz.photo){
+          toast("Escolha o modelo, digite outro, marque “Não sei o modelo” ou envie uma foto.");
+          return;
+        }
+        if(!quiz.model) quiz.modelUnknown = true;
+        quiz.step = 5; renderQuizStep();
+      });
+      $("qBack").addEventListener("click", function(){ quiz.step = 3; renderQuizStep(); });
+    }
+    else if(quiz.step === 5){
+      var problems = QUIZ_PROBLEMS[quiz.type] || QUIZ_PROBLEMS["Celular"];
+      card.innerHTML = quizHead("Passo 5 de 5", "Qual é o problema?",
+        "Toque no que está acontecendo com o aparelho. Depois a gente consulta a tabela da loja na hora.", 90) +
+        '<div class="quiz-options">' + problems.map(function(pr){
+          return '<button class="quiz-opt' + (quiz.problem && quiz.problem.id === pr.id ? " selected" : "") + '" type="button" data-qproblem="' + esc(pr.id) + '">' +
+            qIcon(pr.icon, pr.color) + esc(pr.label) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="field" style="margin-top:14px"><label for="qDetail">Quer contar mais algum detalhe? <span class="sub">(opcional)</span></label>' +
+        '<textarea id="qDetail" rows="2" placeholder="Ex.: caiu no chão ontem e a tela apagou de um lado">' + esc(quiz.detail) + "</textarea></div>" +
+        '<div class="quiz-actions"><button class="btn" type="button" id="qBack">← Voltar</button>' +
+        '<button class="btn primary" type="button" id="qSearch" ' + (quiz.problem ? "" : "disabled") + ">Ver meu orçamento</button></div>";
+      card.querySelectorAll("[data-qproblem]").forEach(function(b){
+        b.addEventListener("click", function(){
+          quiz.detail = $("qDetail").value.trim();
+          quiz.problem = problems.filter(function(pr){ return pr.id === b.getAttribute("data-qproblem"); })[0] || null;
+          renderQuizStep();
+        });
+      });
+      $("qBack").addEventListener("click", function(){
+        quiz.detail = $("qDetail").value.trim();
+        quiz.step = 4; renderQuizStep();
+      });
+      $("qSearch").addEventListener("click", function(){
+        quiz.detail = $("qDetail").value.trim();
+        if(!quiz.problem){ toast("Toque no problema do aparelho para continuar."); return; }
+        quiz.step = 6; renderQuizStep();
+      });
+    }
+    else if(quiz.step === 6){
+      card.innerHTML = '<div class="quiz-scan"><div class="quiz-radar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></div>' +
+        "<h3>Consultando a tabela da loja…</h3>" +
+        "<p>Fazendo a varredura nos serviços cadastrados<br />para o seu " + esc(quizDeviceLabel()) + ".</p></div>";
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(function(){
+        if(!quiz || quiz.step !== 6) return;
+        quiz.results = matchQuizServices();
+        quiz.selected = quiz.results.length ? 0 : -1;
+        quiz.step = 7; renderQuizStep();
+      }, reduced ? 350 : 1500);
+    }
+    else if(quiz.step === 7){
+      renderQuizResult(card);
+    }
+  }
+  function quizDeviceLabel(){
+    var parts = [quiz.brand, quiz.model].filter(Boolean).join(" ");
+    if(parts) return parts;
+    return quiz.type.toLowerCase() + " (modelo a identificar" + (quiz.photo ? " pela foto" : "") + ")";
+  }
+  function quizSummaryHtml(){
+    return '<div class="quiz-summary">' +
+      "<div><b>Nome:</b> " + esc(quiz.name) + (quiz.phone ? " · " + esc(quiz.phone) : "") + "</div>" +
+      "<div><b>Aparelho:</b> " + esc(quiz.brand || quiz.model ? quiz.type + " — " + quizDeviceLabel() : quizDeviceLabel()) + "</div>" +
+      "<div><b>Problema:</b> " + esc(quiz.problem ? quiz.problem.label : "") +
+        (quiz.detail ? " — " + esc(quiz.detail) : "") + "</div>" +
+      (quiz.photo ? "<div><b>Foto:</b> anexar na conversa do WhatsApp</div>" : "") +
+      "</div>";
+  }
+  function renderQuizResult(card){
+    var found = quiz.results.length > 0;
+    var html = quizHead("Resultado", found ? "Achamos na tabela da loja!" : "Quase lá, " + quiz.name.split(" ")[0] + "!",
+      found ? "Confira o serviço e o valor para o seu " + quizDeviceLabel() + "."
+            : "", 100);
+    if(found){
+      html += quiz.results.map(function(r, i){
+        return '<button class="quiz-result-service' + (i === quiz.selected ? " selected" : "") + '" type="button" data-qresult="' + i + '">' +
+          "<span><b>" + esc(r.n) + "</b><small>" + esc(r.c === "Peça" ? "Peça" : "Serviço já com mão de obra") +
+          (quiz.results.length > 1 ? " · toque para escolher esta opção" : "") + "</small></span>" +
+          '<span class="q-price">' + money(r.p) + "</span></button>";
+      }).join("");
+      var sel = quiz.results[quiz.selected] || quiz.results[0];
+      html += '<div class="quiz-total"><span>Valor do orçamento</span><b>' + money(sel.p) + "</b></div>" +
+        '<p class="quiz-disclaimer">* Valor pode sofrer alteração, sujeito a análise do aparelho.</p>' +
+        quizSummaryHtml() +
+        (quiz.photo ? '<p class="hint" style="margin-top:12px">Você anexou uma foto: ao abrir o WhatsApp, envie a foto do aparelho na conversa para a loja conferir.</p>' : "") +
+        '<div class="quiz-actions"><button class="btn" type="button" id="qRestart">Refazer</button>' +
+        '<button class="btn whats" type="button" id="qFinish">Finalizar orçamento no WhatsApp</button></div>' +
+        '<p class="quiz-disclaimer">* Valor pode sofrer alteração, sujeito a análise do aparelho.</p>';
+    } else {
+      html += '<div class="quiz-notfound"><div class="q-tile-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6M8.5 11h5"/></svg></div>' +
+        "<h3>Serviço ou peça não encontrada no sistema</h3>" +
+        '<p class="quiz-sub" style="margin-bottom:0">Não achamos esse serviço na tabela online para o seu ' + esc(quizDeviceLabel()) +
+        ". Mas não se preocupe: simule o orçamento no privado que a loja te passa o valor certinho.</p></div>" +
+        quizSummaryHtml() +
+        (quiz.photo ? '<p class="hint" style="margin-top:12px">Você anexou uma foto: ao abrir o WhatsApp, envie a foto do aparelho na conversa para a loja identificar o modelo.</p>' : "") +
+        '<div class="quiz-actions"><button class="btn" type="button" id="qRestart">Refazer</button>' +
+        '<button class="btn whats" type="button" id="qPrivate">Simular orçamento no privado</button></div>' +
+        '<p class="quiz-disclaimer">* Valor pode sofrer alteração, sujeito a análise do aparelho.</p>';
+    }
+    card.innerHTML = html;
+    card.querySelectorAll("[data-qresult]").forEach(function(b){
+      b.addEventListener("click", function(){
+        quiz.selected = +b.getAttribute("data-qresult");
+        renderQuizStep();
+      });
+    });
+    $("qRestart").addEventListener("click", function(){
+      var data = quiz.data, preview = quiz.preview;
+      openQuiz(data, preview);
+    });
+    var finish = $("qFinish");
+    if(finish) finish.addEventListener("click", function(){ sendQuizWhats(true); });
+    var priv = $("qPrivate");
+    if(priv) priv.addEventListener("click", function(){ sendQuizWhats(false); });
+  }
+  function sendQuizWhats(found){
+    var digits = storeWhatsDigits(quiz.data.company.phone);
+    if(!digits){ toast("WhatsApp da loja não cadastrado neste link. Gere um link novo em Configurações."); return; }
+    var loja = quiz.data.company.name || "Assistência Técnica";
+    var lines = [
+      "Olá, " + loja + "! Fiz o orçamento online e quero finalizar:",
+      "",
+      "Nome: " + quiz.name + (quiz.phone ? " (" + quiz.phone + ")" : ""),
+      "Aparelho: " + (quiz.brand || quiz.model ? quiz.type + " — " + quizDeviceLabel() : quizDeviceLabel()),
+      "Problema: " + (quiz.problem ? quiz.problem.label : "") + (quiz.detail ? " — " + quiz.detail : "")
+    ];
+    if(found && quiz.results[quiz.selected]){
+      var sel = quiz.results[quiz.selected];
+      lines.push("Serviço encontrado: " + sel.n);
+      lines.push("Valor do orçamento: " + money(sel.p));
+      lines.push("(Sei que o valor pode sofrer alteração, sujeito a análise do aparelho.)");
+    } else {
+      lines.push("O serviço não foi encontrado na tabela online. Pode simular o orçamento aqui no privado, por favor?");
+    }
+    if(quiz.photo) lines.push("Vou enviar a foto do aparelho em seguida nesta conversa.");
+    window.open("https://wa.me/" + digits + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  }
+
+  /* varredura nos serviços cadastrados */
+  function normText(s){
+    return String(s || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function matchQuizServices(){
+    var problem = quiz.problem;
+    var modelNorm = normText(quiz.model);
+    var brandTokens = normText(quiz.brand).split(" ").filter(function(t){ return t.length >= 3; });
+    var modelTokens = modelNorm ? modelNorm.split(" ") : [];
+    var distinctive = modelTokens.filter(function(t){ return /\d/.test(t); });
+    var scored = [];
+    (quiz.data.services || []).forEach(function(sv){
+      var nameNorm = normText(sv.n);
+      var nameTokens = nameNorm.split(" ");
+      var padded = " " + nameNorm + " ";
+      var keyHit = !problem || problem.id === "outro" || (problem.keys || []).some(function(k){
+        return padded.indexOf(" " + normText(k) + " ") !== -1 || padded.indexOf(" " + normText(k)) !== -1;
+      });
+      if(!keyHit) return;
+      var brandHit = brandTokens.some(function(t){ return nameTokens.indexOf(t) !== -1; });
+      var exactModel = !!modelNorm && padded.indexOf(" " + modelNorm + " ") !== -1;
+      var distinctiveHit = distinctive.length > 0 && distinctive.every(function(t){ return nameTokens.indexOf(t) !== -1; });
+      var serviceHasModelToken = nameTokens.some(function(t){ return /\d/.test(t) && t.length >= 2; });
+      var score = -1;
+      if(quiz.model && !quiz.modelUnknown){
+        if(exactModel) score = 100;
+        else if(distinctiveHit) score = 80;
+        else if(!serviceHasModelToken && brandHit) score = 45;
+        else return;
+      } else {
+        if(brandHit) score = 50;
+        else if(!quiz.brand) score = 30;
+        else {
+          /* modelo desconhecido: aceita serviço cadastrado pelo nome de um modelo da marca */
+          var brandModels = ((BRAND_MODELS[quiz.type] || {})[quiz.brand] || [])
+            .concat((quiz.data.customModels || {})[quiz.brand] || []);
+          var ofBrand = brandModels.some(function(m){
+            var mn = normText(m);
+            return mn && padded.indexOf(" " + mn + " ") !== -1;
+          });
+          if(ofBrand) score = 40;
+          else return;
+        }
+      }
+      if(brandHit) score += 10;
+      if(sv.c === "Serviço (tela + mão de obra)") score += 5;
+      scored.push({n:sv.n, p:sv.p, c:sv.c, score:score});
+    });
+    scored.sort(function(a, b){ return b.score - a.score || a.p - b.p; });
+    var seen = {}, out = [];
+    scored.forEach(function(r){
+      var k = normText(r.n);
+      if(seen[k]) return;
+      seen[k] = true;
+      if(out.length < 4) out.push(r);
+    });
+    return out;
+  }
+
+  /* abrir o quiz quando o cliente chega pelo link (#orcamento=...) */
+  function checkQuoteHash(){
+    var m = /#orcamento=([A-Za-z0-9\-_]+)/.exec(window.location.hash || "");
+    if(m){
+      var data = decodeQuotePayload(m[1]);
+      if(data){ openQuiz(data, false); return true; }
+      toast("Este link de orçamento está incompleto. Peça um link novo para a loja.");
+      return false;
+    }
+    if(/#orcamento\b/.test(window.location.hash || "")){
+      openQuiz(quoteDataFromState(), true);
+      return true;
+    }
+    return false;
+  }
+  window.addEventListener("hashchange", checkQuoteHash);
+
   /* ---------- início ---------- */
   fillCompanyForm();
   resetForm();
@@ -2895,7 +3540,9 @@
   resetSaleForm();
   setReportPreset("mes");
   renderOrders();
+  renderQuoteInfo();
   persistNow();
+  checkQuoteHash();
 })();
 </script>
 </body>
