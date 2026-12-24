@@ -652,6 +652,40 @@
     .quiz-opt,.quiz-chip,.quiz-progress i{transition:none}
   }
 
+  /* ================= LOGIN / SINCRONIZAÇÃO (SUPABASE) ================= */
+  .login-overlay{position:fixed;inset:0;z-index:300;overflow-y:auto;display:none;
+    background:radial-gradient(900px 600px at 85% -10%,rgba(255,138,42,.35),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(20,140,160,.45),transparent 60%),linear-gradient(160deg,#0b1e33 0%,#0d2b3d 45%,#123a2e 100%);
+    padding:26px 14px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .login-overlay.open{display:block}
+  .login-shell{max-width:460px;margin:4vh auto 0}
+  .login-head{color:#fff;text-align:center;margin-bottom:16px}
+  .login-head .q-mark{width:66px;height:66px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#ff9a3d,#e85d04);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .login-head .q-mark svg{width:34px;height:34px}
+  .login-head h2{color:#fff;font-size:1.5rem;margin:0}
+  .login-head p{color:rgba(255,255,255,.86);margin:6px 0 0;line-height:1.5;font-size:.96rem}
+  .login-card{background:var(--panel);color:var(--ink);border-radius:26px;padding:24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:panelIn .38s cubic-bezier(.22,1,.36,1) both}
+  .login-card .field{margin-bottom:14px}
+  .login-card input[type="password"]{width:100%;border:1px solid var(--line);background:var(--panel-2);border-radius:11px;padding:10px 12px;min-height:48px}
+  .login-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .login-actions .btn{min-height:52px;font-size:1rem;border-radius:15px;width:100%}
+  .login-msg{display:none;border-radius:13px;padding:12px 14px;font-size:.93rem;line-height:1.5;margin-bottom:14px}
+  .login-msg.show{display:block}
+  .login-msg.error{background:color-mix(in srgb,var(--bad) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}
+  .login-msg.ok{background:color-mix(in srgb,var(--good) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 50%,transparent);color:var(--good)}
+  .login-note{color:var(--muted);font-size:.86rem;line-height:1.55;text-align:center;margin:16px 4px 0}
+  .account-box{border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:20px;padding:18px;background:color-mix(in srgb,var(--accent) 6%,var(--panel-2));margin:6px 0 4px}
+  .account-box h3{margin-top:0}
+  .account-status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}
+  .account-status .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:650;overflow-wrap:anywhere}
+  .account-status .pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+  .account-status .pill.ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 55%,transparent)}
+  .account-status .pill.ok::before{background:var(--good)}
+  .account-status .pill.busy{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+  .account-status .pill.busy::before{background:var(--warn)}
+  .account-status .pill.off{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,transparent)}
+  .account-status .pill.off::before{background:var(--bad)}
+  @media (prefers-reduced-motion:reduce){.login-card{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1029,13 +1063,28 @@
   <!-- ================= EMPRESA ================= -->
   <section class="panel" id="tab-empresa" role="tabpanel" hidden>
     <h2>Configurações</h2>
-    <p class="hint">Dados da empresa, logo, garantia, mensagens e backup — tudo <b>salvo automaticamente</b> neste aparelho ao digitar.</p>
+    <p class="hint">Conta e sincronização, dados da empresa, logo, garantia, mensagens e backup — tudo <b>salvo automaticamente</b> ao digitar e <b>sincronizado na nuvem</b> quando você está logado.</p>
     <div class="config-menu">
+      <button class="config-item config-item-wide" type="button" data-cfg-go="cfgConta" style="border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 10%,var(--panel-2))"><span class="ci-tile tile-bancada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 8.6 4.8 4.8 0 0 0 6.5 18.2"/></svg></span><span><b>Conta e sincronização</b><span>Login para ver os mesmos dados no celular e no computador</span></span></button>
       <button class="config-item config-item-wide" type="button" data-cfg-go="cfgOrcamento"><span class="ci-tile tile-whats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></span><span><b>Gerar link de orçamento</b><span>Quiz interativo pro cliente preencher e ver o valor dos seus serviços cadastrados</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgEmpresa"><span class="ci-tile tile-bancada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><span><b>Dados da empresa</b><span>Nome, endereço, telefone, CNPJ e cor do documento</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgLogo"><span class="ci-tile tile-produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span><b>Logo</b><span>Imagem que sai no documento impresso</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgGarantia"><span class="ci-tile tile-os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span><span><b>Garantia e WhatsApp</b><span>Texto do termo e modelo da mensagem ao cliente</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgBackup"><span class="ci-tile tile-config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span><span><b>Backup e ajustes</b><span>Garantia padrão, marcas cadastradas e cópia de segurança</span></span></button>
+    </div>
+
+    <div class="account-box" id="cfgConta">
+      <h3>Conta e sincronização na nuvem</h3>
+      <p class="hint" id="accountHint">Entre com seu e-mail e senha para <b>sincronizar tudo entre aparelhos</b>: clientes, OS, produtos, vendas e configurações. Sem internet, o sistema continua funcionando com os dados deste aparelho e sincroniza quando a conexão voltar.</p>
+      <div class="account-status">
+        <span class="pill" id="syncPill">Verificando…</span>
+        <span class="pill" id="accountEmailPill" hidden></span>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnOpenLogin" type="button">Entrar / Criar conta</button>
+        <button class="btn" id="btnSyncNow" type="button" hidden>Sincronizar agora</button>
+        <button class="btn danger" id="btnLogout" type="button" hidden>Sair da conta</button>
+      </div>
     </div>
 
     <div class="quote-box" id="cfgOrcamento">
@@ -1123,9 +1172,9 @@
       </div>
     </div>
     <div class="download-box" style="margin-top:16px">
-      <h3>Seus dados já ficam salvos automaticamente</h3>
-      <p class="hint">Clientes, produtos, vendas, OS e empresa são salvos sozinhos <b>neste navegador, neste computador/celular</b> — pode fechar e voltar que está tudo aqui.</p>
-      <p class="hint"><b>Importante:</b> o GitHub guarda só o <b>sistema</b> (a página/código), não os seus cadastros. Por isso, ao abrir o sistema em <b>outro aparelho ou outro navegador</b>, os dados <b>não aparecem automaticamente</b> — lá ele começa vazio, separado deste aqui. Para levar tudo para outro aparelho, toque em <b>Exportar backup</b> aqui e depois em <b>Importar backup</b> lá. Atenção: se limpar os dados do navegador sem backup, os cadastros se perdem.</p>
+      <h3>Seus dados sincronizam entre aparelhos</h3>
+      <p class="hint">Logado na sua conta (em <b>Conta e sincronização</b>, no topo das Configurações), clientes, produtos, vendas, OS e empresa são salvos sozinhos <b>na nuvem</b>: abra o sistema no celular ou no computador, entre com o mesmo e-mail e senha, e está tudo lá, igualzinho. Sem internet, ele guarda neste aparelho e sincroniza quando a conexão voltar.</p>
+      <p class="hint">O <b>backup</b> continua valendo como segurança extra: exporte de vez em quando e guarde o arquivo. Se um dia precisar restaurar, toque em <b>Importar backup</b> — os dados importados também sobem para a nuvem na sincronização.</p>
       <div class="row">
         <button class="btn primary" id="btnBackupExport" type="button">Exportar backup (.json)</button>
         <label class="btn" for="importInput">Importar backup</label>
@@ -1171,6 +1220,34 @@
       <p>Orçamento online em menos de 1 minuto</p>
     </div>
     <div class="quiz-card" id="quizCard"></div>
+  </div>
+</div>
+
+<!-- ================= LOGIN (SINCRONIZAÇÃO) ================= -->
+<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-label="Entrar na conta">
+  <div class="login-shell">
+    <div class="login-head">
+      <div class="q-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+      <h2 id="loginCompany">Assistência Técnica</h2>
+      <p>Entre para sincronizar seus dados<br />entre o celular e o computador</p>
+    </div>
+    <form class="login-card" id="loginForm" novalidate>
+      <div class="login-msg" id="loginMsg" role="alert"></div>
+      <div class="field">
+        <label for="loginEmail">E-mail</label>
+        <input type="email" id="loginEmail" placeholder="seu@email.com" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Senha</label>
+        <input type="password" id="loginPassword" placeholder="Sua senha" autocomplete="current-password" />
+      </div>
+      <div class="login-actions">
+        <button class="btn primary" id="btnLogin" type="submit">Entrar</button>
+        <button class="btn" id="btnSignup" type="button">Criar conta nova</button>
+        <button class="btn" id="btnLoginSkip" type="button">Continuar sem conta neste aparelho</button>
+      </div>
+      <p class="login-note">Na primeira vez, toque em <b>Criar conta nova</b> — os dados que já estão neste aparelho sobem para a nuvem automaticamente, sem perder nada. Depois é só entrar com o mesmo e-mail e senha nos outros aparelhos.</p>
+    </form>
   </div>
 </div>
 
@@ -1384,13 +1461,25 @@
     var el2 = $("saveStatusCompany");
     if(el2){ el2.textContent = msg; el2.classList.toggle("saving", !!warn); }
   }
+  /* foto do estado sem o carimbo de hora, para saber se algo mudou de verdade */
+  function stateFingerprint(){
+    return JSON.stringify(state, function(k, v){ return k === "savedAt" ? undefined : v; });
+  }
+  var lastLocalFingerprint = stateFingerprint();
   function persistNow(){
     clearTimeout(saveTimer); saveTimer = null;
-    state.savedAt = Date.now();
+    var fp = stateFingerprint();
+    var changed = fp !== lastLocalFingerprint;
+    if(changed) state.savedAt = Date.now();
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      var hora = new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
-      setSaveStatus("✓ Salvo automaticamente às " + hora, false);
+      lastLocalFingerprint = fp;
+      if(changed && typeof scheduleCloudPush === "function") scheduleCloudPush();
+      else if(typeof refreshSyncPill === "function") refreshSyncPill();
+      else {
+        var hora = new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+        setSaveStatus("✓ Salvo automaticamente às " + hora, false);
+      }
       return true;
     } catch(e){
       setSaveStatus("Não deu para salvar neste navegador — exporte o backup", true);
@@ -2282,7 +2371,7 @@
   /* ----- botão salvar empresa ----- */
   document.querySelectorAll(".save-company-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
-      if(persistNow()) toast("Configurações salvas. Ficam guardadas aqui neste aparelho.");
+      if(persistNow()) toast(cloudSession ? "Configurações salvas e sincronizando com a nuvem." : "Configurações salvas neste aparelho.");
     });
   });
 
@@ -3608,6 +3697,386 @@
   }
   window.addEventListener("hashchange", checkQuoteHash);
 
+  /* ================= CONTA E SINCRONIZAÇÃO (SUPABASE) =================
+     Projeto LEO-ASSISTENCIA. Só a chave pública (publishable) vai no código;
+     o acesso aos dados é travado no banco pelo login (auth.uid() = user_id). */
+  var SUPABASE_URL = "https://qtpauhfwohvylybmradh.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_BbcCxP4tiZtzSjbfgY73LQ_6ksmwRM1";
+  var SESSION_KEY = "assistencia-supabase-sessao-v1";
+  var SYNC_META_KEY = "assistencia-supabase-sync-v1";
+  var LOGIN_SKIP_KEY = "assistencia-login-dispensado-v1";
+
+  var cloudSession = null;      /* {access_token, refresh_token, expires_at, user:{id,email}} */
+  var cloudReady = false;       /* já baixou/conferiu a nuvem nesta sessão: pode subir alterações */
+  var cloudPushTimer = null;
+  var cloudPushing = false;
+  var cloudPushAgain = false;
+  var cloudStatus = "local";    /* local | syncing | synced | offline | expired */
+  var cloudMeta = {userId:"", syncedSavedAt:0, pending:false};
+  try {
+    var metaRaw = window.localStorage.getItem(SYNC_META_KEY);
+    if(metaRaw) cloudMeta = Object.assign(cloudMeta, JSON.parse(metaRaw));
+  } catch(e){}
+  function saveCloudMeta(){
+    try { window.localStorage.setItem(SYNC_META_KEY, JSON.stringify(cloudMeta)); } catch(e){}
+  }
+  function loadCloudSession(){
+    try {
+      var raw = window.localStorage.getItem(SESSION_KEY);
+      if(!raw) return null;
+      var s = JSON.parse(raw);
+      if(s && s.access_token && s.user && s.user.id) return s;
+    } catch(e){}
+    return null;
+  }
+  function storeCloudSession(s){
+    cloudSession = s;
+    try {
+      if(s) window.localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else window.localStorage.removeItem(SESSION_KEY);
+    } catch(e){}
+  }
+  function sessionFromAuth(data){
+    if(!data || !data.access_token || !data.user) return null;
+    return {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || "",
+      expires_at: data.expires_at || (Math.floor(Date.now()/1000) + (data.expires_in || 3600)),
+      user: {id: data.user.id, email: data.user.email || ""}
+    };
+  }
+  function authHeaders(extra){
+    var h = {"apikey": SUPABASE_KEY, "Content-Type": "application/json"};
+    if(cloudSession) h["Authorization"] = "Bearer " + cloudSession.access_token;
+    if(extra) Object.keys(extra).forEach(function(k){ h[k] = extra[k]; });
+    return h;
+  }
+  function supabaseFetch(path, options){
+    options = options || {};
+    options.headers = authHeaders(options.headers);
+    return fetch(SUPABASE_URL + path, options).then(function(res){
+      return res.text().then(function(text){
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch(e){}
+        if(!res.ok){
+          var err = new Error((data && (data.msg || data.message || data.error_description || data.error)) || ("Erro " + res.status));
+          err.status = res.status; err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function refreshCloudSession(){
+    if(!cloudSession || !cloudSession.refresh_token) return Promise.reject(new Error("sem sessão"));
+    return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+      method:"POST",
+      headers:{"apikey":SUPABASE_KEY, "Content-Type":"application/json"},
+      body: JSON.stringify({refresh_token: cloudSession.refresh_token})
+    }).then(function(res){
+      return res.json().then(function(data){
+        var s = sessionFromAuth(data);
+        if(!res.ok || !s) throw new Error("sessão expirada");
+        storeCloudSession(s);
+        return s;
+      });
+    });
+  }
+  function ensureFreshSession(){
+    if(!cloudSession) return Promise.reject(new Error("sem sessão"));
+    if(cloudSession.expires_at && cloudSession.expires_at * 1000 - Date.now() > 60000)
+      return Promise.resolve(cloudSession);
+    return refreshCloudSession();
+  }
+  /* chamada à tabela com renovação automática do token em caso de 401 */
+  function cloudApi(path, options){
+    return ensureFreshSession().then(function(){
+      return supabaseFetch(path, options);
+    }).catch(function(err){
+      if(err && err.status === 401 && cloudSession && cloudSession.refresh_token){
+        return refreshCloudSession().then(function(){ return supabaseFetch(path, options); });
+      }
+      throw err;
+    });
+  }
+
+  function horaAgora(){
+    return new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+  }
+  function refreshSyncPill(){
+    var pill = $("syncPill"), emailPill = $("accountEmailPill");
+    var logged = !!cloudSession;
+    if(emailPill){
+      emailPill.hidden = !logged;
+      if(logged) emailPill.textContent = cloudSession.user.email || "Conta conectada";
+    }
+    $("btnOpenLogin").hidden = logged;
+    $("btnSyncNow").hidden = !logged;
+    $("btnLogout").hidden = !logged;
+    var msg, cls;
+    if(!logged){
+      msg = "Sem conta — dados só neste aparelho"; cls = "";
+      setSaveStatus("✓ Salvo neste aparelho às " + horaAgora(), false);
+    } else if(cloudStatus === "syncing"){
+      msg = "Sincronizando…"; cls = "busy";
+      setSaveStatus("☁ Sincronizando…", true);
+    } else if(cloudStatus === "offline"){
+      msg = "Offline — salvo neste aparelho, sincroniza ao voltar a internet"; cls = "off";
+      setSaveStatus("Offline — salvo neste aparelho", true);
+    } else if(cloudStatus === "expired"){
+      msg = "Sessão expirada — saia e entre de novo para sincronizar"; cls = "off";
+      setSaveStatus("Sessão expirada — salvo neste aparelho", true);
+    } else {
+      msg = "Sincronizado às " + horaAgora(); cls = "ok";
+      setSaveStatus("☁ Sincronizado às " + horaAgora(), false);
+    }
+    if(pill){ pill.textContent = msg; pill.className = "pill" + (cls ? " " + cls : ""); }
+  }
+  function setCloudStatus(s){ cloudStatus = s; refreshSyncPill(); }
+
+  function localHasData(){
+    return state.orders.length || state.clients.length || state.products.length ||
+      state.sales.length || (state.company.name && state.company.name.trim());
+  }
+  function applyCloudState(cloudState){
+    state = cloudState;
+    lastLocalFingerprint = stateFingerprint();
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+    fillCompanyForm(); resetForm(); resetClientForm(); resetProductForm(); resetSaleForm();
+    renderOrders(); renderQuoteInfo();
+  }
+  function pushCloud(){
+    if(!cloudSession || !cloudReady) return Promise.resolve(false);
+    if(cloudPushing){ cloudPushAgain = true; return Promise.resolve(false); }
+    if(!navigator.onLine){ cloudMeta.pending = true; saveCloudMeta(); setCloudStatus("offline"); return Promise.resolve(false); }
+    cloudPushing = true;
+    setCloudStatus("syncing");
+    var pushedSavedAt = state.savedAt || Date.now();
+    var payload = {
+      user_id: cloudSession.user.id,
+      dados: state,
+      atualizado_em: new Date().toISOString()
+    };
+    return cloudApi("/rest/v1/leo_assistencia_estado?on_conflict=user_id", {
+      method:"POST",
+      headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
+      body: JSON.stringify(payload)
+    }).then(function(){
+      cloudPushing = false;
+      cloudMeta.userId = cloudSession.user.id;
+      cloudMeta.syncedSavedAt = pushedSavedAt;
+      cloudMeta.pending = (state.savedAt || 0) > pushedSavedAt;
+      saveCloudMeta();
+      setCloudStatus(cloudMeta.pending ? "syncing" : "synced");
+      if(cloudPushAgain || cloudMeta.pending){ cloudPushAgain = false; scheduleCloudPush(300); }
+      return true;
+    }).catch(function(err){
+      cloudPushing = false;
+      cloudMeta.pending = true; saveCloudMeta();
+      if(err && (err.status === 401 || err.status === 403)) setCloudStatus("expired");
+      else setCloudStatus("offline");
+      return false;
+    });
+  }
+  function scheduleCloudPush(delay){
+    if(!cloudSession) { refreshSyncPill(); return; }
+    if(!cloudReady) return; /* ainda conferindo a nuvem: não sobe por cima */
+    cloudMeta.pending = true; saveCloudMeta();
+    setCloudStatus(navigator.onLine ? "syncing" : "offline");
+    clearTimeout(cloudPushTimer);
+    cloudPushTimer = setTimeout(pushCloud, typeof delay === "number" ? delay : 1200);
+  }
+  /* baixa a linha da nuvem e decide: nuvem mais recente baixa, aparelho mais recente sobe */
+  function syncWithCloud(manual){
+    if(!cloudSession) return Promise.resolve(false);
+    if(!navigator.onLine){ setCloudStatus("offline"); if(manual) toast("Sem internet agora. Seus dados estão salvos neste aparelho e sincronizam quando a conexão voltar."); return Promise.resolve(false); }
+    setCloudStatus("syncing");
+    return cloudApi("/rest/v1/leo_assistencia_estado?select=dados,atualizado_em&user_id=eq." +
+        encodeURIComponent(cloudSession.user.id), {method:"GET"})
+      .then(function(rows){
+        var row = rows && rows[0];
+        cloudReady = true;
+        if(!row){
+          /* primeira sincronização: sobe o que já existe neste aparelho */
+          cloudMeta.userId = cloudSession.user.id; saveCloudMeta();
+          return pushCloud().then(function(ok){
+            if(ok) toast(localHasData()
+              ? "Conta conectada! Seus dados deste aparelho foram enviados para a nuvem."
+              : "Conta conectada e sincronizada.");
+            return ok;
+          });
+        }
+        var cloudState = normalize(row.dados);
+        var cloudSavedAt = cloudState.savedAt || Date.parse(row.atualizado_em) || 0;
+        var localSavedAt = state.savedAt || 0;
+        var sameAccount = cloudMeta.userId === cloudSession.user.id;
+        var localUnsynced = cloudMeta.pending && sameAccount;
+        if(!localHasData() || cloudSavedAt > localSavedAt || (cloudSavedAt === localSavedAt && !localUnsynced)){
+          var hadLocal = localHasData();
+          /* só troca os dados se forem diferentes — não atrapalha quem está digitando */
+          var cloudFp = JSON.stringify(cloudState, function(k, v){ return k === "savedAt" ? undefined : v; });
+          if(cloudFp !== lastLocalFingerprint) applyCloudState(cloudState);
+          else state.savedAt = Math.max(localSavedAt, cloudSavedAt);
+          cloudMeta.userId = cloudSession.user.id;
+          cloudMeta.syncedSavedAt = cloudSavedAt;
+          cloudMeta.pending = false; saveCloudMeta();
+          setCloudStatus("synced");
+          if(hadLocal && cloudSavedAt > localSavedAt)
+            toast("Dados mais recentes baixados da nuvem (alterados em outro aparelho).");
+          else if(manual) toast("Tudo sincronizado. Você já está com os dados mais recentes.");
+          return true;
+        }
+        /* este aparelho tem a versão mais recente: ela sobe e vence o conflito */
+        cloudMeta.userId = cloudSession.user.id; saveCloudMeta();
+        return pushCloud().then(function(ok){
+          if(ok) toast("Dados deste aparelho enviados para a nuvem (versão mais recente).");
+          return ok;
+        });
+      })
+      .catch(function(err){
+        cloudReady = true; /* não trava o uso local por falha de rede */
+        if(err && (err.status === 401 || err.status === 403)) setCloudStatus("expired");
+        else setCloudStatus("offline");
+        if(manual) toast("Não deu para sincronizar agora. Seus dados continuam salvos neste aparelho.");
+        return false;
+      });
+  }
+
+  /* ---------- tela de login ---------- */
+  function loginMessage(msg, ok){
+    var el = $("loginMsg");
+    el.textContent = msg || "";
+    el.className = "login-msg" + (msg ? " show " + (ok ? "ok" : "error") : "");
+  }
+  function openLogin(){
+    $("loginCompany").textContent = state.company.name.trim() || "Assistência Técnica";
+    loginMessage("");
+    $("loginOverlay").classList.add("open");
+    setTimeout(function(){ $("loginEmail").focus(); }, 60);
+  }
+  function closeLogin(){ $("loginOverlay").classList.remove("open"); }
+  function friendlyAuthError(err){
+    var m = String((err && err.message) || "");
+    if(/invalid login credentials/i.test(m)) return "E-mail ou senha incorretos. Confira e tente de novo — ou crie a conta se ainda não tiver.";
+    if(/already registered|already exists/i.test(m)) return "Essa conta já existe. Toque em Entrar com esse e-mail e senha.";
+    if(/password.*(least|short|characters)/i.test(m)) return "Senha muito curta. Use pelo menos 6 caracteres.";
+    if(/valid email|invalid email/i.test(m)) return "Esse e-mail não parece válido. Confira a digitação.";
+    if(/email not confirmed/i.test(m)) return "Falta confirmar o e-mail: abra a caixa de entrada, clique no link de confirmação e depois toque em Entrar.";
+    if(/rate limit|too many/i.test(m)) return "Muitas tentativas seguidas. Espere um minutinho e tente de novo.";
+    return "Não deu para conectar agora (" + (m || "sem conexão") + "). Confira a internet e tente de novo.";
+  }
+  function loginBusy(busy){
+    ["btnLogin","btnSignup","btnLoginSkip"].forEach(function(id){ $(id).disabled = busy; });
+    $("btnLogin").textContent = busy ? "Conectando…" : "Entrar";
+  }
+  function afterLogin(){
+    try { window.localStorage.removeItem(LOGIN_SKIP_KEY); } catch(e){}
+    closeLogin();
+    cloudReady = false;
+    cloudStatus = "syncing";
+    refreshSyncPill();
+    toast("Bem-vindo, " + (cloudSession.user.email || "") + "! Sincronizando seus dados…");
+    syncWithCloud(false);
+  }
+  function doLogin(){
+    var email = $("loginEmail").value.trim(), password = $("loginPassword").value;
+    if(!email || !password){ loginMessage("Preencha o e-mail e a senha."); return; }
+    loginBusy(true); loginMessage("");
+    fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method:"POST",
+      headers:{"apikey":SUPABASE_KEY, "Content-Type":"application/json"},
+      body: JSON.stringify({email:email, password:password})
+    }).then(function(res){
+      return res.json().then(function(data){
+        loginBusy(false);
+        var s = sessionFromAuth(data);
+        if(!res.ok || !s){
+          var err = new Error((data && (data.msg || data.message || data.error_description)) || "Erro ao entrar");
+          loginMessage(friendlyAuthError(err)); return;
+        }
+        storeCloudSession(s);
+        $("loginPassword").value = "";
+        afterLogin();
+      });
+    }).catch(function(err){ loginBusy(false); loginMessage(friendlyAuthError(err)); });
+  }
+  function doSignup(){
+    var email = $("loginEmail").value.trim(), password = $("loginPassword").value;
+    if(!email || !password){ loginMessage("Preencha o e-mail e crie uma senha para a conta."); return; }
+    if(password.length < 6){ loginMessage("Senha muito curta. Use pelo menos 6 caracteres."); return; }
+    loginBusy(true); loginMessage("");
+    fetch(SUPABASE_URL + "/auth/v1/signup", {
+      method:"POST",
+      headers:{"apikey":SUPABASE_KEY, "Content-Type":"application/json"},
+      body: JSON.stringify({email:email, password:password})
+    }).then(function(res){
+      return res.json().then(function(data){
+        loginBusy(false);
+        var s = sessionFromAuth(data);
+        if(res.ok && s){
+          storeCloudSession(s);
+          $("loginPassword").value = "";
+          afterLogin();
+          return;
+        }
+        if(res.ok && data && data.id){
+          loginMessage("Conta criada! Se chegar um e-mail de confirmação, clique no link dele e depois toque em Entrar aqui.", true);
+          return;
+        }
+        var err = new Error((data && (data.msg || data.message || data.error_description)) || "Erro ao criar conta");
+        loginMessage(friendlyAuthError(err));
+      });
+    }).catch(function(err){ loginBusy(false); loginMessage(friendlyAuthError(err)); });
+  }
+  $("loginForm").addEventListener("submit", function(ev){ ev.preventDefault(); doLogin(); });
+  $("btnSignup").addEventListener("click", doSignup);
+  $("btnLoginSkip").addEventListener("click", function(){
+    try { window.localStorage.setItem(LOGIN_SKIP_KEY, "1"); } catch(e){}
+    closeLogin();
+    refreshSyncPill();
+    toast("Tudo bem: o sistema funciona neste aparelho. Para sincronizar depois, entre em Configurações → Conta e sincronização.");
+  });
+  $("btnOpenLogin").addEventListener("click", openLogin);
+  $("btnSyncNow").addEventListener("click", function(){ syncWithCloud(true); });
+  $("btnLogout").addEventListener("click", function(){
+    var email = cloudSession && cloudSession.user.email;
+    if(cloudSession){
+      fetch(SUPABASE_URL + "/auth/v1/logout", {method:"POST", headers:authHeaders()}).catch(function(){});
+    }
+    storeCloudSession(null);
+    cloudReady = false;
+    cloudStatus = "local";
+    refreshSyncPill();
+    toast("Você saiu da conta" + (email ? " (" + email + ")" : "") + ". Os dados continuam neste aparelho; entre de novo para voltar a sincronizar.");
+  });
+  window.addEventListener("online", function(){
+    if(cloudSession) syncWithCloud(false);
+  });
+  window.addEventListener("offline", function(){
+    if(cloudSession) setCloudStatus("offline");
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && cloudSession && cloudReady && !cloudMeta.pending)
+      syncWithCloud(false);
+  });
+  setInterval(function(){
+    if(cloudSession && cloudReady && !cloudMeta.pending && !document.hidden) syncWithCloud(false);
+  }, 90000);
+
+  function initCloud(isQuizLink){
+    cloudSession = loadCloudSession();
+    refreshSyncPill();
+    if(isQuizLink) return; /* quiz do cliente é público, sem login */
+    if(cloudSession){
+      cloudStatus = "syncing"; refreshSyncPill();
+      syncWithCloud(false);
+      return;
+    }
+    var skipped = false;
+    try { skipped = window.localStorage.getItem(LOGIN_SKIP_KEY) === "1"; } catch(e){}
+    if(!skipped) openLogin();
+  }
+
   /* ---------- início ---------- */
   fillCompanyForm();
   resetForm();
@@ -3618,7 +4087,8 @@
   renderOrders();
   renderQuoteInfo();
   persistNow();
-  checkQuoteHash();
+  var openedQuiz = checkQuoteHash();
+  initCloud(openedQuiz);
 })();
 </script>
 </body>
