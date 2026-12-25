@@ -453,9 +453,9 @@
     .app-tile,.dock .tab,.gear-btn,.config-item,.pattern-dot{transition:none}
   }
 
-  /* ================= BANCADA EM ÍCONES ================= */
+  /* ================= BANCADA EM ÍCONES (compacta, 3 colunas) ================= */
   .stats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
-  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
   .legend-chip{
     display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);
     background:var(--panel-2);color:var(--ink);border-radius:999px;padding:7px 13px;
@@ -466,62 +466,91 @@
   .legend-chip:active{transform:scale(.95)}
   .legend-chip .dot{width:13px;height:13px;border-radius:4px;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
   .legend-chip.active{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-  /* 3 OS lado a lado em qualquer tela */
-  .orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-  .order{min-width:0}
+  /* grade fixa: sempre 3 OS lado a lado, em qualquer largura */
+  .orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;width:100%}
   .order-group-title{
-    grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:10px 0 -2px;
-    font-weight:800;font-size:.98rem;
+    grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:6px 0 -3px;
+    font-weight:800;font-size:.95rem;min-width:0;
   }
   .order-group-title:first-child{margin-top:0}
-  .order-group-title .dot{width:15px;height:15px;border-radius:5px;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-  .order-group-title .count{color:var(--muted);font-weight:650;font-size:.88rem}
+  .order-group-title .dot{width:14px;height:14px;border-radius:5px;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .order-group-title .count{color:var(--muted);font-weight:650;font-size:.85rem;white-space:nowrap}
   .order{
     --tile:#5d6b7a;--tile2:#3a4756;
     display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;cursor:pointer;
-    border:none;border-radius:24px;background:var(--panel-2);
-    box-shadow:0 10px 24px rgba(23,32,43,.16),inset 0 0 0 1px var(--line);
+    min-width:0;border:none;border-radius:18px;background:var(--panel-2);
+    box-shadow:0 8px 20px rgba(23,32,43,.16),inset 0 0 0 1px var(--line);
     transition:transform .25s cubic-bezier(.34,1.6,.64,1),box-shadow .25s;
     animation:iconPop .45s cubic-bezier(.34,1.56,.64,1) backwards;
   }
-  .order:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(23,32,43,.24),inset 0 0 0 1px var(--line)}
+  .order:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,32,43,.24),inset 0 0 0 1px var(--line)}
   .order:active{transform:scale(.98)}
   .order-top{
     background:linear-gradient(145deg,var(--tile),var(--tile2));color:#fff;
-    padding:16px 16px 13px;display:flex;flex-direction:column;gap:9px;
+    padding:10px 12px 9px;display:flex;flex-direction:column;gap:6px;min-width:0;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
   }
-  .order-top-row{display:flex;align-items:center;gap:12px}
+  .order-top-row{display:flex;align-items:center;gap:9px;min-width:0}
+  .order-top-row>span{min-width:0}
   .order-icon{
-    width:54px;height:54px;border-radius:17px;flex:0 0 auto;display:grid;place-items:center;
-    background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.22);
+    width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+    background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 11px rgba(0,0,0,.22);
   }
-  .order-icon svg{width:30px;height:30px}
-  .order .os-num{font-size:1.06rem;text-shadow:0 1px 4px rgba(0,0,0,.35)}
-  .order-status{font-size:.82rem;font-weight:750;opacity:.96;line-height:1.3}
-  .order .who{margin:0;font-size:1.04rem;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.3)}
-  .order-body{padding:13px 16px 4px;display:flex;flex-direction:column;gap:5px;flex:1}
-  .order .defect{margin:0;font-size:.93rem}
-  .order .meta{margin:0;font-size:.88rem}
+  .order-icon svg{width:21px;height:21px}
+  .order .os-num{font-size:.95rem;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap}
+  .order-status{font-size:.76rem;font-weight:750;opacity:.96;line-height:1.25;overflow-wrap:anywhere}
+  .order .who{margin:0;line-height:1.25;min-width:0;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .order .who b{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;overflow-wrap:anywhere;font-size:.92rem;
+  }
+  .order .who span{
+    display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:.8rem;opacity:.92;
+  }
+  .order-body{padding:8px 12px 2px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+  .order .defect{
+    margin:0;font-size:.85rem;line-height:1.35;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .order .meta{
+    margin:0;font-size:.78rem;line-height:1.35;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
   .order-values{
-    display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;
-    padding:11px 16px 13px;border-top:1px dashed var(--line);margin-top:10px;
+    display:flex;flex-wrap:wrap;gap:1px 12px;align-items:baseline;
+    padding:7px 12px 8px;border-top:1px dashed var(--line);margin-top:7px;min-width:0;
   }
-  .order-values .total{font-size:1.22rem;font-weight:800}
-  .order-values .balance{color:var(--muted);font-size:.9rem}
+  .order-values .total{font-size:1.05rem;font-weight:800;white-space:nowrap}
+  .order-values .balance{color:var(--muted);font-size:.82rem;white-space:nowrap}
   .order-values .balance b{color:var(--accent)}
-  .order-values .paid-ok{color:var(--good);font-weight:750;font-size:.9rem}
+  .order-values .paid-ok{color:var(--good);font-weight:750;font-size:.82rem;white-space:nowrap}
   .order-actions{
-    border-top:1px solid var(--line);padding:11px 12px 13px;gap:7px;
+    border-top:1px solid var(--line);padding:8px;gap:6px;
     display:grid;grid-template-columns:1fr 1fr;
   }
-  .order-actions select{grid-column:1/-1;width:100%}
-  .order-actions .btn{width:100%;padding-left:8px;padding-right:8px}
+  .order-actions select{
+    grid-column:1/-1;width:100%;min-width:0;min-height:36px;
+    padding:5px 8px;font-size:.84rem;font-weight:650;border-radius:9px;
+  }
+  .order-actions .btn{
+    width:100%;min-width:0;min-height:36px;padding:5px 6px;
+    font-size:.84rem;border-radius:9px;gap:5px;white-space:nowrap;
+  }
+  .order-actions .btn svg{width:15px;height:15px}
+  .order-actions .btn span{overflow:hidden;text-overflow:ellipsis}
+  @media (min-width:960px){
+    /* computador: as 4 ações numa linha só, cartão ainda mais baixo */
+    .order-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .order-actions .btn{font-size:.76rem;padding:5px 2px;gap:3px}
+    .order-actions .btn svg{width:14px;height:14px}
+  }
   @media (max-width:860px){.stats .stat.money{grid-column:auto}}
-  .order.is-late{box-shadow:0 12px 28px rgba(220,38,38,.35),inset 0 0 0 2px #dc2626}
+  .order.is-late{box-shadow:0 10px 24px rgba(220,38,38,.35),inset 0 0 0 2px #dc2626}
   .late-tag{
-    align-self:flex-start;background:#fff;color:#b91c1c;font-weight:850;font-size:.8rem;
-    border-radius:999px;padding:4px 11px;box-shadow:0 4px 10px rgba(0,0,0,.25);
+    align-self:flex-start;background:#fff;color:#b91c1c;font-weight:850;font-size:.74rem;
+    border-radius:999px;padding:3px 9px;box-shadow:0 4px 10px rgba(0,0,0,.25);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
   }
   .internal-box{
     border:1.5px dashed color-mix(in srgb,var(--warn) 65%,transparent);border-radius:16px;
@@ -529,40 +558,33 @@
   }
   .internal-box h4{margin:0 0 4px;font-size:.98rem}
   .internal-box .hint{margin-bottom:12px}
-  @media (max-width:860px){
-    .orders{gap:10px}
-    .order-top{padding:13px 12px 11px}
-    .order-icon{width:44px;height:44px;border-radius:14px}
-    .order-icon svg{width:25px;height:25px}
-    .order-body{padding:11px 12px 2px}
-    .order-values{padding:9px 12px 11px}
-    .order-actions{padding:10px 10px 12px}
-  }
-  /* celular: cartão compacto pra manter as 3 OS lado a lado */
+  /* celular: mesmo 3 colunas, cartão bem compacto e baixo */
   @media (max-width:640px){
-    #tab-bancada{padding:16px 10px}
-    .orders{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-    .order{border-radius:16px}
+    #tab-bancada{padding:14px 8px}
+    .orders{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .order{border-radius:14px}
     .order:hover{transform:none}
-    .order-top{padding:10px 8px 8px;gap:6px}
-    .order-top-row{flex-direction:column;align-items:center;text-align:center;gap:5px}
-    .order-top-row>span{min-width:0}
-    .order-icon{width:36px;height:36px;border-radius:12px}
-    .order-icon svg{width:20px;height:20px}
-    .order .os-num{font-size:.8rem}
-    .order-status{font-size:.68rem;line-height:1.3;overflow-wrap:anywhere}
-    .order .who{font-size:.8rem;text-align:center;overflow-wrap:anywhere}
-    .late-tag{align-self:center;font-size:.66rem;padding:3px 8px;text-align:center}
-    .order-body{padding:8px 8px 2px;gap:4px}
-    .order .defect{font-size:.74rem;line-height:1.4}
-    .order .meta{font-size:.7rem;line-height:1.4}
-    .order-values{padding:7px 8px 8px;gap:2px 8px;margin-top:7px}
-    .order-values .total{font-size:.94rem}
-    .order-values .balance,.order-values .paid-ok{font-size:.72rem}
-    .order-actions{grid-template-columns:1fr;padding:8px 7px 9px;gap:5px}
-    .order-actions select{min-height:36px;padding:5px 6px;font-size:.74rem;border-radius:9px}
-    .order-actions .btn{font-size:.74rem;min-height:34px;padding:5px 4px;border-radius:9px}
-    .order-group-title{font-size:.9rem}
+    .order-top{padding:8px 8px 7px;gap:5px}
+    .order-top-row{gap:5px}
+    .order-icon{width:25px;height:25px;border-radius:8px}
+    .order-icon svg{width:15px;height:15px}
+    .order .os-num{font-size:.76rem}
+    .order-status{font-size:.64rem;line-height:1.25}
+    .order .who b{font-size:.78rem}
+    .order .who span{font-size:.7rem}
+    .late-tag{font-size:.62rem;padding:2px 7px}
+    .order-body{padding:7px 8px 1px;gap:2px}
+    .order .defect{font-size:.72rem;line-height:1.35}
+    .order .meta{display:none}
+    .order-values{flex-direction:column;gap:0;padding:6px 8px 7px;margin-top:6px}
+    .order-values .total{font-size:.88rem}
+    .order-values .balance,.order-values .paid-ok{font-size:.68rem}
+    .order-actions{padding:7px 6px 8px;gap:5px}
+    .order-actions select{min-height:33px;padding:4px 5px;font-size:.72rem;border-radius:8px}
+    .order-actions .btn{min-height:34px;padding:4px 2px;border-radius:8px}
+    .order-actions .btn svg{width:17px;height:17px}
+    .order-actions .btn span{display:none}
+    .order-group-title{font-size:.88rem}
     .legend-chip{font-size:.78rem;padding:6px 10px;min-height:34px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -739,7 +761,7 @@
   <!-- ================= BANCADA ================= -->
   <section class="panel" id="tab-bancada" role="tabpanel" hidden>
     <h2>Bancada de serviços</h2>
-    <p class="hint">Cada serviço é um ícone retangular colorido pelo estado — <b>vermelho = atrasado</b>, laranja = aguardando peça, verde = pronto/entregue. Toque num ícone para abrir a OS. Ao marcar <b>Entregue</b>, o valor entra automaticamente no faturamento.</p>
+    <p class="hint">Cada serviço é um cartão colorido pelo estado — <b>vermelho = atrasado</b>, laranja = aguardando peça, verde = pronto/entregue — sempre <b>3 lado a lado</b>. Toque num cartão para abrir a OS. O botão <b>PDF</b> baixa a OS em PDF e o <b>WhatsApp</b> envia esse PDF ao cliente (no celular abre o compartilhamento; no computador baixa o PDF e abre a conversa para você anexar). Ao marcar <b>Entregue</b>, o valor entra automaticamente no faturamento.</p>
     <div class="stats">
       <div class="stat"><div class="num" id="statOpen">0</div><div class="lbl">OS abertas na bancada</div></div>
       <div class="stat"><div class="num" id="statLate">0</div><div class="lbl">Atrasadas (passou da previsão)</div></div>
@@ -1188,9 +1210,10 @@
 <div class="overlay" id="docModal" role="dialog" aria-modal="true" aria-label="Documento da ordem de serviço">
   <div class="sheet">
     <div class="doc-toolbar">
-      <p>Confira o documento. Baixe o arquivo para imprimir ou salvar em PDF — ou aperte Ctrl+P com esta tela aberta.</p>
+      <p id="docToolbarText">Confira o documento. Baixe em PDF ou envie o PDF direto no WhatsApp do cliente.</p>
       <div class="row">
-        <button class="btn primary small" id="btnDownloadDoc" type="button">Baixar documento p/ imprimir</button>
+        <button class="btn whats small" id="btnWhatsDoc" type="button" hidden>Enviar PDF no WhatsApp</button>
+        <button class="btn primary small" id="btnDownloadDoc" type="button">Baixar PDF</button>
         <button class="btn small" id="btnCloseDoc" type="button">Fechar</button>
       </div>
     </div>
@@ -1278,6 +1301,12 @@
     "Notebook":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="11" rx="1.5"/><path d="M2.5 19.5h19l-1.8-4H4.3l-1.8 4z"/></svg>',
     "Impressora":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/></svg>',
     "Outro":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>'
+  };
+  var ACTION_ICONS = {
+    whats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>',
+    pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>',
+    edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg>',
+    trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
   };
   function isOverdue(o){
     return !!o.forecast && o.forecast < todayISO() &&
@@ -1500,10 +1529,10 @@
   var deleting = {kind:"", id:null};
   var toastTimer = null;
 
-  function toast(msg){
+  function toast(msg, ms){
     var t = $("toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 3400);
   }
   function markDirty(){ scheduleSave(); }
   function clearDirty(){ persistNow(); }
@@ -1720,37 +1749,42 @@
           v.tile + "," + v.tile2 + ')"></span>' + esc(v.label) +
           ' <span class="count">· ' + groupCounts[v.label] + (groupCounts[v.label] === 1 ? " serviço" : " serviços") + "</span></div>";
       }
-      var meta = [o.phone, "Entrada " + fmtDate(o.entry),
-        o.forecast ? "Previsão " + fmtDate(o.forecast) : "",
-        o.status === "Entregue" && o.delivery ? "Entregue em " + fmtDate(o.delivery) : "",
-        o.serial ? "Série/IMEI " + o.serial : ""].filter(Boolean).join(" · ");
+      var meta = ["Entrada " + fmtDate(o.entry),
+        o.forecast ? "Prev. " + fmtDate(o.forecast) : "",
+        o.status === "Entregue" && o.delivery ? "Entregue " + fmtDate(o.delivery) : ""]
+        .filter(Boolean).join(" · ");
+      var osLabel = "OS-" + String(o.number).padStart(4,"0");
       html += '<article class="order' + (v.late ? " is-late" : "") + '" data-order-id="' + esc(o.id) +
-        '" title="Toque para abrir a OS" style="--tile:' + v.tile + ";--tile2:" + v.tile2 +
+        '" title="Toque para abrir a ' + osLabel + '" style="--tile:' + v.tile + ";--tile2:" + v.tile2 +
         ";animation-delay:" + Math.min(idx, 10) * 0.04 + 's">' +
         '<div class="order-top">' +
           '<div class="order-top-row">' +
             '<span class="order-icon" aria-hidden="true">' + (TYPE_ICONS[o.type] || TYPE_ICONS["Outro"]) + "</span>" +
-            "<span><span class=\"os-num\">OS-" + String(o.number).padStart(4,"0") + "</span>" +
-            '<div class="order-status">' + esc(o.type) + " · " + esc(o.status) +
+            "<span><span class=\"os-num\">" + osLabel + "</span>" +
+            '<div class="order-status">' + esc(o.status) +
             (o.priority === "Urgente" && o.status !== "Entregue" && o.status !== "Cancelado" ? " · Urgente" : "") + "</div></span>" +
           "</div>" +
           (v.late ? '<span class="late-tag">Atrasado há ' + daysLate(o) + (daysLate(o) === 1 ? " dia" : " dias") + "</span>" : "") +
-          '<div class="who">' + esc(o.client) + " — " + esc(deviceName(o)) + "</div>" +
+          '<div class="who"><b title="' + esc(o.client) + '">' + esc(o.client) + "</b>" +
+            '<span title="' + esc(o.type + " — " + deviceName(o)) + '">' + esc(deviceName(o)) + "</span></div>" +
         "</div>" +
         '<div class="order-body">' +
-          (o.defect ? '<div class="defect">' + esc(o.defect) + "</div>" : "") +
-          (o.itemName ? '<div class="meta">Serviço: ' + esc(o.itemName) + "</div>" : "") +
+          (o.defect ? '<div class="defect" title="' + esc(o.defect) + '">' + esc(o.defect) + "</div>" : "") +
           '<div class="meta">' + esc(meta) + "</div>" +
         "</div>" +
         '<div class="order-values"><span class="total">' + money(t.total) + "</span>" +
           (t.balance > 0 ? '<span class="balance">Saldo <b>' + money(t.balance) + "</b></span>"
                          : '<span class="paid-ok">Quitado</span>') + "</div>" +
         '<div class="order-actions">' +
-          '<select data-action="status" data-id="' + esc(o.id) + '" aria-label="Mudar status da OS-' + o.number + '">' + statusOptions(o.status) + "</select>" +
-          '<button class="btn whats small" type="button" data-action="whats" data-id="' + esc(o.id) + '">WhatsApp</button>' +
-          '<button class="btn small" type="button" data-action="doc" data-id="' + esc(o.id) + '">Documento</button>' +
-          '<button class="btn small" type="button" data-action="edit" data-id="' + esc(o.id) + '">Editar</button>' +
-          '<button class="btn danger small" type="button" data-action="delete" data-id="' + esc(o.id) + '">Excluir</button>' +
+          '<select data-action="status" data-id="' + esc(o.id) + '" aria-label="Mudar status da ' + osLabel + '">' + statusOptions(o.status) + "</select>" +
+          '<button class="btn whats" type="button" data-action="whats" data-id="' + esc(o.id) +
+            '" title="Enviar o PDF da ' + osLabel + ' no WhatsApp do cliente" aria-label="Enviar PDF da ' + osLabel + ' no WhatsApp">' + ACTION_ICONS.whats + "<span>Whats</span></button>" +
+          '<button class="btn" type="button" data-action="doc" data-id="' + esc(o.id) +
+            '" title="Baixar a ' + osLabel + ' em PDF" aria-label="Baixar PDF da ' + osLabel + '">' + ACTION_ICONS.pdf + "<span>PDF</span></button>" +
+          '<button class="btn" type="button" data-action="edit" data-id="' + esc(o.id) +
+            '" title="Editar a ' + osLabel + '" aria-label="Editar a ' + osLabel + '">' + ACTION_ICONS.edit + "<span>Editar</span></button>" +
+          '<button class="btn danger" type="button" data-action="delete" data-id="' + esc(o.id) +
+            '" title="Excluir a ' + osLabel + '" aria-label="Excluir a ' + osLabel + '">' + ACTION_ICONS.trash + "<span>Excluir</span></button>" +
         "</div></article>";
     });
     $("ordersList").innerHTML = html;
@@ -1778,7 +1812,7 @@
     if(!o) return;
     var action = btn.getAttribute("data-action");
     if(action === "edit") startEdit(o);
-    else if(action === "doc") openDoc(o);
+    else if(action === "doc") downloadOsPdf(o);
     else if(action === "whats") sendWhats(o);
     else if(action === "delete"){
       askDelete("os", o.id, "Excluir esta OS?",
@@ -2176,12 +2210,457 @@
       return values[k] == null ? m : values[k];
     });
   }
+  /* ---------- PDF da OS: gerado no navegador, sem biblioteca ----------
+     Mesmo conteúdo do documento da OS (empresa, cliente, aparelho, defeito,
+     serviço, valores, garantia e assinaturas). Custo da peça e frete, que
+     são internos, nunca entram no PDF. */
+  /* PDF-OS-INICIO */
+  function osPdfName(o){ return "OS-" + String(o.number).padStart(4,"0") + ".pdf"; }
+  var PDF_W = {" ":278,"!":278,"\"":355,"#":556,"$":556,"%":889,"&":667,"'":222,"(":333,")":333,
+    "*":389,"+":584,",":278,"-":333,".":278,"/":278,"0":556,"1":556,"2":556,"3":556,"4":556,
+    "5":556,"6":556,"7":556,"8":556,"9":556,":":278,";":278,"<":584,"=":584,">":584,"?":556,
+    "@":1015,"A":667,"B":667,"C":722,"D":722,"E":667,"F":611,"G":778,"H":722,"I":278,"J":500,
+    "K":667,"L":556,"M":833,"N":722,"O":778,"P":667,"Q":778,"R":722,"S":667,"T":611,"U":722,
+    "V":667,"W":944,"X":667,"Y":667,"Z":611,"[":278,"\\":278,"]":278,"^":469,"_":556,"`":222,
+    "a":556,"b":556,"c":500,"d":556,"e":556,"f":278,"g":556,"h":556,"i":222,"j":222,"k":500,
+    "l":222,"m":833,"n":556,"o":556,"p":556,"q":556,"r":333,"s":500,"t":278,"u":556,"v":500,
+    "w":722,"x":500,"y":500,"z":500,"{":334,"|":260,"}":334,"~":541,"·":278,"•":350,"—":1000,
+    "–":556,"“":333,"”":333,"‘":222,"’":222,"…":1000,"×":584,"º":333,"ª":333,"°":400,"€":556};
+  PDF_W["\u00a0"] = 278;
+  function pdfCharW(ch){
+    if(PDF_W[ch] != null) return PDF_W[ch];
+    var base = ch.normalize ? ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : ch;
+    if(base && PDF_W[base[0]] != null) return PDF_W[base[0]];
+    return 556;
+  }
+  function pdfTextW(s, size, bold){
+    var w = 0, str = String(s == null ? "" : s);
+    for(var i = 0; i < str.length; i++) w += pdfCharW(str[i]);
+    return w * size / 1000 * (bold ? 1.02 : 1);
+  }
+  function pdfWrap(s, size, bold, maxW){
+    var lines = [];
+    String(s == null ? "" : s).split(/\r?\n/).forEach(function(par){
+      var words = par.split(/\s+/).filter(Boolean);
+      if(!words.length){ lines.push(""); return; }
+      var cur = "";
+      words.forEach(function(word){
+        while(pdfTextW(word, size, bold) > maxW && word.length > 1){
+          var cut = word.length - 1;
+          while(cut > 1 && pdfTextW(word.slice(0, cut), size, bold) > maxW) cut--;
+          if(cur){ lines.push(cur); cur = ""; }
+          lines.push(word.slice(0, cut));
+          word = word.slice(cut);
+        }
+        var test = cur ? cur + " " + word : word;
+        if(pdfTextW(test, size, bold) <= maxW) cur = test;
+        else { lines.push(cur); cur = word; }
+      });
+      if(cur) lines.push(cur);
+    });
+    return lines;
+  }
+  var PDF_SPECIAL = {"€":128,"‚":130,"„":132,"…":133,"†":134,"‡":135,"ˆ":136,"‰":137,
+    "Š":138,"‹":139,"Œ":140,"Ž":142,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,
+    "—":151,"˜":152,"™":153,"š":154,"›":155,"œ":156,"ž":158,"Ÿ":159,"−":45,"✓":45};
+  function pdfEncode(s){
+    var out = "", str = String(s == null ? "" : s);
+    for(var i = 0; i < str.length; i++){
+      var ch = str[i], code = str.charCodeAt(i), b;
+      if(PDF_SPECIAL[ch] != null) b = PDF_SPECIAL[ch];
+      else if(code >= 32 && code <= 255) b = code;
+      else if(code === 9 || code === 10 || code === 13) b = 32;
+      else {
+        var base = ch.normalize ? ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : "";
+        b = (base && base.charCodeAt(0) >= 32 && base.charCodeAt(0) <= 255) ? base.charCodeAt(0) : 63;
+      }
+      if(b === 40 || b === 41 || b === 92) out += "\\";
+      out += String.fromCharCode(b);
+    }
+    return out;
+  }
+  function pdfRgb(hex){
+    var n = parseInt(String(hex).slice(1), 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+  function pdfCol(c){ return c.map(function(v){ return v.toFixed(3); }).join(" "); }
+  function pdfNum(v){ return Math.round(v * 100) / 100; }
+
+  function buildOsPdfBytes(o, logo){
+    var c = state.company, t = totals(o);
+    var accent = pdfRgb(safeAccent(c.accent));
+    var ink = [0.086,0.125,0.169], muted = [0.29,0.35,0.42], faint = [0.48,0.54,0.60];
+    var lineCol = [0.85,0.88,0.91], boxBg = [0.965,0.973,0.98], white = [1,1,1];
+    var W = 595.28, H = 841.89, M = 42, CW = W - 2 * M, BOTTOM = H - M - 16;
+    var pages = [], ops = null, ty = M;
+    function newPage(){ ops = []; pages.push(ops); ty = M; }
+    function ensure(h){ if(ty + h > BOTTOM) newPage(); }
+    function raw(s){ ops.push(s); }
+    function text(s, x, top, size, bold, color, align, width){
+      var tx = x, w = pdfTextW(s, size, bold);
+      if(align === "right") tx = x + width - w;
+      else if(align === "center") tx = x + (width - w) / 2;
+      raw("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + pdfCol(color) + " rg 1 0 0 1 " +
+        pdfNum(tx) + " " + pdfNum(H - top - size * 0.82) + " Tm (" + pdfEncode(s) + ") Tj ET");
+    }
+    function para(s, size, bold, color, leading, x, width){
+      var lines = pdfWrap(s, size, bold, width);
+      while(lines.length && lines[0] === "") lines.shift();
+      while(lines.length && lines[lines.length - 1] === "") lines.pop();
+      lines.forEach(function(ln){
+        ensure(leading);
+        if(ln) text(ln, x, ty, size, bold, color);
+        ty += leading;
+      });
+    }
+    function heading(s){
+      ensure(40);
+      ty += 12;
+      text(String(s).toUpperCase(), M, ty, 9.5, true, muted);
+      ty += 14;
+    }
+    function section(title, body){
+      if(body == null || String(body).trim() === "") return;
+      heading(title);
+      para(body, 10.5, false, ink, 14, M, CW);
+    }
+    function rule(x, width, color, weight){
+      raw(pdfCol(color) + " RG " + (weight || 0.7) + " w " + pdfNum(x) + " " + pdfNum(H - ty) +
+        " m " + pdfNum(x + width) + " " + pdfNum(H - ty) + " l S");
+    }
+    function tableRow(cells, size, bold, color){
+      var wrapped = cells.map(function(cell){ return pdfWrap(cell.s, size, bold, cell.w); });
+      var n = Math.max.apply(null, wrapped.map(function(a){ return a.length; }));
+      var h = n * 14 + 7;
+      ensure(h + 4);
+      wrapped.forEach(function(lines, ci){
+        lines.forEach(function(ln, i){
+          if(ln) text(ln, cells[ci].x, ty + 3 + i * 14, size, bold, color, cells[ci].align, cells[ci].w);
+        });
+      });
+      ty += h;
+      rule(M, CW, lineCol, 0.6);
+      ty += 2;
+    }
+
+    /* ----- cabeçalho: logo + empresa ----- */
+    newPage();
+    var companyLine = [c.legal, c.cnpj ? "CNPJ " + c.cnpj : ""]
+      .filter(function(x){ return x && x.trim(); }).join(" · ");
+    var contactLine = [c.address, c.city, c.phone, c.email]
+      .filter(function(x){ return x && x.trim(); }).join(" · ");
+    var headX = M, headW = CW, headTop = ty, logoW = 0, logoH = 0;
+    if(logo){
+      var sc = Math.min(88 / logo.w, 64 / logo.h);
+      logoW = logo.w * sc; logoH = logo.h * sc;
+      headX = M + logoW + 16; headW = CW - logoW - 16;
+      raw("q " + pdfNum(logoW) + " 0 0 " + pdfNum(logoH) + " " + pdfNum(M) + " " +
+        pdfNum(H - headTop - logoH) + " cm /Im1 Do Q");
+    }
+    var hy = headTop;
+    pdfWrap(c.name.trim() || "Assistência Técnica", 17, true, headW).forEach(function(ln){
+      text(ln, headX, hy, 17, true, ink); hy += 20;
+    });
+    hy += 2;
+    [companyLine, contactLine].filter(Boolean).forEach(function(ln){
+      pdfWrap(ln, 9.5, false, headW).forEach(function(wln){
+        text(wln, headX, hy, 9.5, false, muted); hy += 13;
+      });
+    });
+    ty = Math.max(hy, headTop + logoH) + 10;
+    rule(M, CW, accent, 2.4);
+    ty += 16;
+    text("Ordem de Serviço OS-" + String(o.number).padStart(4,"0"), M, ty, 15, true, ink);
+    text(o.status || "", M, ty + 2, 11, true, accent, "right", CW);
+    ty += 27;
+
+    /* ----- cliente × aparelho ----- */
+    var gap = 14, boxW = (CW - gap) / 2, boxInner = boxW - 24;
+    function boxLines(rows){
+      var lines = [];
+      rows.forEach(function(r){
+        pdfWrap(r.s, 10.5, !!r.bold, boxInner).forEach(function(ln){
+          lines.push({s: ln, bold: !!r.bold});
+        });
+      });
+      return lines;
+    }
+    var clientLines = boxLines([
+      {s: o.client, bold: true},
+      {s: "WhatsApp: " + o.phone},
+      o.email ? {s: "E-mail: " + o.email} : null,
+      o.doc ? {s: "CPF/CNPJ: " + o.doc} : null
+    ].filter(Boolean));
+    var deviceLines = boxLines([
+      {s: o.type + " — " + deviceName(o), bold: true},
+      o.serial ? {s: "Série/IMEI: " + o.serial} : null,
+      {s: "Senha informada: " + (o.passwordType === "padrao" ? (o.pattern ? "Sim (padrão/desenho)" : "Não")
+        : o.passwordType === "sem" ? "Sem senha" : (o.password ? "Sim" : "Não"))},
+      o.accessories ? {s: "Acessórios: " + o.accessories} : null,
+      {s: "Entrada: " + fmtDate(o.entry) + (o.forecast ? " · Previsão: " + fmtDate(o.forecast) : "") +
+        (o.delivery ? " · Entrega: " + fmtDate(o.delivery) : "")}
+    ].filter(Boolean));
+    var boxH = 26 + Math.max(clientLines.length, deviceLines.length) * 14 + 9;
+    ensure(boxH + 6);
+    [[M, "Cliente", clientLines], [M + boxW + gap, "Aparelho", deviceLines]].forEach(function(b){
+      raw(pdfCol(boxBg) + " rg " + pdfNum(b[0]) + " " + pdfNum(H - ty - boxH) + " " +
+        pdfNum(boxW) + " " + pdfNum(boxH) + " re f");
+      raw(pdfCol(lineCol) + " RG 0.7 w " + pdfNum(b[0]) + " " + pdfNum(H - ty - boxH) + " " +
+        pdfNum(boxW) + " " + pdfNum(boxH) + " re S");
+      text(b[1].toUpperCase(), b[0] + 12, ty + 9, 9, true, muted);
+      b[2].forEach(function(ln, i){
+        text(ln.s, b[0] + 12, ty + 26 + i * 14, 10.5, ln.bold, ink);
+      });
+    });
+    ty += boxH + 4;
+
+    /* ----- conteúdo do serviço ----- */
+    section("Estado na entrada", o.condition);
+    section("Defeito relatado", o.defect);
+    section("Diagnóstico", o.diagnosis);
+    section("Serviço", o.service || "A definir após a análise.");
+    if(o.itemName){
+      heading("Serviço contratado (peça + mão de obra)");
+      tableRow([
+        {s: o.itemName, x: M, w: CW - 120},
+        {s: money(num(o.itemValue)), x: M + CW - 120, w: 120, align: "right"}
+      ], 10.5, false, ink);
+    } else if((o.parts || []).length){
+      heading("Peças");
+      tableRow([
+        {s: "PEÇA", x: M, w: CW - 220},
+        {s: "QTD.", x: M + CW - 220, w: 40, align: "right"},
+        {s: "UNIT.", x: M + CW - 180, w: 85, align: "right"},
+        {s: "SUBTOTAL", x: M + CW - 95, w: 95, align: "right"}
+      ], 9, true, muted);
+      (o.parts || []).forEach(function(pp){
+        tableRow([
+          {s: pp.name, x: M, w: CW - 220},
+          {s: String(pp.qty || 1), x: M + CW - 220, w: 40, align: "right"},
+          {s: money(num(pp.value)), x: M + CW - 180, w: 85, align: "right"},
+          {s: money(num(pp.qty || 1) * num(pp.value)), x: M + CW - 95, w: 95, align: "right"}
+        ], 10.5, false, ink);
+      });
+    }
+    section("Observações", o.clientNotes);
+
+    /* ----- valores ----- */
+    var totW = 265, totX = M + CW - totW, totRows = [];
+    if(o.itemName || o.itemValue != null)
+      totRows.push({label: "Serviço (peça + mão de obra)", value: money(t.service)});
+    else {
+      totRows.push({label: "Peças", value: money((o.parts || []).reduce(function(a, pp){
+        return a + num(pp.qty || 1) * num(pp.value); }, 0))});
+      totRows.push({label: "Mão de obra", value: money(num(o.labor))});
+    }
+    if(num(o.discount) > 0) totRows.push({label: "Desconto", value: "- " + money(num(o.discount))});
+    totRows.push({label: "Total", value: money(t.total), bold: true, grand: true, size: 13});
+    if(num(o.paid) > 0) totRows.push({label: "Sinal / já pago", value: money(num(o.paid))});
+    totRows.push({label: "Saldo a receber", value: money(t.balance), bold: true});
+    ty += 13;
+    totRows.forEach(function(r){
+      if(r.grand){ ensure(34); rule(totX, totW, accent, 1.6); ty += 7; }
+      ensure(19);
+      text(r.label, totX, ty, r.size || 10.5, !!r.bold, ink);
+      text(r.value, totX, ty, r.size || 10.5, !!r.bold, ink, "right", totW);
+      ty += r.grand ? 22 : 17;
+    });
+
+    /* ----- garantia ----- */
+    var warrantyDays = o.warrantyDays == null ? 90 : o.warrantyDays;
+    var warrantyUntil = o.delivery ? addDays(o.delivery, warrantyDays || 0) : "";
+    heading("Termo de garantia — " + warrantyDays + " dias" +
+      (warrantyUntil ? " (válida até " + fmtDate(warrantyUntil) + ")" : ""));
+    var wLines = pdfWrap(fillTemplate(state.warranty, o), 9.8, false, CW - 26);
+    while(wLines.length && wLines[0] === "") wLines.shift();
+    while(wLines.length && wLines[wLines.length - 1] === "") wLines.pop();
+    var wi = 0;
+    while(wi < wLines.length){
+      var avail = Math.floor((BOTTOM - ty - 16) / 13.5);
+      if(avail < 1){ newPage(); continue; }
+      var chunk = wLines.slice(wi, wi + avail);
+      var bh = chunk.length * 13.5 + 13;
+      raw(pdfCol(boxBg) + " rg " + pdfNum(M) + " " + pdfNum(H - ty - bh) + " " +
+        pdfNum(CW) + " " + pdfNum(bh) + " re f");
+      raw(pdfCol(accent) + " rg " + pdfNum(M) + " " + pdfNum(H - ty - bh) + " 3 " +
+        pdfNum(bh) + " re f");
+      chunk.forEach(function(ln, j){
+        if(ln) text(ln, M + 14, ty + 6.5 + j * 13.5, 9.8, false, ink);
+      });
+      ty += bh + 4;
+      wi += chunk.length;
+    }
+
+    /* ----- assinaturas ----- */
+    ensure(78);
+    ty += 38;
+    var sigW = (CW - 44) / 2;
+    rule(M, sigW, ink, 0.8);
+    rule(M + sigW + 44, sigW, ink, 0.8);
+    ty += 6;
+    text("Assinatura do cliente", M, ty, 9.5, false, muted, "center", sigW);
+    text(c.name.trim() || "Assistência Técnica", M + sigW + 44, ty, 9.5, false, muted, "center", sigW);
+    ty += 20;
+
+    /* ----- rodapé em todas as páginas ----- */
+    var footer = "Documento gerado em " + fmtDate(todayISO()) +
+      " · Guarde este comprovante para acionar a garantia.";
+    pages.forEach(function(pageOps, idx){
+      var keep = ops; ops = pageOps;
+      text(footer, M, H - 34, 8.5, false, faint, "center", CW);
+      if(pages.length > 1)
+        text("Página " + (idx + 1) + " de " + pages.length, M, H - 34, 8.5, false, faint, "right", CW);
+      ops = keep;
+    });
+
+    /* ----- monta o arquivo PDF ----- */
+    var objects = [];
+    function addObj(body){ objects.push(body); return objects.length; }
+    var fontReg = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    var fontBold = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    var imageId = 0;
+    if(logo){
+      var imgStr = "";
+      for(var ci = 0; ci < logo.bytes.length; ci += 8192)
+        imgStr += String.fromCharCode.apply(null, logo.bytes.subarray(ci, ci + 8192));
+      imageId = addObj("<< /Type /XObject /Subtype /Image /Width " + logo.w + " /Height " + logo.h +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " +
+        logo.bytes.length + " >>\nstream\n" + imgStr + "\nendstream");
+    }
+    var contentIds = pages.map(function(pageOps){
+      var stream = pageOps.join("\n");
+      return addObj("<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream");
+    });
+    var pagesId = addObj("");
+    var pageIds = pages.map(function(_, i){
+      return addObj("<< /Type /Page /Parent " + pagesId + " 0 R /MediaBox [0 0 " + W + " " + H +
+        "] /Resources << /Font << /F1 " + fontReg + " 0 R /F2 " + fontBold + " 0 R >>" +
+        (imageId ? " /XObject << /Im1 " + imageId + " 0 R >>" : "") +
+        " >> /Contents " + contentIds[i] + " 0 R >>");
+    });
+    objects[pagesId - 1] = "<< /Type /Pages /Kids [" +
+      pageIds.map(function(id){ return id + " 0 R"; }).join(" ") + "] /Count " + pageIds.length + " >>";
+    var catalogId = addObj("<< /Type /Catalog /Pages " + pagesId + " 0 R >>");
+    var infoId = addObj("<< /Title (" + pdfEncode("OS-" + String(o.number).padStart(4,"0") +
+      " - " + o.client) + ") /Author (" + pdfEncode(c.name.trim() || "Assistência Técnica") +
+      ") /Creator (Assistência Técnica) >>");
+    var pdf = "%PDF-1.4\n%âãÏÓ\n", offsets = [0];
+    objects.forEach(function(body, i){
+      offsets.push(pdf.length);
+      pdf += (i + 1) + " 0 obj\n" + body + "\nendobj\n";
+    });
+    var xref = pdf.length;
+    pdf += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+    for(var oi = 1; oi <= objects.length; oi++)
+      pdf += String(offsets[oi]).padStart(10, "0") + " 00000 n \n";
+    pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root " + catalogId +
+      " 0 R /Info " + infoId + " 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+    var bytes = new Uint8Array(pdf.length);
+    for(var bi = 0; bi < pdf.length; bi++) bytes[bi] = pdf.charCodeAt(bi) & 255;
+    return bytes;
+  }
+  /* PDF-OS-FIM */
+
+  var logoPdfCache = {src: null, promise: null};
+  function logoForPdf(){
+    var src = state.company.logo || "";
+    if(!src) return Promise.resolve(null);
+    if(logoPdfCache.src === src && logoPdfCache.promise) return logoPdfCache.promise;
+    var promise = new Promise(function(resolve){
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var max = 384, sc = Math.min(1, max / Math.max(img.width, img.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * sc));
+          canvas.height = Math.max(1, Math.round(img.height * sc));
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          var b64 = canvas.toDataURL("image/jpeg", 0.88).split(",")[1] || "";
+          var bin = atob(b64), bytes = new Uint8Array(bin.length);
+          for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          resolve({bytes: bytes, w: canvas.width, h: canvas.height});
+        } catch(e){ resolve(null); }
+      };
+      img.onerror = function(){ resolve(null); };
+      img.src = src;
+    });
+    logoPdfCache = {src: src, promise: promise};
+    return promise;
+  }
+  function osPdfFile(o){
+    return logoForPdf().then(function(logo){
+      return new File([buildOsPdfBytes(o, logo)], osPdfName(o), {type: "application/pdf"});
+    });
+  }
+  function downloadOsPdf(o){
+    return osPdfFile(o).then(function(file){
+      downloadBlob(file, file.name);
+      toast("PDF da OS-" + String(o.number).padStart(4,"0") + " baixado (" + file.name + ").");
+      return file;
+    }).catch(function(){
+      openDoc(o);
+      toast("Não consegui gerar o PDF agora. Abri o documento para conferir e imprimir.", 6000);
+      return null;
+    });
+  }
+
+  /* ---------- WhatsApp: envia o PDF da OS ---------- */
+  function canShareOsPdf(){
+    try {
+      if(!navigator.canShare || !navigator.share) return false;
+      var probe = new File(["%PDF-1.4"], "OS.pdf", {type: "application/pdf"});
+      return navigator.canShare({files: [probe]});
+    } catch(e){ return false; }
+  }
+  function copyWhatsMessage(msg){
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(msg).catch(function(){});
+    } catch(e){}
+  }
+  function whatsFallback(o, digits, msg){
+    /* computador/sem compartilhamento de arquivo: baixa o PDF e abre a
+       conversa do cliente com a mensagem pronta, para anexar o arquivo */
+    var win = window.open("https://wa.me/" + digits + "?text=" + encodeURIComponent(msg),
+      "_blank", "noopener");
+    osPdfFile(o).then(function(file){
+      downloadBlob(file, file.name);
+      toast(win
+        ? "PDF baixado (" + file.name + "). Na conversa do WhatsApp, toque em anexar (clipe ou +) e envie esse PDF ao cliente."
+        : "PDF baixado (" + file.name + "). Abra o WhatsApp do cliente e anexe esse PDF na conversa.", 9000);
+    }).catch(function(){
+      toast("Abri o WhatsApp, mas não consegui gerar o PDF. Toque no botão PDF do cartão e anexe o arquivo na conversa.", 9000);
+    });
+  }
   function sendWhats(o){
     var digits = String(o.phone || "").replace(/\D/g,"");
     if(digits.length < 10){ toast("WhatsApp do cliente incompleto. Edite a OS e confira o número com DDD."); return; }
     if(digits.length <= 11) digits = "55" + digits;
-    var url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(fillTemplate(state.whatsapp, o));
-    window.open(url, "_blank", "noopener");
+    var osLabel = "OS-" + String(o.number).padStart(4,"0");
+    var msg = fillTemplate(state.whatsapp, o) +
+      "\n\nSegue em anexo o PDF da sua ordem de serviço (" + osPdfName(o) + ").";
+    if(canShareOsPdf()){
+      /* celular: folha de compartilhamento com o PDF (ele escolhe o WhatsApp) */
+      toast("Gerando o PDF da " + osLabel + "… escolha o WhatsApp e o cliente para enviar.", 5000);
+      osPdfFile(o).then(function(file){
+        return navigator.share({files: [file],
+          title: "Ordem de Serviço " + osLabel, text: msg});
+      }).then(function(){
+        copyWhatsMessage(msg);
+        toast("PDF da " + osLabel + " compartilhado. Se a mensagem não foi junto, ela ficou copiada para colar na conversa.", 7000);
+      }).catch(function(err){
+        if(err && err.name === "AbortError"){
+          toast("Compartilhamento cancelado — o PDF não foi enviado.");
+          return;
+        }
+        whatsFallback(o, digits, msg);
+      });
+      return;
+    }
+    whatsFallback(o, digits, msg);
   }
 
   /* ---------- documento / impressão ---------- */
@@ -2248,19 +2727,29 @@
     currentDocOrder = null;
     docFileName = filename; docTitleText = title;
     $("printDoc").innerHTML = html;
+    $("btnWhatsDoc").hidden = true;
+    $("btnDownloadDoc").textContent = "Baixar documento p/ imprimir";
+    $("docToolbarText").textContent = "Confira o documento. Baixe o arquivo para imprimir — ou aperte Ctrl+P com esta tela aberta.";
     $("docModal").classList.add("open");
     $("docModal").scrollTop = 0;
   }
   function openDoc(o){
     currentDocOrder = o;
-    docFileName = "os-" + String(o.number).padStart(4,"0") + ".html";
+    docFileName = osPdfName(o);
     docTitleText = "OS-" + String(o.number).padStart(4,"0") + " — " + o.client;
     $("printDoc").innerHTML = buildDoc(o);
+    $("btnWhatsDoc").hidden = false;
+    $("btnDownloadDoc").textContent = "Baixar PDF da OS";
+    $("docToolbarText").textContent = "Confira o documento da OS. Baixe em PDF ou envie o PDF direto no WhatsApp do cliente.";
     $("docModal").classList.add("open");
     $("docModal").scrollTop = 0;
   }
   $("btnCloseDoc").addEventListener("click", function(){ $("docModal").classList.remove("open"); });
+  $("btnWhatsDoc").addEventListener("click", function(){
+    if(currentDocOrder) sendWhats(currentDocOrder);
+  });
   $("btnDownloadDoc").addEventListener("click", function(){
+    if(currentDocOrder){ downloadOsPdf(currentDocOrder); return; }
     if(!$("printDoc").innerHTML) return;
     var accent = safeAccent(state.company.accent);
     var css = "body{margin:0;background:#eef1f5;font-family:'Segoe UI',system-ui,Arial,sans-serif}" +
