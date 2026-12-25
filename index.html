@@ -539,6 +539,7 @@
   }
   .order-actions .btn svg{width:15px;height:15px}
   .order-actions .btn span{overflow:hidden;text-overflow:ellipsis}
+  .order-actions .btn.receive{grid-column:1/-1;background:var(--good);border-color:var(--good);color:#fff;font-weight:750}
   @media (min-width:960px){
     /* computador: as 4 ações numa linha só, cartão ainda mais baixo */
     .order-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -584,6 +585,7 @@
     .order-actions .btn{min-height:34px;padding:4px 2px;border-radius:8px}
     .order-actions .btn svg{width:17px;height:17px}
     .order-actions .btn span{display:none}
+    .order-actions .btn.receive span{display:inline;font-size:.74rem}
     .order-group-title{font-size:.88rem}
     .legend-chip{font-size:.78rem;padding:6px 10px;min-height:34px}
   }
@@ -737,7 +739,7 @@
       <div class="home-summary">
         <div class="home-chip"><b id="homeOpen">0</b><span>OS na bancada</span></div>
         <div class="home-chip"><b id="homeReady">0</b><span>prontas p/ retirada</span></div>
-        <div class="home-chip"><b id="homeReceive">R$ 0,00</b><span>a receber</span></div>
+        <div class="home-chip"><b id="homeReceive">R$ 0,00</b><span>a receber (fiado)</span></div>
       </div>
     </div>
     <div class="app-grid">
@@ -761,14 +763,14 @@
   <!-- ================= BANCADA ================= -->
   <section class="panel" id="tab-bancada" role="tabpanel" hidden>
     <h2>Bancada de serviços</h2>
-    <p class="hint">Cada serviço é um cartão colorido pelo estado — <b>vermelho = atrasado</b>, laranja = aguardando peça, verde = pronto/entregue — sempre <b>3 lado a lado</b>. Toque num cartão para abrir a OS. O botão <b>PDF</b> baixa a OS em PDF e o <b>WhatsApp</b> envia esse PDF ao cliente (no celular abre o compartilhamento; no computador baixa o PDF e abre a conversa para você anexar). Ao marcar <b>Entregue</b>, o valor entra automaticamente no faturamento.</p>
+    <p class="hint">Cada serviço é um cartão colorido pelo estado — <b>vermelho = atrasado</b>, laranja = aguardando peça, verde = pronto/entregue — sempre <b>3 lado a lado</b>. Toque num cartão para abrir a OS. O botão <b>PDF</b> baixa a OS em PDF e o <b>WhatsApp</b> envia esse PDF ao cliente (no celular abre o compartilhamento; no computador baixa o PDF e abre a conversa para você anexar). Ao marcar <b>Entregue</b>, o serviço já consta como <b>recebido</b> e entra no faturamento — só fica <b>a receber</b> se você marcar <b>Fiado</b> na OS (aí aparece o botão <b>Marcar como recebido</b> no cartão). Venda feita também já nasce recebida; fiado só quando você escolher na venda.</p>
     <div class="stats">
       <div class="stat"><div class="num" id="statOpen">0</div><div class="lbl">OS abertas na bancada</div></div>
       <div class="stat"><div class="num" id="statLate">0</div><div class="lbl">Atrasadas (passou da previsão)</div></div>
       <div class="stat"><div class="num" id="statReady">0</div><div class="lbl">Prontas para retirada</div></div>
       <div class="stat"><div class="num" id="statWaiting">0</div><div class="lbl">Aguardando aprovação ou peça</div></div>
-      <div class="stat money"><div class="num" id="statReceive">R$ 0,00</div><div class="lbl">Saldo a receber</div></div>
-      <div class="stat money"><div class="num" id="statMonth">R$ 0,00</div><div class="lbl">Faturamento do mês (OS entregues)</div></div>
+      <div class="stat money"><div class="num" id="statReceive">R$ 0,00</div><div class="lbl">A receber (só fiado)</div></div>
+      <div class="stat money"><div class="num" id="statMonth">R$ 0,00</div><div class="lbl">Recebido no mês (OS + vendas)</div></div>
     </div>
     <div class="legend" id="statusLegend" role="group" aria-label="Filtrar a bancada pela cor / estado"></div>
     <div class="filters">
@@ -907,6 +909,12 @@
       <div class="grid">
         <div class="field"><label for="fDiscount">Desconto (R$)</label><input type="number" id="fDiscount" min="0" step="0.01" placeholder="0,00" /></div>
         <div class="field"><label for="fPaid">Sinal / já pago (R$)</label><input type="number" id="fPaid" min="0" step="0.01" placeholder="0,00" /></div>
+        <div class="field"><label for="fReceiveState">Recebimento</label>
+          <select id="fReceiveState">
+            <option value="recebido">Recebido ao entregar (padrão)</option>
+            <option value="fiado">Fiado (a receber)</option>
+          </select>
+        </div>
         <div class="field span3"><label for="fClientNotes">Observações para o cliente <span class="sub">(sai no documento)</span></label>
           <textarea id="fClientNotes" placeholder="Ex.: trazer documento na retirada, backup feito antes da formatação…"></textarea>
         </div>
@@ -918,7 +926,7 @@
       <div class="calc" aria-live="polite">
         <div><div class="v" id="calcParts">R$ 0,00</div><div class="l">Serviço (peça + mão de obra)</div></div>
         <div><div class="v" id="calcTotal">R$ 0,00</div><div class="l">Total da OS</div></div>
-        <div class="balance"><div class="v" id="calcBalance">R$ 0,00</div><div class="l">Saldo a receber</div></div>
+        <div class="balance"><div class="v" id="calcBalance">R$ 0,00</div><div class="l" id="calcBalanceLabel">Saldo na entrega</div></div>
       </div>
 
       <div class="form-actions">
@@ -1005,7 +1013,7 @@
   <!-- ================= VENDAS ================= -->
   <section class="panel" id="tab-vendas" role="tabpanel" hidden>
     <h2>Vendas</h2>
-    <p class="hint">Registre a venda de produtos: escolha o cliente (ou venda avulsa), os itens e a forma de pagamento. O estoque baixa na hora e cada venda gera recibo para imprimir ou mandar no WhatsApp.</p>
+    <p class="hint">Registre a venda de produtos: escolha o cliente (ou venda avulsa), os itens e a forma de pagamento. A venda já nasce <b>recebida</b> — só fica <b>a receber</b> se você marcar <b>Fiado</b>. O estoque baixa na hora e cada venda gera recibo para imprimir ou mandar no WhatsApp.</p>
     <div class="form-box">
       <h3>Nova venda</h3>
       <form id="saleForm" novalidate>
@@ -1019,18 +1027,24 @@
           <div class="field"><label for="salePayment">Forma de pagamento</label>
             <select id="salePayment"><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Fiado / a prazo</option><option>Outro</option></select>
           </div>
+          <div class="field"><label for="saleReceiveState">Recebimento</label>
+            <select id="saleReceiveState">
+              <option value="recebido">Recebido (padrão)</option>
+              <option value="fiado">Fiado (a receber)</option>
+            </select>
+          </div>
         </div>
         <h3>Itens da venda</h3>
         <div id="saleItems"></div>
         <button class="btn small" id="btnAddSaleItem" type="button">+ Adicionar item</button>
         <div class="grid" style="margin-top:16px">
           <div class="field"><label for="saleDiscount">Desconto (R$)</label><input type="number" id="saleDiscount" min="0" step="0.01" placeholder="0,00" /></div>
-          <div class="field"><label for="salePaid">Valor pago agora (R$) <span class="sub">(em branco = pago total)</span></label><input type="number" id="salePaid" min="0" step="0.01" placeholder="Total da venda" /></div>
+          <div class="field"><label for="salePaid">Valor pago agora (R$) <span class="sub">(só no fiado, se já pagou parte; em branco = nada pago)</span></label><input type="number" id="salePaid" min="0" step="0.01" placeholder="Total da venda" /></div>
         </div>
         <div class="calc" aria-live="polite">
           <div><div class="v" id="saleCalcSubtotal">R$ 0,00</div><div class="l">Itens</div></div>
           <div><div class="v" id="saleCalcTotal">R$ 0,00</div><div class="l">Total da venda</div></div>
-          <div class="balance"><div class="v" id="saleCalcBalance">R$ 0,00</div><div class="l">Saldo a receber</div></div>
+          <div class="balance"><div class="v" id="saleCalcBalance">R$ 0,00</div><div class="l" id="saleCalcBalanceLabel">Recebido</div></div>
         </div>
         <div class="form-actions">
           <button class="btn primary" type="submit">Registrar venda</button>
@@ -1327,11 +1341,41 @@
     var partCost = num(o.partCost), freight = num(o.freight);
     return {partCost:partCost, freight:freight, total:partCost + freight};
   }
+  /* Regra de recebimento: serviço entregue e venda feita já constam como
+     RECEBIDOS. Só fica A RECEBER o que for marcado explicitamente como
+     FIADO (o.fiado / v.fiado). Dados antigos sem essa marca = recebido;
+     venda antiga só continua a receber se foi lançada como "Fiado / a
+     prazo" e ainda tinha saldo. Tudo é derivado de status+data+fiado,
+     então editar/desmarcar/remarcar nunca conta duas vezes. */
+  function orderFiadoOpen(o){
+    return !!o && o.status === "Entregue" && o.fiado === true && totals(o).balance > 0;
+  }
+  function orderReceived(o){
+    return !!o && o.status === "Entregue" && !orderFiadoOpen(o);
+  }
+  function orderReceivedDate(o){ return o.receivedAt || o.delivery || o.entry || ""; }
+  function saleRawTotal(v){
+    var subtotal = (v.items || []).reduce(function(s2,i){ return s2 + num(i.qty || 1) * num(i.value); }, 0);
+    return Math.max(0, subtotal - num(v.discount));
+  }
+  function saleFiadoOpen(v){
+    if(!v || v.status === "Cancelada") return false;
+    var balance = Math.max(0, saleRawTotal(v) - num(v.paid));
+    if(balance <= 0) return false;
+    if(typeof v.fiado === "boolean") return v.fiado;
+    return /fiado/i.test(String(v.payment || ""));
+  }
+  function saleReceived(v){ return !!v && v.status !== "Cancelada" && !saleFiadoOpen(v); }
+  function saleReceivedDate(v){ return v.receivedAt || v.date || ""; }
   function monthBilling(){
     var ym = todayISO().slice(0,7), sum = 0;
     state.orders.forEach(function(o){
-      if(o.status === "Entregue" && String(o.delivery || o.entry || "").slice(0,7) === ym)
+      if(orderReceived(o) && String(orderReceivedDate(o)).slice(0,7) === ym)
         sum += totals(o).total;
+    });
+    state.sales.forEach(function(v){
+      if(saleReceived(v) && String(saleReceivedDate(v)).slice(0,7) === ym)
+        sum += saleRawTotal(v);
     });
     return sum;
   }
@@ -1382,7 +1426,12 @@
       service = (o.parts || []).reduce(function(s,p){ return s + num(p.qty || 1) * num(p.value); }, 0) + num(o.labor);
     }
     var total = Math.max(0, service - num(o.discount));
-    return { parts: service, service: service, total: total, balance: Math.max(0, total - num(o.paid)) };
+    /* entregue sem marca de fiado = recebido/quitado, saldo zero */
+    var received = o.status === "Entregue" && o.fiado !== true;
+    var balance = received ? 0 : Math.max(0, total - num(o.paid));
+    return { parts: service, service: service, total: total, balance: balance,
+             received: received, fiado: o.fiado === true && balance > 0,
+             paidEffective: received ? total : Math.min(num(o.paid), total) };
   }
 
   function defaultState(){
@@ -1459,7 +1508,13 @@
       o.number = Math.max(1, Math.round(+o.number) || 1);
       if(o.clientId) o.clientId = safeId(o.clientId, "");
     });
+    s.orders.forEach(function(o){
+      if(typeof o.fiado !== "boolean") delete o.fiado;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(String(o.receivedAt || ""))) delete o.receivedAt;
+    });
     s.sales.forEach(function(v){
+      if(typeof v.fiado !== "boolean") delete v.fiado;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v.receivedAt || ""))) delete v.receivedAt;
       v.number = Math.max(1, Math.round(+v.number) || 1);
       if(v.clientId) v.clientId = safeId(v.clientId, "");
       if(Array.isArray(v.items)) v.items.forEach(function(i){
@@ -1679,9 +1734,12 @@
       if(isOverdue(o)) late++;
       if(o.status === "Pronto para retirada") ready++;
       if(o.status === "Aguardando aprovação" || o.status === "Aguardando peça") waiting++;
-      if(o.status !== "Cancelado") receive += t.balance;
-      if(o.status === "Entregue" && String(o.delivery || o.entry || "").slice(0,7) === ym) month += t.total;
+      if(orderFiadoOpen(o)) receive += t.balance;
     });
+    state.sales.forEach(function(v){
+      if(saleFiadoOpen(v)) receive += saleTotals(v).balance;
+    });
+    month = monthBilling();
     $("statOpen").textContent = open;
     $("statLate").textContent = late;
     $("statReady").textContent = ready;
@@ -1773,10 +1831,16 @@
           '<div class="meta">' + esc(meta) + "</div>" +
         "</div>" +
         '<div class="order-values"><span class="total">' + money(t.total) + "</span>" +
-          (t.balance > 0 ? '<span class="balance">Saldo <b>' + money(t.balance) + "</b></span>"
+          (orderReceived(o) ? '<span class="paid-ok">Recebido ✓</span>'
+           : orderFiadoOpen(o) ? '<span class="balance">A receber (fiado) <b>' + money(t.balance) + "</b></span>"
+           : t.balance > 0 ? '<span class="balance">Saldo <b>' + money(t.balance) + "</b></span>"
                          : '<span class="paid-ok">Quitado</span>') + "</div>" +
         '<div class="order-actions">' +
           '<select data-action="status" data-id="' + esc(o.id) + '" aria-label="Mudar status da ' + osLabel + '">' + statusOptions(o.status) + "</select>" +
+          (orderFiadoOpen(o)
+            ? '<button class="btn receive" type="button" data-action="receive" data-id="' + esc(o.id) +
+              '" title="Marcar o fiado da ' + osLabel + ' como recebido" aria-label="Marcar como recebido o fiado da ' + osLabel + '"><span>✓ Marcar como recebido</span></button>'
+            : "") +
           '<button class="btn whats" type="button" data-action="whats" data-id="' + esc(o.id) +
             '" title="Enviar o PDF da ' + osLabel + ' no WhatsApp do cliente" aria-label="Enviar PDF da ' + osLabel + ' no WhatsApp">' + ACTION_ICONS.whats + "<span>Whats</span></button>" +
           '<button class="btn" type="button" data-action="doc" data-id="' + esc(o.id) +
@@ -1811,7 +1875,14 @@
     var o = findOrder(btn.getAttribute("data-id"));
     if(!o) return;
     var action = btn.getAttribute("data-action");
-    if(action === "edit") startEdit(o);
+    if(action === "receive"){
+      o.fiado = false;
+      o.receivedAt = todayISO();
+      markDirty(); renderOrders();
+      toast("OS-" + String(o.number).padStart(4,"0") + " marcada como recebida: " +
+        money(totals(o).total) + ". Recebido no mês: " + money(monthBilling()) + ".");
+    }
+    else if(action === "edit") startEdit(o);
     else if(action === "doc") downloadOsPdf(o);
     else if(action === "whats") sendWhats(o);
     else if(action === "delete"){
@@ -1827,18 +1898,26 @@
     var previous = o.status;
     o.status = sel.value;
     if(o.status === "Entregue" && previous !== "Entregue"){
-      /* entregue = faturamento na hora, com data de hoje */
+      /* entregue já consta como recebido (salvo se a OS foi marcada fiado) */
       o.delivery = todayISO();
       o.billedAt = todayISO();
+      if(o.fiado === true) delete o.receivedAt;
+      else o.receivedAt = todayISO();
       markDirty(); renderOrders();
-      toast("OS-" + String(o.number).padStart(4,"0") + " entregue! " + money(totals(o).total) +
-        " entrou no faturamento. Faturamento do mês: " + money(monthBilling()) + ".");
+      if(orderFiadoOpen(o)){
+        toast("OS-" + String(o.number).padStart(4,"0") + " entregue no fiado: " +
+          money(totals(o).balance) + " ficou a receber. Quando o cliente pagar, toque em “Marcar como recebido” no cartão.");
+      } else {
+        toast("OS-" + String(o.number).padStart(4,"0") + " entregue e recebida! " + money(totals(o).total) +
+          " entrou no faturamento. Recebido no mês: " + money(monthBilling()) + ".");
+      }
       return;
     }
     if(previous === "Entregue" && o.status !== "Entregue"){
+      delete o.receivedAt;
       markDirty(); renderOrders();
       toast("OS-" + String(o.number).padStart(4,"0") + " voltou para “" + o.status +
-        "” e saiu do faturamento. Faturamento do mês: " + money(monthBilling()) + ".");
+        "” e saiu do recebido. Recebido no mês: " + money(monthBilling()) + ".");
       return;
     }
     markDirty(); renderOrders();
@@ -2051,6 +2130,9 @@
   ["fServiceValue","fDiscount","fPaid"].forEach(function(id){
     $(id).addEventListener("input", recalcForm);
   });
+  ["fStatus","fReceiveState"].forEach(function(id){
+    $(id).addEventListener("change", recalcForm);
+  });
   function currentServiceItem(){
     var sel = $("fServiceItem").value;
     var name = "";
@@ -2064,11 +2146,17 @@
   }
   function recalcForm(){
     var item = currentServiceItem();
+    var fiado = $("fReceiveState").value === "fiado";
     var t = totals({itemName:item.name, itemValue:item.value,
-      discount:$("fDiscount").value, paid:$("fPaid").value});
+      discount:$("fDiscount").value, paid:$("fPaid").value,
+      status:$("fStatus").value, fiado:fiado});
     $("calcParts").textContent = money(t.service);
     $("calcTotal").textContent = money(t.total);
     $("calcBalance").textContent = money(t.balance);
+    $("calcBalanceLabel").textContent =
+      $("fStatus").value === "Entregue"
+        ? (fiado && t.balance > 0 ? "A receber (fiado)" : "Recebido (quitado)")
+        : (fiado ? "A receber quando entregar (fiado)" : "Saldo na entrega — recebido ao entregar");
   }
 
   function resetForm(){
@@ -2081,6 +2169,7 @@
     fillServiceItemOptions(""); $("fServiceItemName").value = ""; $("fServiceValue").value = "";
     $("fPartCost").value = ""; $("fFreight").value = "";
     $("fStatus").value = "Recebido"; $("fPriority").value = "Normal";
+    $("fReceiveState").value = "recebido";
     $("fWarrantyDays").value = state.settings.warrantyDays; $("fEntry").value = todayISO();
     $("formTitle").textContent = "Nova ordem de serviço";
     $("tabOsLabel").textContent = "Nova OS";
@@ -2123,6 +2212,7 @@
     $("fEntry").value = o.entry || todayISO(); $("fForecast").value = o.forecast || "";
     $("fDelivery").value = o.delivery || "";
     $("fDiscount").value = o.discount || ""; $("fPaid").value = o.paid || "";
+    $("fReceiveState").value = o.fiado === true ? "fiado" : "recebido";
     $("fClientNotes").value = o.clientNotes || ""; $("fInternalNotes").value = o.internalNotes || "";
     $("formTitle").textContent = "Editar OS-" + String(o.number).padStart(4,"0");
     $("tabOsLabel").textContent = "Editar OS";
@@ -2165,12 +2255,23 @@
       warrantyDays: num($("fWarrantyDays").value),
       entry: $("fEntry").value || todayISO(), forecast: $("fForecast").value, delivery: $("fDelivery").value,
       discount: num($("fDiscount").value), paid: num($("fPaid").value),
+      fiado: $("fReceiveState").value === "fiado",
       clientNotes: $("fClientNotes").value.trim(), internalNotes: $("fInternalNotes").value.trim()
     };
-    var previousStatus = editingId != null && findOrder(editingId) ? findOrder(editingId).status : "";
+    var previousOrder = editingId != null ? findOrder(editingId) : null;
+    var previousStatus = previousOrder ? previousOrder.status : "";
     var becameDelivered = data.status === "Entregue" && previousStatus !== "Entregue";
     if(data.status === "Entregue" && !data.delivery) data.delivery = todayISO();
     if(becameDelivered) data.billedAt = data.delivery || todayISO();
+    /* entregue = recebido, salvo fiado explícito; marcar recebido numa OS
+       que estava fiado registra o recebimento de hoje */
+    if(data.status === "Entregue" && !data.fiado){
+      data.receivedAt = (previousOrder && previousOrder.fiado !== true && previousOrder.receivedAt)
+        || (previousOrder && previousOrder.fiado === true ? todayISO() : "")
+        || data.delivery || todayISO();
+    } else {
+      data.receivedAt = "";
+    }
     var savedOrder = null;
     if(editingId != null){
       var o = findOrder(editingId);
@@ -2186,9 +2287,12 @@
       toast("OS-" + String(data.number).padStart(4,"0") + " criada para " + client + "." +
         (clientExisted ? "" : " Cliente cadastrado automaticamente."));
     }
-    if(becameDelivered && savedOrder){
-      toast("OS-" + String(savedOrder.number).padStart(4,"0") + " entregue! " +
-        money(totals(savedOrder).total) + " entrou no faturamento. Faturamento do mês: " +
+    if(savedOrder && data.status === "Entregue" && orderFiadoOpen(savedOrder)){
+      toast("OS-" + String(savedOrder.number).padStart(4,"0") + " entregue no fiado: " +
+        money(totals(savedOrder).balance) + " ficou a receber.");
+    } else if(becameDelivered && savedOrder){
+      toast("OS-" + String(savedOrder.number).padStart(4,"0") + " entregue e recebida! " +
+        money(totals(savedOrder).total) + " entrou no faturamento. Recebido no mês: " +
         money(monthBilling()) + ".");
     }
     markDirty(); resetForm(); renderOrders(); switchTab("bancada");
@@ -2455,8 +2559,9 @@
     }
     if(num(o.discount) > 0) totRows.push({label: "Desconto", value: "- " + money(num(o.discount))});
     totRows.push({label: "Total", value: money(t.total), bold: true, grand: true, size: 13});
-    if(num(o.paid) > 0) totRows.push({label: "Sinal / já pago", value: money(num(o.paid))});
-    totRows.push({label: "Saldo a receber", value: money(t.balance), bold: true});
+    if(t.received) totRows.push({label: "Recebido", value: money(t.total)});
+    else if(num(o.paid) > 0) totRows.push({label: "Sinal / já pago", value: money(num(o.paid))});
+    totRows.push({label: t.fiado ? "Saldo a receber (fiado)" : "Saldo a receber", value: money(t.balance), bold: true});
     ty += 13;
     totRows.forEach(function(r){
       if(r.grand){ ensure(34); rule(totX, totW, accent, 1.6); ty += 7; }
@@ -2711,8 +2816,9 @@
           "<tr><td>Mão de obra</td><td class='r'>" + money(num(o.labor)) + "</td></tr>") +
       (num(o.discount) > 0 ? "<tr><td>Desconto</td><td class='r'>− " + money(num(o.discount)) + "</td></tr>" : "") +
       '<tr class="grand"><td>Total</td><td class="r">' + money(t.total) + "</td></tr>" +
-      (num(o.paid) > 0 ? "<tr><td>Sinal / já pago</td><td class='r'>" + money(num(o.paid)) + "</td></tr>" : "") +
-      "<tr><td><b>Saldo a receber</b></td><td class='r'><b>" + money(t.balance) + "</b></td></tr>" +
+      (t.received ? "<tr><td>Recebido</td><td class='r'>" + money(t.total) + "</td></tr>"
+        : num(o.paid) > 0 ? "<tr><td>Sinal / já pago</td><td class='r'>" + money(num(o.paid)) + "</td></tr>" : "") +
+      "<tr><td><b>" + (t.fiado ? "Saldo a receber (fiado)" : "Saldo a receber") + "</b></td><td class='r'><b>" + money(t.balance) + "</b></td></tr>" +
     "</tbody></table></section>" +
     '<section><h3>Termo de garantia — ' + esc(o.warrantyDays == null ? 90 : o.warrantyDays) + " dias" +
       (warrantyUntil ? " (válida até " + fmtDate(warrantyUntil) + ")" : "") + "</h3>" +
@@ -2834,7 +2940,13 @@
     var subtotal = (v.items || []).reduce(function(s2,i){ return s2 + num(i.qty || 1) * num(i.value); }, 0);
     var cost = (v.items || []).reduce(function(s2,i){ return s2 + num(i.qty || 1) * num(i.cost); }, 0);
     var total = Math.max(0, subtotal - num(v.discount));
-    return { subtotal: subtotal, cost: cost, total: total, balance: Math.max(0, total - num(v.paid)), profit: total - cost };
+    /* venda feita já consta como recebida; só o fiado explícito fica a receber */
+    var fiado = saleFiadoOpen(v);
+    var balance = fiado ? Math.max(0, total - num(v.paid)) : 0;
+    return { subtotal: subtotal, cost: cost, total: total, balance: balance,
+             fiado: fiado, received: v.status !== "Cancelada" && !fiado,
+             paidEffective: fiado ? Math.min(num(v.paid), total) : total,
+             profit: total - cost };
   }
   function companyHeadHtml(){
     var c = state.company;
@@ -3203,6 +3315,16 @@
   });
   $("saleItems").addEventListener("input", recalcSale);
   ["saleDiscount","salePaid"].forEach(function(id){ $(id).addEventListener("input", recalcSale); });
+  /* forma de pagamento e recebimento andam juntos: fiado é fiado */
+  $("salePayment").addEventListener("change", function(){
+    $("saleReceiveState").value = $("salePayment").value === "Fiado / a prazo" ? "fiado" : "recebido";
+    recalcSale();
+  });
+  $("saleReceiveState").addEventListener("change", function(){
+    if($("saleReceiveState").value === "fiado") $("salePayment").value = "Fiado / a prazo";
+    else if($("salePayment").value === "Fiado / a prazo") $("salePayment").value = "Pix";
+    recalcSale();
+  });
   function collectSaleItems(){
     var items = [];
     document.querySelectorAll("#saleItems .part-row").forEach(function(row){
@@ -3218,16 +3340,19 @@
     var items = collectSaleItems();
     var subtotal = items.reduce(function(s2,i){ return s2 + i.qty * i.value; }, 0);
     var total = Math.max(0, subtotal - num($("saleDiscount").value));
-    var paid = $("salePaid").value === "" ? total : num($("salePaid").value);
+    var fiado = $("saleReceiveState").value === "fiado";
+    var paid = fiado ? num($("salePaid").value) : total;
     $("saleCalcSubtotal").textContent = money(subtotal);
     $("saleCalcTotal").textContent = money(total);
     $("saleCalcBalance").textContent = money(Math.max(0, total - paid));
+    $("saleCalcBalanceLabel").textContent = fiado ? "A receber (fiado)" : "Recebido";
   }
   function resetSaleForm(){
     $("saleForm").reset();
     $("saleClientSelect").value = "";
     $("saleDate").value = todayISO();
     $("salePayment").value = "Pix";
+    $("saleReceiveState").value = "recebido";
     $("saleItems").innerHTML = "";
     addSaleItemRow();
     recalcSale();
@@ -3257,7 +3382,8 @@
     var subtotal = items.reduce(function(s2,i){ return s2 + i.qty * i.value; }, 0);
     var discount = num($("saleDiscount").value);
     var total = Math.max(0, subtotal - discount);
-    var paid = $("salePaid").value === "" ? total : num($("salePaid").value);
+    var fiado = $("saleReceiveState").value === "fiado";
+    var paid = fiado ? Math.min(num($("salePaid").value), total) : total;
     var name = $("saleClientName").value.trim();
     var phone = $("salePhone").value.trim();
     var clientId = $("saleClientSelect").value;
@@ -3266,14 +3392,18 @@
     }
     var sale = {id:uid(), number:state.nextSaleNumber++, date:$("saleDate").value || todayISO(),
       clientId:clientId || "", client:name || "Cliente avulso", phone:phone,
-      payment:$("salePayment").value, items:items, discount:discount, paid:paid, status:"Concluída"};
+      payment:$("salePayment").value, items:items, discount:discount, paid:paid, status:"Concluída",
+      fiado:fiado, receivedAt: fiado ? "" : ($("saleDate").value || todayISO())};
     items.forEach(function(i){
       var p = findProduct(i.productId);
       if(p) p.stock = Math.max(0, num(p.stock) - i.qty);
     });
     state.sales.push(sale);
     markDirty(); resetSaleForm(); renderOrders();
-    toast("Venda " + String(sale.number).padStart(4,"0") + " registrada: " + money(total) + ". Estoque atualizado.");
+    toast(fiado
+      ? "Venda " + String(sale.number).padStart(4,"0") + " registrada no fiado: " +
+        money(Math.max(0, total - paid)) + " ficou a receber. Estoque atualizado."
+      : "Venda " + String(sale.number).padStart(4,"0") + " registrada e recebida: " + money(total) + ". Estoque atualizado.");
   });
   function renderSales(){
     var q = $("saleSearch").value.trim().toLowerCase();
@@ -3292,13 +3422,17 @@
       var meta = [fmtDate(v.date), v.payment, v.phone].filter(Boolean).join(" · ");
       return '<article class="item"><div>' +
         '<div class="item-head"><span class="os-num">VENDA-' + String(v.number).padStart(4,"0") + "</span>" +
-        '<span class="badge ' + (v.status === "Cancelada" ? "low" : "ok") + '">' + esc(v.status || "Concluída") + "</span></div>" +
+        '<span class="badge ' + (v.status === "Cancelada" ? "low" : "ok") + '">' + esc(v.status || "Concluída") + "</span>" +
+        (v.status === "Cancelada" ? ""
+          : t.fiado ? '<span class="badge urgent">Fiado — a receber</span>'
+                    : '<span class="badge ok">Recebido ✓</span>') + "</div>" +
         '<div class="item-title" style="margin-top:6px">' + esc(v.client || "Cliente avulso") + "</div>" +
         '<div class="item-meta">' + esc(itemsText) + "</div>" +
         '<div class="item-meta">' + esc(meta) + "</div>" +
         '</div><div class="item-side"><div class="total">' + money(t.total) + "</div>" +
-        '<div class="balance">' + (t.balance > 0 ? "Saldo " + money(t.balance) : "Pago") + "</div></div>" +
+        '<div class="balance">' + (t.fiado ? "A receber (fiado) " + money(t.balance) : "Recebido") + "</div></div>" +
         '<div class="item-actions">' +
+        (t.fiado ? '<button class="btn primary small" type="button" data-vaction="receive" data-id="' + esc(v.id) + '">✓ Marcar como recebido</button>' : "") +
         '<button class="btn small" type="button" data-vaction="receipt" data-id="' + esc(v.id) + '">Recibo / Imprimir</button>' +
         (v.phone ? '<button class="btn whats small" type="button" data-vaction="whats" data-id="' + esc(v.id) + '">WhatsApp</button>' : "") +
         (v.status !== "Cancelada" ? '<button class="btn small" type="button" data-vaction="cancel" data-id="' + esc(v.id) + '">Cancelar venda</button>' : "") +
@@ -3318,15 +3452,16 @@
       '<span class="st">' + esc(v.status || "Concluída") + "</span></div>" +
       '<div class="cols"><div class="box"><h3>Cliente</h3><p><b>' + esc(v.client || "Cliente avulso") + "</b></p>" +
       (v.phone ? "<p>WhatsApp: " + esc(v.phone) + "</p>" : "") + "</div>" +
-      '<div class="box"><h3>Venda</h3><p>Data: ' + fmtDate(v.date) + "</p><p>Pagamento: " + esc(v.payment || "—") + "</p></div></div>" +
+      '<div class="box"><h3>Venda</h3><p>Data: ' + fmtDate(v.date) + "</p><p>Pagamento: " + esc(v.payment || "—") + "</p>" +
+      "<p>Situação: <b>" + (v.status === "Cancelada" ? "Cancelada" : t.fiado ? "Fiado — a receber" : "Recebido") + "</b></p></div></div>" +
       "<section><h3>Itens</h3><table><thead><tr><th>Produto</th><th class='r'>Qtd.</th><th class='r'>Unit.</th><th class='r'>Subtotal</th></tr></thead><tbody>" +
       rows + "</tbody></table></section>" +
       '<section><table class="totals"><tbody>' +
       "<tr><td>Itens</td><td class='r'>" + money(t.subtotal) + "</td></tr>" +
       (num(v.discount) > 0 ? "<tr><td>Desconto</td><td class='r'>− " + money(num(v.discount)) + "</td></tr>" : "") +
       '<tr class="grand"><td>Total</td><td class="r">' + money(t.total) + "</td></tr>" +
-      "<tr><td>Pago</td><td class='r'>" + money(num(v.paid)) + "</td></tr>" +
-      "<tr><td><b>Saldo</b></td><td class='r'><b>" + money(t.balance) + "</b></td></tr>" +
+      "<tr><td>" + (t.fiado ? "Pago" : "Recebido") + "</td><td class='r'>" + money(t.paidEffective) + "</td></tr>" +
+      "<tr><td><b>" + (t.fiado ? "Saldo a receber (fiado)" : "Saldo") + "</b></td><td class='r'><b>" + money(t.balance) + "</b></td></tr>" +
       "</tbody></table></section>" +
       '<p class="doc-foot">Obrigado pela preferência! Guarde este recibo.</p>';
   }
@@ -3347,9 +3482,17 @@
       var url = whatsUrl(v.phone, "Olá, " + (v.client || "") + "! Aqui é da " +
         (state.company.name.trim() || "Assistência Técnica") + ". Recibo da sua compra VENDA-" +
         String(v.number).padStart(4,"0") + ": " + itemsText + ". Total: " + money(t.total) +
-        (t.balance > 0 ? " · Saldo: " + money(t.balance) : " · Pago") + ". Obrigado pela preferência!");
+        (t.fiado ? " · Saldo a receber (fiado): " + money(t.balance) : " · Recebido") + ". Obrigado pela preferência!");
       if(url) window.open(url, "_blank", "noopener");
       else toast("WhatsApp do cliente incompleto.");
+    }
+    else if(action === "receive"){
+      v.fiado = false;
+      v.paid = saleTotals(v).total;
+      v.receivedAt = todayISO();
+      markDirty(); renderOrders();
+      toast("VENDA-" + String(v.number).padStart(4,"0") + " marcada como recebida: " +
+        money(saleTotals(v).total) + ". Recebido no mês: " + money(monthBilling()) + ".");
     }
     else if(action === "cancel"){
       v.status = "Cancelada";
@@ -3429,31 +3572,50 @@
   }
   function computeReport(){
     var start = $("repStart").value, end = $("repEnd").value, type = $("repType").value;
+    /* entregue/venda já é recebido; fiado fica a receber até marcar recebido.
+       Receita do período = só o recebido no período (pela data do
+       recebimento); fiado entregue/vendido no período entra na lista e no
+       saldo a receber, não na receita. */
     var delivered = state.orders.filter(function(o){
-      return o.status === "Entregue" && inPeriod(o.delivery || o.entry, start, end);
+      return o.status === "Entregue" &&
+        (inPeriod(o.delivery || o.entry, start, end) ||
+         (orderReceived(o) && inPeriod(orderReceivedDate(o), start, end)));
+    });
+    var receivedOrders = state.orders.filter(function(o){
+      return orderReceived(o) && inPeriod(orderReceivedDate(o), start, end);
     });
     var entered = state.orders.filter(function(o){ return inPeriod(o.entry, start, end); });
     var sales = state.sales.filter(function(v){
-      return v.status !== "Cancelada" && inPeriod(v.date, start, end);
+      return v.status !== "Cancelada" &&
+        (inPeriod(v.date, start, end) ||
+         (saleReceived(v) && inPeriod(saleReceivedDate(v), start, end)));
     });
-    var serviceRevenue = delivered.reduce(function(s2,o){ return s2 + totals(o).total; }, 0);
-    /* custos internos das OS entregues: só aparecem aqui, nos relatórios */
-    var partCosts = delivered.reduce(function(s2,o){ return s2 + num(o.partCost); }, 0);
-    var freightCosts = delivered.reduce(function(s2,o){ return s2 + num(o.freight); }, 0);
+    var receivedSales = state.sales.filter(function(v){
+      return saleReceived(v) && inPeriod(saleReceivedDate(v), start, end);
+    });
+    var serviceRevenue = receivedOrders.reduce(function(s2,o){ return s2 + totals(o).total; }, 0);
+    /* custos internos das OS recebidas: só aparecem aqui, nos relatórios */
+    var partCosts = receivedOrders.reduce(function(s2,o){ return s2 + num(o.partCost); }, 0);
+    var freightCosts = receivedOrders.reduce(function(s2,o){ return s2 + num(o.freight); }, 0);
     var serviceCosts = partCosts + freightCosts;
     var serviceProfit = serviceRevenue - serviceCosts;
-    var salesRevenue = sales.reduce(function(s2,v){ return s2 + saleTotals(v).total; }, 0);
-    var salesProfit = sales.reduce(function(s2,v){ return s2 + saleTotals(v).profit; }, 0);
+    var salesRevenue = receivedSales.reduce(function(s2,v){ return s2 + saleTotals(v).total; }, 0);
+    var salesProfit = receivedSales.reduce(function(s2,v){ return s2 + saleTotals(v).profit; }, 0);
     var discounts = delivered.reduce(function(s2,o){ return s2 + num(o.discount); }, 0) +
       sales.reduce(function(s2,v){ return s2 + num(v.discount); }, 0);
     var balance = delivered.reduce(function(s2,o){ return s2 + totals(o).balance; }, 0) +
       sales.reduce(function(s2,v){ return s2 + saleTotals(v).balance; }, 0);
+    /* a receber em aberto: todo o fiado ainda não recebido, de qualquer data */
+    var balanceOpen = state.orders.reduce(function(s2,o){
+        return s2 + (orderFiadoOpen(o) ? totals(o).balance : 0); }, 0) +
+      state.sales.reduce(function(s2,v){
+        return s2 + (saleFiadoOpen(v) ? saleTotals(v).balance : 0); }, 0);
     var transactions = [];
     delivered.forEach(function(o){
       var t = totals(o), costs = internalCosts(o);
       transactions.push({date:o.delivery || o.entry, kind:"Serviço",
         desc:"OS-" + String(o.number).padStart(4,"0") + " — " + deviceName(o),
-        client:o.client, total:t.total, paid:num(o.paid), balance:t.balance,
+        client:o.client, total:t.total, paid:t.paidEffective, balance:t.balance, fiado:orderFiadoOpen(o),
         partCost:costs.partCost, freight:costs.freight, profit:t.total - costs.total});
     });
     sales.forEach(function(v){
@@ -3461,7 +3623,7 @@
       transactions.push({date:v.date, kind:"Venda",
         desc:"VENDA-" + String(v.number).padStart(4,"0") + " — " +
           (v.items || []).map(function(i){ return i.qty + "× " + i.name; }).join(", "),
-        client:v.client || "Cliente avulso", total:t.total, paid:num(v.paid), balance:t.balance,
+        client:v.client || "Cliente avulso", total:t.total, paid:t.paidEffective, balance:t.balance, fiado:t.fiado,
         partCost:0, freight:0, profit:t.profit});
     });
     transactions.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
@@ -3469,7 +3631,9 @@
       serviceRevenue:serviceRevenue, partCosts:partCosts, freightCosts:freightCosts,
       serviceCosts:serviceCosts, serviceProfit:serviceProfit,
       salesRevenue:salesRevenue, salesProfit:salesProfit,
-      discounts:discounts, balance:balance, revenue:serviceRevenue + salesRevenue,
+      discounts:discounts, balance:balance, balanceOpen:balanceOpen,
+      receivedOrders:receivedOrders, receivedSales:receivedSales,
+      revenue:serviceRevenue + salesRevenue,
       transactions:transactions};
   }
   function renderReports(){
@@ -3480,17 +3644,18 @@
     var showFinance = r.type === "tudo" || r.type === "financeiro";
     var periodLabel = (!r.start && !r.end) ? "Todo o período"
       : fmtDate(r.start) + " até " + fmtDate(r.end);
-    var ticketCount = r.delivered.length + r.sales.length;
+    var ticketCount = r.receivedOrders.length + r.receivedSales.length;
     var html = '<p class="hint" style="margin-bottom:12px"><b>Período: ' + esc(periodLabel) + "</b> · " +
-      "Serviço conta pela data de entrega, OS recebida pela entrada e venda pela data da venda. Canceladas ficam fora.</p>";
+      "Serviço entregue e venda feita já constam como <b>recebidos</b> — só o <b>fiado</b> fica a receber. Receita conta pela data do recebimento; OS recebida na bancada conta pela entrada. Canceladas ficam fora.</p>";
     html += '<div class="report-grid">';
-    if(showFinance || showServices && showSales) html += statCard(money(r.revenue), "Receita total do período", true);
-    if(showServices) html += statCard(money(r.serviceRevenue), "Faturamento de serviços — entregues (" + r.delivered.length + " OS)", true);
-    if(showServices || showFinance) html += statCard(money(r.partCosts), "Custo das peças (OS entregues)", true);
-    if(showServices || showFinance) html += statCard(money(r.freightCosts), "Frete pago (OS entregues)", true);
-    if(showServices || showFinance) html += statCard(money(r.serviceProfit), "Lucro dos serviços (faturamento − peça − frete)", true);
-    if(showSales) html += statCard(money(r.salesRevenue), "Vendas de produtos (" + r.sales.length + ")", true);
-    if(showFinance) html += statCard(money(r.balance), "Saldo a receber do período", true);
+    if(showFinance || showServices && showSales) html += statCard(money(r.revenue), "Recebido no período (serviços + vendas)", true);
+    if(showServices) html += statCard(money(r.serviceRevenue), "Serviços recebidos (" + r.receivedOrders.length + " OS entregues)", true);
+    if(showServices || showFinance) html += statCard(money(r.partCosts), "Custo das peças (OS recebidas)", true);
+    if(showServices || showFinance) html += statCard(money(r.freightCosts), "Frete pago (OS recebidas)", true);
+    if(showServices || showFinance) html += statCard(money(r.serviceProfit), "Lucro dos serviços (recebido − peça − frete)", true);
+    if(showSales) html += statCard(money(r.salesRevenue), "Vendas recebidas (" + r.receivedSales.length + ")", true);
+    if(showFinance) html += statCard(money(r.balanceOpen), "A receber — fiado em aberto (tudo)", true);
+    if(showFinance) html += statCard(money(r.balance), "Fiado a receber do período", true);
     if(showFinance) html += statCard(ticketCount ? money(r.revenue / ticketCount) : money(0), "Ticket médio", true);
     if(showSales || showFinance) html += statCard(money(r.salesProfit), "Lucro bruto das vendas (preço − custo)", true);
     if(showFinance) html += statCard(money(r.discounts), "Descontos concedidos", true);
@@ -3505,8 +3670,8 @@
           return {label:st, value:byStatus[st], display:byStatus[st] + " OS"};
         }));
       var byType = {};
-      r.delivered.forEach(function(o){ byType[o.type] = (byType[o.type] || 0) + totals(o).total; });
-      html += "<h3>Receita de serviços por aparelho (entregues)</h3>" + barRows(
+      r.receivedOrders.forEach(function(o){ byType[o.type] = (byType[o.type] || 0) + totals(o).total; });
+      html += "<h3>Serviços recebidos por aparelho</h3>" + barRows(
         Object.keys(byType).sort(function(a,b){ return byType[b] - byType[a]; }).map(function(t){
           return {label:t, value:byType[t], display:money(byType[t])};
         }));
@@ -3565,7 +3730,7 @@
               " · Lucro " + money(num(t.profit))
             : "") + "</span></span>" +
           '<span class="tx-amount">' + money(t.total) +
-          '<span class="sub">' + (t.balance > 0 ? "saldo " + money(t.balance) : "pago") + "</span></span></div>";
+          '<span class="sub">' + (t.fiado ? "a receber (fiado) " + money(t.balance) : "recebido ✓") + "</span></span></div>";
       }).join("");
     }
     $("reportContent").innerHTML = html;
@@ -3602,15 +3767,16 @@
     var html = companyHeadHtml() +
       '<div class="doc-title"><h2>Relatório — ' + esc(periodLabel) + "</h2></div>" +
       '<section><table class="totals" style="margin-left:0;width:min(420px,100%)"><tbody>' +
-      "<tr><td>Faturamento de serviços — entregues (" + r.delivered.length + " OS)</td><td class='r'>" + money(r.serviceRevenue) + "</td></tr>" +
-      "<tr><td>Custo das peças (OS entregues)</td><td class='r'>− " + money(r.partCosts) + "</td></tr>" +
-      "<tr><td>Frete pago (OS entregues)</td><td class='r'>− " + money(r.freightCosts) + "</td></tr>" +
+      "<tr><td>Serviços recebidos (" + r.receivedOrders.length + " OS entregues)</td><td class='r'>" + money(r.serviceRevenue) + "</td></tr>" +
+      "<tr><td>Custo das peças (OS recebidas)</td><td class='r'>− " + money(r.partCosts) + "</td></tr>" +
+      "<tr><td>Frete pago (OS recebidas)</td><td class='r'>− " + money(r.freightCosts) + "</td></tr>" +
       "<tr><td>Lucro dos serviços</td><td class='r'>" + money(r.serviceProfit) + "</td></tr>" +
-      "<tr><td>Vendas de produtos (" + r.sales.length + ")</td><td class='r'>" + money(r.salesRevenue) + "</td></tr>" +
+      "<tr><td>Vendas recebidas (" + r.receivedSales.length + ")</td><td class='r'>" + money(r.salesRevenue) + "</td></tr>" +
       "<tr><td>Lucro bruto das vendas</td><td class='r'>" + money(r.salesProfit) + "</td></tr>" +
       "<tr><td>Descontos concedidos</td><td class='r'>" + money(r.discounts) + "</td></tr>" +
-      '<tr class="grand"><td>Receita total</td><td class="r">' + money(r.revenue) + "</td></tr>" +
-      "<tr><td><b>Saldo a receber</b></td><td class='r'><b>" + money(r.balance) + "</b></td></tr>" +
+      '<tr class="grand"><td>Recebido no período</td><td class="r">' + money(r.revenue) + "</td></tr>" +
+      "<tr><td><b>A receber — fiado em aberto (tudo)</b></td><td class='r'><b>" + money(r.balanceOpen) + "</b></td></tr>" +
+      "<tr><td>Fiado a receber do período</td><td class='r'>" + money(r.balance) + "</td></tr>" +
       "</tbody></table></section>" +
       "<section><h3>Lançamentos</h3>" +
       (rows ? "<table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th class='r'>Total</th><th class='r'>Saldo</th></tr></thead><tbody>" + rows + "</tbody></table>"
