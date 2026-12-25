@@ -1447,7 +1447,7 @@
       nextSaleNumber: 1,
       customBrands: [],
       customModels: {},
-      settings: { warrantyDays: 90, publicUrl: "https://leopessoatrd-prog.github.io/LEO-ASSISTENCIA/" },
+      settings: { warrantyDays: 90, publicUrl: "https://leoassistencia.pages.dev/" },
       savedAt: 0
     };
   }
@@ -1491,8 +1491,13 @@
     if(raw.settings && typeof raw.settings === "object"){
       if(+raw.settings.warrantyDays >= 0)
         s.settings.warrantyDays = Math.round(+raw.settings.warrantyDays);
-      if(typeof raw.settings.publicUrl === "string" && raw.settings.publicUrl.trim())
-        s.settings.publicUrl = raw.settings.publicUrl.trim();
+      if(typeof raw.settings.publicUrl === "string" && raw.settings.publicUrl.trim()){
+        var savedPublicUrl = raw.settings.publicUrl.trim();
+        /* Migra só o antigo endereço padrão; um endereço alterado manualmente é respeitado. */
+        s.settings.publicUrl = /^https:\/\/leopessoatrd-prog\.github\.io\/LEO-ASSISTENCIA\/?$/i.test(savedPublicUrl)
+          ? "https://leoassistencia.pages.dev/"
+          : savedPublicUrl;
+      }
     }
     s.company.accent = safeAccent(s.company.accent);
     s.company.logo = safeLogo(s.company.logo);
