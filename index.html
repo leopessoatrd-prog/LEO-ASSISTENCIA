@@ -712,6 +712,32 @@
   .fin-warn{display:none;border-radius:13px;padding:12px 14px;font-size:.93rem;line-height:1.5;margin:12px 0;background:color-mix(in srgb,var(--warn) 13%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 55%,transparent)}
   .fin-warn.show{display:block}
   .sim-box{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+  /* blocos recolhíveis (Financeiro e Bancada): começam encolhidos, toque expande */
+  details.fold{border:1px solid var(--line);background:var(--panel-2);border-radius:14px;padding:0 16px;margin:0 0 14px}
+  details.fold>summary,details.fin-box>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 2px;font-weight:750}
+  details.fold>summary::-webkit-details-marker,details.fin-box>summary::-webkit-details-marker{display:none}
+  details.fold>summary .fold-sub,details.fin-box>summary .fold-sub{display:block;color:var(--muted);font-size:.85rem;font-weight:550;margin-top:2px}
+  details.fold>summary .chev,details.fin-box>summary .chev{margin-left:auto;flex:0 0 auto;font-size:1.05rem;color:var(--muted);transition:transform .25s}
+  details.fold[open]>summary .chev,details.fin-box[open]>summary .chev{transform:rotate(90deg)}
+  details.fold .hint{margin-bottom:14px}
+  details.fin-box{padding:0 18px 18px}
+  details.fin-box:not([open]){padding-bottom:2px}
+  details.fin-box>summary{font-size:1.02rem}
+  /* clientes: lista sempre em 2 colunas, cartões compactos */
+  #clientsList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #clientsList .item{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;align-content:start}
+  #clientsList .item-title{font-size:.98rem}
+  #clientsList .item-meta{font-size:.84rem;line-height:1.45}
+  #clientsList .item-side{text-align:left;align-items:baseline;flex-direction:row;flex-wrap:wrap;gap:2px 8px}
+  #clientsList .item-side .total{font-size:1.02rem}
+  #clientsList .item-side .balance{font-size:.82rem}
+  #clientsList .item-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:10px}
+  #clientsList .item-actions .btn.small{min-height:40px;padding:6px 2px;font-size:.82rem}
+  /* aviso visível no resultado do quiz quando falta o WhatsApp da loja */
+  .quiz-warn{border-radius:13px;padding:12px 14px;font-size:.93rem;line-height:1.5;margin:14px 0 0;background:color-mix(in srgb,var(--warn) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 60%,transparent)}
+  .quiz-actions a.btn{text-align:center}
+  .quiz-actions .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){details.fold>summary .chev,details.fin-box>summary .chev{transition:none}}
   .sim-box h4{margin:0 0 6px;font-size:1rem}
   @media (prefers-reduced-motion:reduce){.fin-bar i{transition:none}}
 
@@ -803,7 +829,10 @@
   <!-- ================= BANCADA ================= -->
   <section class="panel" id="tab-bancada" role="tabpanel" hidden>
     <h2>Bancada de serviços</h2>
+    <details class="fold" id="bancadaFold">
+      <summary><span>Como funciona a Bancada<span class="fold-sub">Toque para ver a explicação</span></span><span class="chev" aria-hidden="true">▸</span></summary>
     <p class="hint">Cada serviço é um cartão colorido pelo estado — <b>vermelho = atrasado</b>, laranja = aguardando peça, verde = pronto/entregue — sempre <b>3 lado a lado</b>. Toque num cartão para abrir a OS. O botão <b>PDF</b> baixa a OS em PDF e o <b>WhatsApp</b> envia esse PDF ao cliente (no celular abre o compartilhamento; no computador baixa o PDF e abre a conversa para você anexar). Ao marcar <b>Entregue</b>, o serviço já consta como <b>recebido</b> e entra no faturamento — só fica <b>a receber</b> se você marcar <b>Fiado</b> na OS (aí aparece o botão <b>Marcar como recebido</b> no cartão). Venda feita também já nasce recebida; fiado só quando você escolher na venda.</p>
+    </details>
     <div class="stats">
       <div class="stat"><div class="num" id="statOpen">0</div><div class="lbl">OS abertas na bancada</div></div>
       <div class="stat"><div class="num" id="statLate">0</div><div class="lbl">Atrasadas (passou da previsão)</div></div>
@@ -1141,7 +1170,8 @@
     <h2>Financeiro</h2>
     <p class="hint">Aqui você gerencia <b>só o lucro</b> de cada serviço entregue e recebido (valor recebido − custo da peça − frete). O dinheiro da peça e do frete volta para comprar a próxima peça — o que se divide é o lucro, nas porcentagens que você configurar abaixo. Exemplo: tela colocada por R$ 250, com R$ 100 de peça/frete, deixa R$ 150 de lucro para separar. Esta divisão aparece <b>só aqui no Financeiro</b>.</p>
 
-    <div class="fin-box">
+    <details class="fin-box" id="finFold">
+      <summary><span>Configurar divisão do lucro<span class="fold-sub">Porcentagens, meta das contas e ciclo de vencimento — toque para expandir</span></span><span class="chev" aria-hidden="true">▸</span></summary>
       <h3>Como dividir o lucro de cada serviço</h3>
       <p class="hint">Ajuste as porcentagens do seu jeito. O padrão segue o exemplo: de cada R$ 150 de lucro, R$ 60 vão para as contas fixas, cerca de R$ 50 para a sua retirada, cerca de R$ 25 para a reserva e R$ 15 para reinvestir.</p>
       <div class="grid">
@@ -1157,7 +1187,7 @@
       <div class="row">
         <button class="btn primary" id="btnSaveFinance" type="button">Salvar porcentagens e meta</button>
       </div>
-    </div>
+    </details>
 
     <div id="finSummary"></div>
 
@@ -1811,6 +1841,8 @@
   Object.keys(companyFields).forEach(function(id){
     $(id).addEventListener("input", function(){
       state.company[companyFields[id]] = $(id).value; renderBrand(); markDirty();
+      /* nome/telefone/cidade entram no link de orçamento: se já gerou, atualiza na hora */
+      if(typeof renderQuoteInfo === "function") renderQuoteInfo();
     });
   });
   $("cAccent").addEventListener("input", function(){
@@ -4303,8 +4335,9 @@
   }
   function storeWhatsDigits(phone){
     var d = String(phone || "").replace(/\D/g, "");
+    if(d.charAt(0) === "0" && d.length >= 11) d = d.slice(1); /* 0 + DDD + número */
     if(d.length < 10) return "";
-    if(d.length <= 11) d = "55" + d;
+    if(d.length <= 11) d = "55" + d; /* DDD + número, sem código do país */
     return d;
   }
   function encodeQuotePayload(data){
@@ -4692,8 +4725,7 @@
         '<p class="quiz-disclaimer">* Valor pode sofrer alteração, sujeito a análise do aparelho.</p>' +
         quizSummaryHtml() +
         (quiz.photo ? '<p class="hint" style="margin-top:12px">Você anexou uma foto: ao abrir o WhatsApp, envie a foto do aparelho na conversa para a loja conferir.</p>' : "") +
-        '<div class="quiz-actions"><button class="btn" type="button" id="qRestart">Refazer</button>' +
-        '<button class="btn whats" type="button" id="qFinish">Finalizar orçamento no WhatsApp</button></div>' +
+        quizWhatsHtml(true) +
         '<p class="quiz-disclaimer">* Valor pode sofrer alteração, sujeito a análise do aparelho.</p>';
     } else {
       html += '<div class="quiz-notfound"><div class="q-tile-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6M8.5 11h5"/></svg></div>' +
@@ -4702,8 +4734,7 @@
         ". Mas não se preocupe: simule o orçamento no privado que a loja te passa o valor certinho.</p></div>" +
         quizSummaryHtml() +
         (quiz.photo ? '<p class="hint" style="margin-top:12px">Você anexou uma foto: ao abrir o WhatsApp, envie a foto do aparelho na conversa para a loja identificar o modelo.</p>' : "") +
-        '<div class="quiz-actions"><button class="btn" type="button" id="qRestart">Refazer</button>' +
-        '<button class="btn whats" type="button" id="qPrivate">Simular orçamento no privado</button></div>' +
+        quizWhatsHtml(false) +
         '<p class="quiz-disclaimer">* Valor pode sofrer alteração, sujeito a análise do aparelho.</p>';
     }
     card.innerHTML = html;
@@ -4717,10 +4748,12 @@
       var data = quiz.data, preview = quiz.preview;
       openQuiz(data, preview);
     });
+    /* o botão final é um link real (não window.open): o clique captura a
+       simulação sem impedir a navegação para o WhatsApp da empresa */
     var finish = $("qFinish");
-    if(finish) finish.addEventListener("click", function(){ sendQuizWhats(true); });
+    if(finish) finish.addEventListener("click", function(){ captureSimulation(true); });
     var priv = $("qPrivate");
-    if(priv) priv.addEventListener("click", function(){ sendQuizWhats(false); });
+    if(priv) priv.addEventListener("click", function(){ captureSimulation(false); });
     /* simulação concluída pelo link: captura automática para a conta do dono */
     captureSimulation(found);
   }
@@ -4815,9 +4848,8 @@
       .then(function(){ toast("Simulação excluída."); loadSimulations(false); })
       .catch(function(){ del.disabled = false; toast("Não deu para excluir agora. Tente de novo."); });
   });
-  function sendQuizWhats(found){
-    var digits = storeWhatsDigits(quiz.data.company.phone);
-    if(!digits){ toast("WhatsApp da loja não cadastrado neste link. Gere um link novo em Configurações."); return; }
+  /* mensagem completa do orçamento que vai para o WhatsApp da EMPRESA */
+  function quizWhatsMessage(found){
     var loja = quiz.data.company.name || "Assistência Técnica";
     var lines = [
       "Olá, " + loja + "! Fiz o orçamento online e quero finalizar:",
@@ -4835,9 +4867,24 @@
       lines.push("O serviço não foi encontrado na tabela online. Pode simular o orçamento aqui no privado, por favor?");
     }
     if(quiz.photo) lines.push("Vou enviar a foto do aparelho em seguida nesta conversa.");
-    window.open("https://wa.me/" + digits + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    return lines.join("\n");
   }
-
+  /* Link real <a href="https://wa.me/<empresa>?text=..."> já pronto na
+     renderização do resultado: window.open era bloqueado em navegador
+     interno/WebView e o cliente não chegava ao WhatsApp da loja. */
+  function quizWhatsHtml(found){
+    var digits = storeWhatsDigits(quiz.data.company.phone);
+    var label = found ? "Finalizar orçamento no WhatsApp" : "Simular orçamento no privado";
+    var id = found ? "qFinish" : "qPrivate";
+    if(!digits){
+      return '<p class="quiz-warn" role="alert">⚠ O WhatsApp da loja não veio cadastrado neste link, então não dá para finalizar por aqui. Peça um link novo para a loja (o número precisa estar em Configurações → Dados da empresa ao gerar o link).</p>' +
+        '<div class="quiz-actions"><button class="btn" type="button" id="qRestart">Refazer</button>' +
+        '<span class="btn whats" id="' + id + '" aria-disabled="true">' + label + "</span></div>";
+    }
+    var href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(quizWhatsMessage(found));
+    return '<div class="quiz-actions"><button class="btn" type="button" id="qRestart">Refazer</button>' +
+      '<a class="btn whats" id="' + id + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + "</a></div>";
+  }
   /* varredura nos serviços cadastrados */
   function normText(s){
     return String(s || "").toLowerCase()
