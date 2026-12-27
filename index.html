@@ -737,6 +737,11 @@
   .quiz-warn{border-radius:13px;padding:12px 14px;font-size:.93rem;line-height:1.5;margin:14px 0 0;background:color-mix(in srgb,var(--warn) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 60%,transparent)}
   .quiz-actions a.btn{text-align:center}
   .quiz-actions .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+  .quiz-wa-dest{color:var(--muted);font-size:.86rem;text-align:center;margin:10px 4px 0;line-height:1.45}
+  .quiz-wa-dest b{color:var(--ink);white-space:nowrap}
+  .quiz-copy-actions{display:flex;margin-top:10px}
+  .quiz-copy-actions .btn{flex:1;min-height:48px;border-radius:14px}
+  .quiz-copy-fallback{width:100%;margin-top:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:.9rem;line-height:1.45}
   @media (prefers-reduced-motion:reduce){details.fold>summary .chev,details.fin-box>summary .chev{transition:none}}
   .sim-box h4{margin:0 0 6px;font-size:1rem}
   @media (prefers-reduced-motion:reduce){.fin-bar i{transition:none}}
@@ -1252,7 +1257,8 @@
       <p class="hint">Gere um link e mande para o cliente (WhatsApp, Instagram, status…). Ao abrir, ele responde um <b>quiz com ícones</b>: nome, aparelho, marca e modelo (com opção de <b>mandar foto</b> se não souber) e o problema. O sistema faz a <b>varredura nos serviços cadastrados em Produtos</b> e mostra o valor na hora — ou avisa que o serviço não foi encontrado e oferece simular no privado. No final, o botão <b>Finalizar orçamento</b> manda todas as informações para o <b>WhatsApp da loja</b>.</p>
       <div class="field">
         <label for="cfgPublicUrl">Endereço público do sistema <span class="sub">(o link publicado onde o cliente vai abrir o quiz)</span></label>
-        <input type="url" id="cfgPublicUrl" placeholder="https://seu-sistema-publicado/" autocomplete="off" />
+        <input type="url" id="cfgPublicUrl" placeholder="https://osora.pages.dev/" autocomplete="off" />
+        <p class="hint" style="margin:6px 0 0">Endereço do OSORA: <b>https://osora.pages.dev/</b> — os links novos de orçamento saem nesse endereço. Links antigos já enviados continuam funcionando.</p>
       </div>
       <div class="quote-info" id="quoteInfo"></div>
       <div class="row">
@@ -1597,7 +1603,7 @@
       nextSaleNumber: 1,
       customBrands: [],
       customModels: {},
-      settings: { warrantyDays: 90, publicUrl: "https://leoassistencia.pages.dev/" },
+      settings: { warrantyDays: 90, publicUrl: "https://osora.pages.dev/" },
       finance: defaultFinance(),
       savedAt: 0
     };
@@ -1644,9 +1650,12 @@
         s.settings.warrantyDays = Math.round(+raw.settings.warrantyDays);
       if(typeof raw.settings.publicUrl === "string" && raw.settings.publicUrl.trim()){
         var savedPublicUrl = raw.settings.publicUrl.trim();
-        /* Migra só o antigo endereço padrão; um endereço alterado manualmente é respeitado. */
-        s.settings.publicUrl = /^https:\/\/leopessoatrd-prog\.github\.io\/LEO-ASSISTENCIA\/?$/i.test(savedPublicUrl)
-          ? "https://leoassistencia.pages.dev/"
+        /* Migra só os antigos endereços padrão (github.io e leoassistencia)
+           para o novo padrão osora.pages.dev; um endereço digitado
+           manualmente, diferente desses, é respeitado. Os endereços
+           antigos continuam no ar, então links já enviados não quebram. */
+        s.settings.publicUrl = /^https?:\/\/(leopessoatrd-prog\.github\.io\/LEO-ASSISTENCIA|leoassistencia\.pages\.dev)\/?$/i.test(savedPublicUrl)
+          ? "https://osora.pages.dev/"
           : savedPublicUrl;
       }
     }
@@ -4748,12 +4757,15 @@
       var data = quiz.data, preview = quiz.preview;
       openQuiz(data, preview);
     });
-    /* o botão final é um link real (não window.open): o clique captura a
-       simulação sem impedir a navegação para o WhatsApp da empresa */
+    /* o botão final é um link real na mesma aba (api.whatsapp.com, sem
+       target="_blank"): o clique captura a simulação sem bloquear nem
+       impedir a navegação para o WhatsApp da empresa */
     var finish = $("qFinish");
     if(finish) finish.addEventListener("click", function(){ captureSimulation(true); });
     var priv = $("qPrivate");
     if(priv) priv.addEventListener("click", function(){ captureSimulation(false); });
+    var copyMsg = $("qCopyMsg");
+    if(copyMsg) copyMsg.addEventListener("click", function(){ copyQuizMessage(found, copyMsg); });
     /* simulação concluída pelo link: captura automática para a conta do dono */
     captureSimulation(found);
   }
@@ -4869,21 +4881,65 @@
     if(quiz.photo) lines.push("Vou enviar a foto do aparelho em seguida nesta conversa.");
     return lines.join("\n");
   }
-  /* Link real <a href="https://wa.me/<empresa>?text=..."> já pronto na
-     renderização do resultado: window.open era bloqueado em navegador
-     interno/WebView e o cliente não chegava ao WhatsApp da loja. */
+  /* Número da loja formatado para conferência (o mesmo destino do botão) */
+  function formatStorePhone(digits){
+    var d = String(digits || "");
+    if(d.length === 13) /* 55 + DDD + 9XXXX-XXXX */
+      return "+55 (" + d.slice(2, 4) + ") " + d.slice(4, 9) + "-" + d.slice(9);
+    if(d.length === 12) /* 55 + DDD + XXXX-XXXX */
+      return "+55 (" + d.slice(2, 4) + ") " + d.slice(4, 8) + "-" + d.slice(8);
+    return String((quiz.data.company && quiz.data.company.phone) || d).trim();
+  }
+  /* Navegação garantida para o WhatsApp da loja: link real
+     api.whatsapp.com/send?phone=<55+DDD+número>&text=<mensagem>, SEM
+     target="_blank" — abre na mesma aba, o que funciona em navegador
+     interno (Instagram/Facebook) e WebView, onde wa.me + nova aba era
+     bloqueado e o cliente não chegava ao WhatsApp cadastrado da empresa.
+     Abaixo do botão vai o número de destino para conferência e um botão
+     secundário copia a mensagem completa, caso o WhatsApp não abra. */
   function quizWhatsHtml(found){
     var digits = storeWhatsDigits(quiz.data.company.phone);
     var label = found ? "Finalizar orçamento no WhatsApp" : "Simular orçamento no privado";
     var id = found ? "qFinish" : "qPrivate";
+    var copyBtn = '<div class="quiz-copy-actions"><button class="btn" type="button" id="qCopyMsg">Copiar mensagem do orçamento</button></div>';
     if(!digits){
       return '<p class="quiz-warn" role="alert">⚠ O WhatsApp da loja não veio cadastrado neste link, então não dá para finalizar por aqui. Peça um link novo para a loja (o número precisa estar em Configurações → Dados da empresa ao gerar o link).</p>' +
         '<div class="quiz-actions"><button class="btn" type="button" id="qRestart">Refazer</button>' +
-        '<span class="btn whats" id="' + id + '" aria-disabled="true">' + label + "</span></div>";
+        '<span class="btn whats" id="' + id + '" aria-disabled="true">' + label + "</span></div>" + copyBtn;
     }
-    var href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(quizWhatsMessage(found));
+    var href = "https://api.whatsapp.com/send?phone=" + digits +
+      "&text=" + encodeURIComponent(quizWhatsMessage(found));
     return '<div class="quiz-actions"><button class="btn" type="button" id="qRestart">Refazer</button>' +
-      '<a class="btn whats" id="' + id + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + "</a></div>";
+      '<a class="btn whats" id="' + id + '" href="' + esc(href) + '">' + label + "</a></div>" +
+      '<p class="quiz-wa-dest">Vai abrir o WhatsApp da loja: <b>' + esc(formatStorePhone(digits)) + "</b></p>" +
+      copyBtn;
+  }
+  /* Copia a mensagem completa do orçamento (fallback se o WhatsApp não
+     abrir). O retorno é no próprio botão: o toast fica atrás do quiz. */
+  function copyQuizMessage(found, btn){
+    var text = quizWhatsMessage(found);
+    var original = "Copiar mensagem do orçamento";
+    function done(){
+      btn.textContent = "Mensagem copiada ✓";
+      setTimeout(function(){ btn.textContent = original; }, 2600);
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.className = "quiz-copy-fallback";
+      ta.value = text;
+      ta.readOnly = true;
+      ta.rows = 6;
+      ta.setAttribute("aria-label", "Mensagem do orçamento para copiar");
+      btn.parentNode.parentNode.insertBefore(ta, btn.parentNode.nextSibling);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){}
+      if(ok){ ta.remove(); done(); }
+      else btn.textContent = "Segure o texto acima e toque em Copiar";
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
   }
   /* varredura nos serviços cadastrados */
   function normText(s){
