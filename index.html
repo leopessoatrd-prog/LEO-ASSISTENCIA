@@ -746,6 +746,77 @@
   .sim-box h4{margin:0 0 6px;font-size:1rem}
   @media (prefers-reduced-motion:reduce){.fin-bar i{transition:none}}
 
+
+  /* ================= PRODUTOS POR CATEGORIA (ÍCONES) ================= */
+  .prod-cat-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 16px;
+  }
+  .prod-cat{
+    position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;
+    background:var(--panel-2);border:2px solid var(--line);border-radius:20px;padding:16px 8px 13px;
+    color:var(--ink);font-weight:750;line-height:1.25;min-width:0;
+    transition:transform .25s cubic-bezier(.34,1.6,.64,1),border-color .2s,background .2s,box-shadow .25s;
+  }
+  .prod-cat:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .prod-cat:active{transform:scale(.96)}
+  .prod-cat.selected{
+    border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--panel-2));
+    box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 26%,transparent);
+  }
+  .prod-cat-tile{
+    position:relative;width:62px;height:62px;border-radius:19px;display:grid;place-items:center;color:#fff;flex:0 0 auto;
+    box-shadow:0 11px 22px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .prod-cat-tile svg{width:31px;height:31px}
+  .prod-cat-name{overflow-wrap:anywhere}
+  .prod-cat-count{color:var(--muted);font-size:.8rem;font-weight:650}
+  .prod-cat-low{
+    position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;
+    background:#ff3b30;color:#fff;font-size:.76rem;font-weight:850;display:grid;place-items:center;
+    border:2.5px solid var(--panel);box-shadow:0 4px 10px rgba(0,0,0,.3);
+  }
+  .prod-cat-add{border-style:dashed;color:var(--muted)}
+  .prod-cat-add .prod-cat-tile{background:var(--panel);color:var(--accent);border:2px dashed color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:none}
+  .prod-list-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 6px}
+  .prod-list-head h3{margin:0;font-size:1.12rem}
+  .prod-list-head .sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .prod-list-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .catalog-add-box{
+    border:1.5px dashed color-mix(in srgb,var(--accent) 65%,transparent);border-radius:18px;
+    padding:16px;margin:0 0 16px;background:color-mix(in srgb,var(--accent) 6%,var(--panel-2));
+  }
+  .catalog-add-box h3{margin-top:0}
+  .prod-group{border:1px solid var(--line);border-radius:18px;background:var(--panel-2);margin-bottom:12px;overflow:hidden}
+  .prod-group>summary,.prod-subgroup>summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 16px;font-weight:800;
+  }
+  .prod-group>summary::-webkit-details-marker,.prod-subgroup>summary::-webkit-details-marker{display:none}
+  .prod-group>summary .g-dot{width:15px;height:15px;border-radius:5px;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .prod-group>summary .g-count,.prod-subgroup>summary .g-count{color:var(--muted);font-weight:650;font-size:.85rem;white-space:nowrap}
+  .prod-group>summary .chev,.prod-subgroup>summary .chev{margin-left:auto;color:var(--muted);transition:transform .25s;flex:0 0 auto}
+  .prod-group[open]>summary .chev,.prod-subgroup[open]>summary .chev{transform:rotate(90deg)}
+  .prod-group-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
+  .prod-subgroup{border:1px solid var(--line);border-radius:15px;background:var(--panel);overflow:hidden}
+  .prod-subgroup>summary{min-height:46px;padding:10px 14px;font-size:.96rem}
+  .prod-subgroup-body{padding:0 10px 10px;display:flex;flex-direction:column;gap:10px}
+  .prod-group .item{background:var(--panel)}
+  .prod-subgroup .item{background:var(--panel-2)}
+  @media (max-width:640px){
+    .prod-cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .prod-cat{padding:13px 5px 11px;border-radius:17px;font-size:.88rem}
+    .prod-cat-tile{width:52px;height:52px;border-radius:16px}
+    .prod-cat-tile svg{width:27px;height:27px}
+    .prod-cat-count{font-size:.74rem}
+    .prod-list-actions .btn{flex:1 1 auto}
+    .prod-group>summary,.prod-subgroup>summary{padding-left:12px;padding-right:12px}
+    .prod-group-body{padding:0 8px 10px}
+    .prod-subgroup-body{padding:0 7px 8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .prod-cat{animation:none;transition:none}
+    .prod-group>summary .chev,.prod-subgroup>summary .chev{transition:none}
+  }
+
   /* ================= LOGIN / SINCRONIZAÇÃO (SUPABASE) ================= */
   .login-overlay{position:fixed;inset:0;z-index:300;overflow-y:auto;display:none;
     background:radial-gradient(900px 600px at 85% -10%,rgba(255,138,42,.35),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(20,140,160,.45),transparent 60%),linear-gradient(160deg,#0b1e33 0%,#0d2b3d 45%,#123a2e 100%);
@@ -1049,41 +1120,81 @@
 
   <!-- ================= PRODUTOS ================= -->
   <section class="panel" id="tab-produtos" role="tabpanel" hidden>
-    <h2>Produtos</h2>
-    <p class="hint">Cadastre aqui as <b>telas e serviços já com a mão de obra</b> (ex.: “Tela Galaxy A54 já instalada — R$ 450”) para escolher na hora de criar a OS: o valor entra automático e dá para ajustar na OS. Acessórios e peças para venda têm custo, preço e estoque, que baixa sozinho a cada venda. <b>Serviço (tela + mão de obra) não controla estoque e não gera alerta de estoque baixo</b> — é só cadastrar nome, custo e preço final.</p>
-    <div class="form-box">
-      <h3 id="productFormTitle">Novo produto</h3>
-      <form id="productForm" novalidate>
-        <div class="grid">
-          <div class="field span2"><label for="prName">Nome do produto *</label><input type="text" id="prName" placeholder="Ex.: Tela Galaxy A54 já instalada, Capinha, Carregador turbo 25W" autocomplete="off" /></div>
-          <div class="field"><label for="prCategory">Categoria</label>
-            <select id="prCategory"><option>Serviço (tela + mão de obra)</option><option>Acessório</option><option>Peça</option><option>Celular</option><option>Notebook</option><option>Impressora</option><option>Outro</option></select>
+    <h2>Produtos e serviços</h2>
+    <p class="hint">Toque numa <b>categoria</b> para ver o que está cadastrado, já organizado sozinho: em <b>Serviços</b> por <b>tipo e marca</b> (telas Samsung, baterias Motorola…); nas outras categorias por <b>marca e tipo</b>. Ao cadastrar, escolha categoria, tipo e marca — se não tiver na lista, toque em <b>“+ Cadastrar nova…”</b> que fica salvo para as próximas. <b>Serviço não controla estoque e não gera alerta</b> — é só nome/modelo, custo e preço final já com a mão de obra.</p>
+
+    <div class="prod-cat-grid" id="productCategoryGrid" role="group" aria-label="Categorias de produtos e serviços"></div>
+
+    <div class="catalog-add-box" id="catalogAddBox" hidden>
+      <h3 id="catalogAddTitle">Adicionar</h3>
+      <p class="hint" id="catalogAddHint"></p>
+      <div class="grid">
+        <div class="field span2"><label for="catalogAddName" id="catalogAddLabel">Nome</label>
+          <input type="text" id="catalogAddName" autocomplete="off" /></div>
+        <div class="field"><label aria-hidden="true">&nbsp;</label>
+          <div class="row">
+            <button class="btn primary" type="button" id="btnCatalogAddSave">Salvar</button>
+            <button class="btn" type="button" id="btnCatalogAddCancel">Cancelar</button>
           </div>
-          <div class="field"><label for="prSku">Código / SKU <span class="sub">(opcional)</span></label><input type="text" id="prSku" placeholder="Ex.: CAP-A54-01" autocomplete="off" /></div>
-          <div class="field"><label for="prCost">Custo (R$)</label><input type="number" id="prCost" min="0" step="0.01" placeholder="0,00" /></div>
-          <div class="field"><label for="prPrice">Preço final (R$) * <span class="sub">(serviço: já com mão de obra)</span></label><input type="number" id="prPrice" min="0" step="0.01" placeholder="0,00" /></div>
-          <div class="field" id="prStockField"><label for="prStock">Estoque atual</label><input type="number" id="prStock" min="0" step="1" placeholder="0" /></div>
-          <div class="field" id="prMinStockField"><label for="prMinStock">Estoque mínimo <span class="sub">(alerta)</span></label><input type="number" id="prMinStock" min="0" step="1" value="2" /></div>
-          <div class="field span3" id="prStockNote" hidden><p class="hint" style="margin:0"><b>Serviço (tela + mão de obra): estoque opcional.</b> Não controla estoque e <b>nunca gera alerta</b> de estoque baixo ou zerado — pode cadastrar e usar na OS sem ter a tela em estoque.</p></div>
-          <div class="field span3"><label for="prDescription">Descrição <span class="sub">(opcional)</span></label><textarea id="prDescription" placeholder="Detalhes do produto, compatibilidade, garantia…"></textarea></div>
         </div>
-        <div class="form-actions">
-          <button class="btn primary" type="submit" id="btnSaveProduct">Salvar produto</button>
-          <button class="btn" type="button" id="btnCancelProduct">Limpar</button>
-        </div>
-      </form>
+      </div>
     </div>
-    <h3>Produtos cadastrados</h3>
-    <div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
-      <div class="field"><label for="productSearch">Buscar produto</label>
-        <input type="text" id="productSearch" placeholder="Nome, código, categoria…" autocomplete="off" /></div>
-      <div class="field"><label for="productCategoryFilter">Categoria</label>
-        <select id="productCategoryFilter"><option value="">Todas</option><option>Serviço (tela + mão de obra)</option><option>Acessório</option><option>Peça</option><option>Celular</option><option>Notebook</option><option>Impressora</option><option>Outro</option></select></div>
+
+    <div class="filters" style="grid-template-columns:minmax(0,1fr);margin-bottom:4px">
+      <div class="field"><label for="productSearch">Buscar em tudo</label>
+        <input type="text" id="productSearch" placeholder="Modelo, marca, tipo, nome, código… Ex.: A05, bateria Motorola, capinha" autocomplete="off" /></div>
+    </div>
+
+    <div class="prod-list-head">
+      <div>
+        <h3 id="productsListTitle">Serviços</h3>
+        <div class="sub" id="productsListSub"></div>
+      </div>
+      <div class="prod-list-actions">
+        <button class="btn primary small" type="button" id="btnNewProductHere">+ Cadastrar aqui</button>
+        <button class="btn small" type="button" data-catalog-add="brand">+ Marca</button>
+        <button class="btn small" type="button" data-catalog-add="type">+ Tipo</button>
+      </div>
     </div>
     <div class="list" id="productsList"></div>
     <div class="empty" id="productsEmpty" hidden>
-      <strong>Nenhum produto cadastrado</strong>
-      <span>Cadastre capinhas, carregadores, peças e o que mais você vende na loja.</span>
+      <strong id="productsEmptyTitle">Nenhum produto cadastrado</strong>
+      <span id="productsEmptyText">Toque em “+ Cadastrar aqui” e cadastre o primeiro.</span>
+    </div>
+
+    <div class="form-box" id="productFormBox" style="margin-top:22px;margin-bottom:0">
+      <h3 id="productFormTitle">Novo cadastro</h3>
+      <form id="productForm" novalidate>
+        <div class="grid">
+          <div class="field"><label for="prCategory">Categoria *</label>
+            <select id="prCategory"></select>
+            <input type="text" id="prCategoryNew" placeholder="Nome da nova categoria. Ex.: Games" autocomplete="off" hidden />
+          </div>
+          <div class="field"><label for="prType">Tipo</label>
+            <select id="prType"></select>
+            <input type="text" id="prTypeNew" placeholder="Nome do novo tipo. Ex.: Troca de vidro" autocomplete="off" hidden />
+          </div>
+          <div class="field"><label for="prBrand">Marca</label>
+            <select id="prBrand"></select>
+            <input type="text" id="prBrandNew" placeholder="Nome da nova marca" autocomplete="off" hidden />
+          </div>
+          <div class="field"><label for="prModel">Modelo <span class="sub">(ex.: Galaxy A05, Moto G22)</span></label>
+            <input type="text" id="prModel" placeholder="Modelo do aparelho" autocomplete="off" /></div>
+          <div class="field span2"><label for="prName">Nome <span class="sub">(se deixar vazio, monto pelo tipo + marca + modelo)</span></label>
+            <input type="text" id="prName" placeholder="Ex.: Troca de bateria Samsung Galaxy A05" autocomplete="off" /></div>
+          <div class="field"><label for="prSku">Código / SKU <span class="sub">(opcional)</span></label><input type="text" id="prSku" placeholder="Ex.: BAT-A05-01" autocomplete="off" /></div>
+          <div class="field"><label for="prCost">Custo (R$)</label><input type="number" id="prCost" min="0" step="0.01" placeholder="0,00" /></div>
+          <div class="field"><label for="prPrice">Preço final (R$) * <span class="sub" id="prPriceSub">(serviço: já com mão de obra)</span></label><input type="number" id="prPrice" min="0" step="0.01" placeholder="0,00" /></div>
+          <div class="field" id="prStockField"><label for="prStock">Estoque atual</label><input type="number" id="prStock" min="0" step="1" placeholder="0" /></div>
+          <div class="field" id="prMinStockField"><label for="prMinStock">Estoque mínimo <span class="sub">(alerta)</span></label><input type="number" id="prMinStock" min="0" step="1" value="2" /></div>
+          <div class="field span3" id="prStockNote" hidden><p class="hint" style="margin:0"><b>Serviço: sem controle de estoque.</b> Não gera alerta de estoque baixo ou zerado — pode cadastrar e usar na OS e no orçamento sem ter a peça em estoque.</p></div>
+          <div class="field span3"><label for="prDescription">Descrição <span class="sub">(opcional)</span></label><textarea id="prDescription" placeholder="Detalhes, compatibilidade, garantia…"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="btnSaveProduct">Salvar cadastro</button>
+          <button class="btn" type="button" id="btnCancelProduct">Limpar</button>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -1499,6 +1610,254 @@
     edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg>',
     trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
   };
+
+  /* ---------- catálogo de produtos/serviços ----------
+     Categorias principais em ícones; dentro de cada uma o cadastro se
+     organiza sozinho por tipo e marca (Serviços) ou marca e tipo (demais).
+     Marcas e tipos principais já vêm prontos; o usuário pode cadastrar
+     outra marca, outro tipo e outra categoria, que ficam salvos na conta
+     (state.catalog) e sincronizam junto com o resto. */
+  function prodIcon(paths){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+  }
+  var PRODUCT_CATEGORIES = [
+    {name:"Serviços",    tile:"#ff9a3d", tile2:"#e85d04", desc:"Telas, baterias e reparos",
+     icon:prodIcon('<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>')},
+    {name:"Acessórios",  tile:"#b06ee8", tile2:"#7c3aed", desc:"Capinhas, películas, fones…",
+     icon:prodIcon('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/><path d="M19 21a3 3 0 0 1-3 0"/>')},
+    {name:"Peças",       tile:"#2dd4bf", tile2:"#0e7490", desc:"Peças para reparo e venda",
+     icon:prodIcon('<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/>')},
+    {name:"Celulares",   tile:"#4da3ff", tile2:"#1f6fd6", desc:"Aparelhos para venda",
+     icon:prodIcon('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>')},
+    {name:"Notebooks",   tile:"#64748b", tile2:"#334155", desc:"Notebooks para venda",
+     icon:prodIcon('<rect x="5" y="4.5" width="14" height="11" rx="1.5"/><path d="M2.5 19.5h19l-1.8-4H4.3l-1.8 4z"/>')},
+    {name:"Impressoras", tile:"#f472b6", tile2:"#be185d", desc:"Impressoras para venda",
+     icon:prodIcon('<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/>')},
+    {name:"Outro",       tile:"#9aa7b4", tile2:"#4b5a6a", desc:"O que não se encaixa acima",
+     icon:prodIcon('<path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>')}
+  ];
+  var CUSTOM_CATEGORY_COLORS = [
+    ["#34d399","#047857"],["#fbbf24","#b45309"],["#60a5fa","#1d4ed8"],
+    ["#f87171","#b91c1c"],["#a78bfa","#6d28d9"],["#38bdf8","#0369a1"]
+  ];
+  /* nomes antigos das categorias (antes dos ícones) → nomes atuais.
+     Só renomeia a categoria do cadastro; nenhum produto é apagado. */
+  var LEGACY_PRODUCT_CATEGORIES = {
+    "Serviço (tela + mão de obra)":"Serviços",
+    "Serviço":"Serviços", "Servicos":"Serviços",
+    "Acessório":"Acessórios", "Acessorios":"Acessórios",
+    "Peça":"Peças", "Pecas":"Peças",
+    "Celular":"Celulares", "Notebook":"Notebooks", "Impressora":"Impressoras"
+  };
+  function productCategoryName(cat){
+    var c = String(cat || "").trim();
+    return LEGACY_PRODUCT_CATEGORIES[c] || c || "Outro";
+  }
+  function isServiceCategory(cat){ return productCategoryName(cat) === "Serviços"; }
+  /* principais marcas do mercado (celular, notebook, impressora e acessórios) */
+  var PRODUCT_BRANDS = [
+    "Samsung","Apple (iPhone)","Motorola","Xiaomi","Realme","LG","Infinix","Tecno",
+    "Asus","Nokia","Huawei","Honor","Oppo","Vivo","Positivo","Multilaser","Sony",
+    "Dell","Lenovo","HP","Acer","Epson","Canon","Brother",
+    "JBL","Kaidi","H'Maston","Inova","Baseus","Ugreen","Anker","Lehmox","Altomex"
+  ];
+  var PRODUCT_TYPES = {
+    "Serviços":["Telas","Baterias","Conector de carga","Câmeras","Alto-falante / Áudio",
+      "Microfone","Botões","Placa / Reparo eletrônico","Software / Formatação","Desbloqueio",
+      "Limpeza","Tampa traseira","Carcaça","Outros serviços"],
+    "Acessórios":["Capinhas","Películas","Carregadores","Cabos","Fones","Caixas de som",
+      "Smartwatches","Suportes","Cartões de memória","Pendrives","Mouse e teclado","Outros acessórios"],
+    "Peças":["Telas","Baterias","Conectores de carga","Câmeras","Placas","Tampas traseiras",
+      "Carcaças","Botões","Alto-falantes","Microfones","Outras peças"],
+    "Celulares":["Smartphones","Celulares básicos","Novos","Seminovos","Usados"],
+    "Notebooks":["Notebooks","Novos","Seminovos","Usados"],
+    "Impressoras":["Tanque de tinta","Jato de tinta","Laser","Multifuncionais","Novos","Seminovos","Usados"],
+    "Outro":["Outros"]
+  };
+  function normProdText(v){
+    return String(v || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  /* reconhece a marca pelo nome/modelo quando o cadastro antigo não tem
+     marca preenchida (ex.: "Troca de tela Samsung A05" → Samsung) */
+  var BRAND_ALIASES = [
+    ["Apple (iPhone)",["iphone","apple"]], ["Samsung",["samsung","galaxy"]],
+    ["Motorola",["motorola","moto"]], ["Xiaomi",["xiaomi","redmi","poco"]],
+    ["Realme",["realme"]], ["LG",["lg"]], ["Infinix",["infinix"]], ["Tecno",["tecno"]],
+    ["Asus",["asus","zenfone","rog"]], ["Nokia",["nokia"]], ["Huawei",["huawei"]],
+    ["Honor",["honor"]], ["Oppo",["oppo"]], ["Vivo",["vivo"]],
+    ["Positivo",["positivo"]], ["Multilaser",["multilaser"]], ["Sony",["sony","xperia"]],
+    ["Dell",["dell"]], ["Lenovo",["lenovo"]], ["HP",["hp"]], ["Acer",["acer"]],
+    ["Epson",["epson"]], ["Canon",["canon"]], ["Brother",["brother"]],
+    ["JBL",["jbl"]], ["Kaidi",["kaidi"]], ["H'Maston",["h maston","hmaston"]],
+    ["Inova",["inova"]], ["Baseus",["baseus"]], ["Ugreen",["ugreen"]],
+    ["Anker",["anker"]], ["Lehmox",["lehmox"]], ["Altomex",["altomex"]]
+  ];
+  function inferProductBrand(text){
+    var padded = " " + normProdText(text) + " ";
+    for(var i = 0; i < BRAND_ALIASES.length; i++){
+      var aliases = BRAND_ALIASES[i][1];
+      for(var j = 0; j < aliases.length; j++){
+        if(padded.indexOf(" " + aliases[j] + " ") !== -1) return BRAND_ALIASES[i][0];
+      }
+    }
+    return "";
+  }
+  /* reconhece o tipo pelo nome (tela, bateria, capinha…) para organizar
+     sozinho também os cadastros antigos, sem marca/tipo preenchidos */
+  var TYPE_KEYWORDS = [
+    ["Baterias",["bateria","baterias"]],
+    ["Telas",["tela","telas","display","frontal","lcd","oled","amoled"]],
+    ["Conector de carga",["conector","conectores","placa de carga","dock de carga"]],
+    ["Câmeras",["camera","cameras","lente"]],
+    ["Alto-falante / Áudio",["alto falante","altofalante","auricular","campainha"]],
+    ["Microfone",["microfone"]],
+    ["Botões",["botao","botoes","power","flex volume"]],
+    ["Placa / Reparo eletrônico",["placa mae","reparo de placa","circuito","solda","curto"]],
+    ["Software / Formatação",["software","formatacao","formatar","sistema","atualizacao","firmware"]],
+    ["Desbloqueio",["desbloqueio","desbloquear","conta google","frp","icloud"]],
+    ["Limpeza",["limpeza","limpar"]],
+    ["Tampa traseira",["tampa traseira","tampa"]],
+    ["Carcaça",["carcaca","aro","chassi"]],
+    ["Capinhas",["capinha","capinhas","capa"]],
+    ["Películas",["pelicula","peliculas"]],
+    ["Carregadores",["carregador","carregadores","fonte","turbo"]],
+    ["Cabos",["cabo","cabos"]],
+    ["Fones",["fone","fones","headphone","earbuds","airpods"]],
+    ["Caixas de som",["caixa de som","caixas de som","speaker"]],
+    ["Smartwatches",["smartwatch","relogio inteligente"]],
+    ["Suportes",["suporte","suportes"]],
+    ["Cartões de memória",["cartao de memoria","micro sd","microsd"]],
+    ["Pendrives",["pendrive","pen drive"]],
+    ["Mouse e teclado",["mouse","teclado"]],
+    ["Tanque de tinta",["tanque de tinta","ecotank","mega tank","megatank"]],
+    ["Laser",["laser"]],
+    ["Jato de tinta",["jato de tinta","deskjet"]],
+    ["Multifuncionais",["multifuncional","multifuncionais"]],
+    ["Celulares básicos",["celular basico","basico"]],
+    ["Seminovos",["seminovo","seminovos","semi novo"]],
+    ["Usados",["usado","usados"]],
+    ["Novos",["novo","novos","lacrado"]]
+  ];
+  function inferProductType(category, text){
+    var cat = productCategoryName(category);
+    var known = PRODUCT_TYPES[cat] || [];
+    var norm = normProdText(text), padded = " " + norm + " ";
+    var best = "", bestAt = Infinity;
+    TYPE_KEYWORDS.forEach(function(rule){
+      /* só vale tipo que existe na categoria (ou categoria nova, sem lista) */
+      var typeName = rule[0];
+      if(cat === "Peças" && typeName === "Conector de carga") typeName = "Conectores de carga";
+      if(cat === "Peças" && typeName === "Tampa traseira") typeName = "Tampas traseiras";
+      if(cat === "Peças" && typeName === "Carcaça") typeName = "Carcaças";
+      if(cat === "Peças" && typeName === "Alto-falante / Áudio") typeName = "Alto-falantes";
+      if(cat === "Peças" && typeName === "Microfone") typeName = "Microfones";
+      if(cat === "Peças" && typeName === "Placa / Reparo eletrônico") typeName = "Placas";
+      if(known.length && known.indexOf(typeName) === -1) return;
+      rule[1].forEach(function(k){
+        var at = padded.indexOf(" " + k + " ");
+        if(at === -1) at = padded.indexOf(" " + k);
+        if(at !== -1 && at < bestAt){ bestAt = at; best = typeName; }
+      });
+    });
+    return best;
+  }
+  function productBrandOf(p){
+    if(p && String(p.brand || "").trim()) return String(p.brand).trim();
+    return inferProductBrand([p && p.name, p && p.model, p && p.description].join(" ")) || "Sem marca / Universal";
+  }
+  function productTypeOf(p){
+    if(p && String(p.type || "").trim()) return String(p.type).trim();
+    var cat = productCategoryName(p && p.category);
+    var inferred = inferProductType(cat, [p && p.name, p && p.description].join(" "));
+    if(inferred) return inferred;
+    var known = PRODUCT_TYPES[cat] || ["Outros"];
+    return known[known.length - 1];
+  }
+  function dedupeNames(list){
+    var seen = {}, out = [];
+    (list || []).forEach(function(v){
+      var name = String(v || "").trim();
+      if(!name) return;
+      var key = normProdText(name);
+      if(seen[key]) return;
+      seen[key] = true; out.push(name);
+    });
+    return out;
+  }
+  function canonicalName(list, value){
+    var key = normProdText(value);
+    for(var i = 0; i < list.length; i++) if(normProdText(list[i]) === key) return list[i];
+    return String(value || "").trim();
+  }
+  function allProductCategories(){
+    var base = PRODUCT_CATEGORIES.map(function(c){ return c.name; })
+      .filter(function(n){ return n !== "Outro"; });
+    var custom = (state && state.catalog && state.catalog.categories) || [];
+    var fromProducts = ((state && state.products) || []).map(function(p){
+      return productCategoryName(p.category);
+    });
+    return dedupeNames(base.concat(custom, fromProducts, ["Outro"]));
+  }
+  function productCategoryMeta(name){
+    var cat = productCategoryName(name);
+    for(var i = 0; i < PRODUCT_CATEGORIES.length; i++)
+      if(PRODUCT_CATEGORIES[i].name === cat) return PRODUCT_CATEGORIES[i];
+    var idx = Math.max(0, allProductCategories().indexOf(cat));
+    var colors = CUSTOM_CATEGORY_COLORS[idx % CUSTOM_CATEGORY_COLORS.length];
+    return {name:cat, tile:colors[0], tile2:colors[1], desc:"Categoria cadastrada por você",
+      icon:prodIcon('<path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>')};
+  }
+  function allProductBrands(){
+    var custom = (state && state.catalog && state.catalog.brands) || [];
+    var fromOs = (state && state.customBrands) || [];
+    var fromProducts = ((state && state.products) || []).map(function(p){
+      var b = productBrandOf(p);
+      return b === "Sem marca / Universal" ? "" : b;
+    });
+    return dedupeNames(PRODUCT_BRANDS.concat(custom, fromOs, fromProducts));
+  }
+  function allProductTypes(category){
+    var cat = productCategoryName(category);
+    var custom = (state && state.catalog && state.catalog.types &&
+      state.catalog.types[cat]) || [];
+    var fromProducts = ((state && state.products) || [])
+      .filter(function(p){ return productCategoryName(p.category) === cat; })
+      .map(function(p){ return productTypeOf(p); });
+    return dedupeNames((PRODUCT_TYPES[cat] || ["Outros"]).concat(custom, fromProducts));
+  }
+  /* guarda marca/tipo/categoria novos no catálogo da conta (sem duplicar) */
+  function registerCatalogValue(kind, value, category){
+    var name = String(value || "").trim();
+    if(!name) return "";
+    if(!state.catalog) state.catalog = {categories:[], brands:[], types:{}};
+    if(kind === "category"){
+      name = canonicalName(allProductCategories(), name);
+      if(PRODUCT_CATEGORIES.every(function(c){ return c.name !== name; }) &&
+         state.catalog.categories.indexOf(name) === -1)
+        state.catalog.categories.push(name);
+      return name;
+    }
+    if(kind === "brand"){
+      name = canonicalName(allProductBrands(), name);
+      if(PRODUCT_BRANDS.indexOf(name) === -1 &&
+         state.catalog.brands.indexOf(name) === -1)
+        state.catalog.brands.push(name);
+      return name;
+    }
+    if(kind === "type"){
+      var cat = productCategoryName(category);
+      name = canonicalName(allProductTypes(cat), name);
+      if(!state.catalog.types[cat]) state.catalog.types[cat] = [];
+      if((PRODUCT_TYPES[cat] || []).indexOf(name) === -1 &&
+         state.catalog.types[cat].indexOf(name) === -1)
+        state.catalog.types[cat].push(name);
+      return name;
+    }
+    return name;
+  }
+
   function isOverdue(o){
     var dt = forecastDateTime(o);
     return !!dt && dt.getTime() < Date.now() &&
@@ -1657,6 +2016,7 @@
       nextSaleNumber: 1,
       customBrands: [],
       customModels: {},
+      catalog: { categories: [], brands: [], types: {} },
       settings: { warrantyDays: 90, publicUrl: "https://osora.pages.dev/",
         notifications: { enabled: true, leadHours: 3 } },
       finance: defaultFinance(),
@@ -1700,6 +2060,28 @@
           s.customModels[k] = raw.customModels[k].filter(function(x){ return typeof x === "string" && x.trim(); });
       });
     }
+    /* catálogo de produtos: categorias/marcas/tipos cadastrados pelo usuário */
+    if(raw.catalog && typeof raw.catalog === "object"){
+      if(Array.isArray(raw.catalog.categories))
+        s.catalog.categories = dedupeNames(raw.catalog.categories.filter(function(x){ return typeof x === "string"; }));
+      if(Array.isArray(raw.catalog.brands))
+        s.catalog.brands = dedupeNames(raw.catalog.brands.filter(function(x){ return typeof x === "string"; }));
+      if(raw.catalog.types && typeof raw.catalog.types === "object"){
+        Object.keys(raw.catalog.types).forEach(function(k){
+          if(Array.isArray(raw.catalog.types[k]))
+            s.catalog.types[productCategoryName(k)] =
+              dedupeNames(raw.catalog.types[k].filter(function(x){ return typeof x === "string"; }));
+        });
+      }
+    }
+    /* produtos antigos ganham o nome atual da categoria e campos de
+       marca/tipo/modelo vazios (a organização reconhece pelo nome) */
+    s.products.forEach(function(pr){
+      pr.category = productCategoryName(pr.category);
+      if(typeof pr.brand !== "string") pr.brand = "";
+      if(typeof pr.type !== "string") pr.type = "";
+      if(typeof pr.model !== "string") pr.model = "";
+    });
     if(raw.settings && typeof raw.settings === "object"){
       if(+raw.settings.warrantyDays >= 0)
         s.settings.warrantyDays = Math.round(+raw.settings.warrantyDays);
@@ -2016,7 +2398,7 @@
     var bb = $("badgeBancada"); bb.textContent = open; bb.hidden = open === 0;
     var bc = $("badgeClientes"); bc.textContent = state.clients.length; bc.hidden = state.clients.length === 0;
     var low = state.products.filter(function(pr){
-      return pr.category !== "Serviço (tela + mão de obra)" && num(pr.stock) <= num(pr.minStock);
+      return !isServiceCategory(pr.category) && num(pr.stock) <= num(pr.minStock);
     }).length;
     var bp = $("badgeProdutos"); bp.textContent = low; bp.hidden = low === 0;
     renderCustomCatalog();
@@ -2364,10 +2746,18 @@
 
   /* campo único: serviço/tela com mão de obra vindo de Produtos */
   function serviceProducts(){
+    var cats = allProductCategories();
     return state.products.slice().sort(function(a,b){
-      var as = a.category === "Serviço (tela + mão de obra)" ? 0 : 1;
-      var bs = b.category === "Serviço (tela + mão de obra)" ? 0 : 1;
-      return as - bs || String(a.name || "").localeCompare(String(b.name || ""));
+      var ca = cats.indexOf(productCategoryName(a.category));
+      var cb = cats.indexOf(productCategoryName(b.category));
+      if(ca !== cb) return ca - cb;
+      var ta = productTypeOf(a), tb = productTypeOf(b);
+      var byType = compareGroupLabels("type", productCategoryName(a.category), ta, tb);
+      if(byType) return byType;
+      var byBrand = compareGroupLabels("brand", productCategoryName(a.category),
+        productBrandOf(a), productBrandOf(b));
+      if(byBrand) return byBrand;
+      return String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", {numeric:true});
     });
   }
   function fillServiceItemOptions(selectedId){
@@ -2375,11 +2765,23 @@
     if(!sel) return;
     var current = selectedId != null ? selectedId : sel.value;
     var list = serviceProducts();
-    sel.innerHTML = '<option value="">Selecione o serviço cadastrado</option>' +
-      list.map(function(p){
-        return '<option value="' + esc(p.id) + '">' + esc(p.name) + " — " + money(num(p.price)) +
-          (p.category === "Serviço (tela + mão de obra)" ? "" : " (" + esc(p.category || "produto") + ")") + "</option>";
-      }).join("") + '<option value="__manual__">Digitar manualmente…</option>';
+    var html = '<option value="">Selecione o serviço cadastrado</option>';
+    var lastGroup = null;
+    list.forEach(function(p){
+      var cat = productCategoryName(p.category);
+      var group = isServiceCategory(cat)
+        ? "Serviços › " + productTypeOf(p) + " › " + productBrandOf(p)
+        : cat + " › " + productBrandOf(p) + " › " + productTypeOf(p);
+      if(group !== lastGroup){
+        if(lastGroup !== null) html += "</optgroup>";
+        html += '<optgroup label="' + esc(group) + '">';
+        lastGroup = group;
+      }
+      html += '<option value="' + esc(p.id) + '">' + esc(p.name) + " — " + money(num(p.price)) + "</option>";
+    });
+    if(lastGroup !== null) html += "</optgroup>";
+    html += '<option value="__manual__">Digitar manualmente…</option>';
+    sel.innerHTML = html;
     sel.value = current;
     if(sel.value !== current) sel.value = "";
     $("fServiceItemName").hidden = sel.value !== "__manual__";
@@ -3568,111 +3970,471 @@
     }
   });
 
-  /* ----- produtos ----- */
+  /* ----- produtos e serviços: categorias em ícones, organizados
+     automaticamente por tipo/marca ao cadastrar ----- */
   var editingProductId = null;
-  function renderProducts(){
-    var q = $("productSearch").value.trim().toLowerCase();
-    var cat = $("productCategoryFilter").value;
-    var list = state.products.slice().sort(function(a,b){
-      return String(a.name || "").localeCompare(String(b.name || ""));
-    }).filter(function(p){
-      if(cat && p.category !== cat) return false;
-      if(!q) return true;
-      return [p.name, p.sku, p.category, p.description].join(" ").toLowerCase().indexOf(q) !== -1;
-    });
-    $("productsEmpty").hidden = list.length > 0;
-    $("productsList").innerHTML = list.map(function(p){
-      var isService = p.category === "Serviço (tela + mão de obra)";
-      var stock = num(p.stock), min = num(p.minStock);
-      var low = !isService && stock <= min;
-      var margin = num(p.price) - num(p.cost);
-      var meta = [p.category, p.sku ? "Cód. " + p.sku : "",
-        isService ? "sem controle de estoque" : "",
-        "Custo " + money(num(p.cost)), "Margem " + money(margin)].filter(Boolean).join(" · ");
-      return '<article class="item"><div>' +
-        '<div class="item-head"><span class="item-title">' + esc(p.name) + "</span>" +
-        (isService ? '<span class="badge type">Serviço p/ OS</span>'
-          : '<span class="badge ' + (stock <= 0 ? "low" : low ? "low" : "ok") + '">' +
-            (stock <= 0 ? "Sem estoque" : "Estoque: " + stock + (low ? " (acabando)" : "")) + "</span>") + "</div>" +
-        '<div class="item-meta">' + esc(meta) + "</div>" +
-        (p.description ? '<div class="item-meta">' + esc(p.description) + "</div>" : "") +
-        '</div><div class="item-side"><div class="total">' + money(num(p.price)) + '</div>' +
-        '<div class="balance">' + (isService ? "valor na OS (c/ mão de obra)" : "preço de venda") + '</div></div>' +
-        '<div class="item-actions">' +
-        (isService
-          ? '<button class="btn primary small" type="button" data-paction="os" data-id="' + esc(p.id) + '">Usar em nova OS</button>'
-          : '<button class="btn primary small" type="button" data-paction="sell" data-id="' + esc(p.id) + '">Vender</button>' +
-            '<button class="btn small" type="button" data-paction="os" data-id="' + esc(p.id) + '">Usar em OS</button>' +
-            '<button class="btn small" type="button" data-paction="stock-minus" data-id="' + esc(p.id) + '" aria-label="Diminuir estoque de ' + esc(p.name) + '">Estoque −</button>' +
-            '<button class="btn small" type="button" data-paction="stock-plus" data-id="' + esc(p.id) + '" aria-label="Aumentar estoque de ' + esc(p.name) + '">Estoque +</button>') +
-        '<button class="btn small" type="button" data-paction="edit" data-id="' + esc(p.id) + '">Editar</button>' +
-        '<button class="btn danger small" type="button" data-paction="delete" data-id="' + esc(p.id) + '">Excluir</button>' +
-        "</div></article>";
-    }).join("");
-    refreshSaleItemOptions();
-    fillServiceItemOptions();
+  var selectedProductCategory = "Serviços";
+  var catalogAddKind = null;
+
+  function fillProductCategoryOptions(selected){
+    var sel = $("prCategory");
+    var current = selected != null ? selected : sel.value;
+    var cats = allProductCategories();
+    if(current && current !== "__new__" && cats.indexOf(current) === -1) cats.push(current);
+    sel.innerHTML = cats.map(function(c){
+      return "<option" + (c === current ? " selected" : "") + ">" + esc(c) + "</option>";
+    }).join("") + '<option value="__new__"' + (current === "__new__" ? " selected" : "") +
+      ">+ Cadastrar nova categoria…</option>";
+    if(current) sel.value = current;
+  }
+  function formProductCategory(){
+    if($("prCategory").value === "__new__")
+      return productCategoryName($("prCategoryNew").value.trim() || selectedProductCategory);
+    return productCategoryName($("prCategory").value || selectedProductCategory);
+  }
+  function fillProductTypeOptions(category, selected){
+    var sel = $("prType");
+    var current = selected != null ? selected : sel.value;
+    var types = allProductTypes(category);
+    if(current && current !== "__new__" && types.indexOf(current) === -1) types.push(current);
+    sel.innerHTML = '<option value="">Detectar pelo nome</option>' + types.map(function(t){
+      return "<option" + (t === current ? " selected" : "") + ">" + esc(t) + "</option>";
+    }).join("") + '<option value="__new__"' + (current === "__new__" ? " selected" : "") +
+      ">+ Cadastrar novo tipo…</option>";
+    sel.value = current || "";
+    if(sel.value !== (current || "")) sel.value = "";
+  }
+  function fillProductBrandOptions(selected){
+    var sel = $("prBrand");
+    var current = selected != null ? selected : sel.value;
+    var brands = allProductBrands();
+    if(current && current !== "__new__" && brands.indexOf(current) === -1) brands.push(current);
+    sel.innerHTML = '<option value="">Sem marca / detectar pelo nome</option>' + brands.map(function(b){
+      return "<option" + (b === current ? " selected" : "") + ">" + esc(b) + "</option>";
+    }).join("") + '<option value="__new__"' + (current === "__new__" ? " selected" : "") +
+      ">+ Cadastrar nova marca…</option>";
+    sel.value = current || "";
+    if(sel.value !== (current || "")) sel.value = "";
+  }
+  function toggleNewCatalogInputs(){
+    [["prCategory","prCategoryNew"],["prType","prTypeNew"],["prBrand","prBrandNew"]]
+      .forEach(function(pair){
+        $(pair[1]).hidden = $(pair[0]).value !== "__new__";
+      });
   }
   function applyProductCategoryHints(){
-    var isService = $("prCategory").value === "Serviço (tela + mão de obra)";
+    var isService = isServiceCategory(formProductCategory());
     $("prStockField").hidden = isService;
     $("prMinStockField").hidden = isService;
     $("prStockNote").hidden = !isService;
+    $("prPriceSub").textContent = isService
+      ? "(serviço: já com mão de obra)" : "(preço de venda)";
+    if(!editingProductId)
+      $("productFormTitle").textContent = "Novo cadastro — " + formProductCategory();
+    toggleNewCatalogInputs();
   }
-  $("prCategory").addEventListener("change", applyProductCategoryHints);
+  function productCard(p){
+    var cat = productCategoryName(p.category);
+    var isService = isServiceCategory(cat);
+    var stock = num(p.stock), min = num(p.minStock);
+    var low = !isService && stock <= min;
+    var margin = num(p.price) - num(p.cost);
+    var brand = productBrandOf(p), type = productTypeOf(p);
+    var meta = [cat, type, brand !== "Sem marca / Universal" ? brand : "",
+      p.model ? "Modelo " + p.model : "", p.sku ? "Cód. " + p.sku : "",
+      isService ? "sem controle de estoque" : "",
+      "Custo " + money(num(p.cost)), "Margem " + money(margin)].filter(Boolean).join(" · ");
+    return '<article class="item"><div>' +
+      '<div class="item-head"><span class="item-title">' + esc(p.name) + "</span>" +
+      '<span class="badge type">' + esc(type) + "</span>" +
+      (brand !== "Sem marca / Universal" ? '<span class="badge">' + esc(brand) + "</span>" : "") +
+      (isService ? '<span class="badge ok">Serviço p/ OS e orçamento</span>'
+        : '<span class="badge ' + (stock <= 0 || low ? "low" : "ok") + '">' +
+          (stock <= 0 ? "Sem estoque" : "Estoque: " + stock + (low ? " (acabando)" : "")) + "</span>") +
+      "</div>" +
+      '<div class="item-meta">' + esc(meta) + "</div>" +
+      (p.description ? '<div class="item-meta">' + esc(p.description) + "</div>" : "") +
+      '</div><div class="item-side"><div class="total">' + money(num(p.price)) + '</div>' +
+      '<div class="balance">' + (isService ? "valor na OS (c/ mão de obra)" : "preço de venda") + '</div></div>' +
+      '<div class="item-actions">' +
+      (isService
+        ? '<button class="btn primary small" type="button" data-paction="os" data-id="' + esc(p.id) + '">Usar em nova OS</button>'
+        : '<button class="btn primary small" type="button" data-paction="sell" data-id="' + esc(p.id) + '">Vender</button>' +
+          '<button class="btn small" type="button" data-paction="os" data-id="' + esc(p.id) + '">Usar em OS</button>' +
+          '<button class="btn small" type="button" data-paction="stock-minus" data-id="' + esc(p.id) + '" aria-label="Diminuir estoque de ' + esc(p.name) + '">Estoque −</button>' +
+          '<button class="btn small" type="button" data-paction="stock-plus" data-id="' + esc(p.id) + '" aria-label="Aumentar estoque de ' + esc(p.name) + '">Estoque +</button>') +
+      '<button class="btn small" type="button" data-paction="edit" data-id="' + esc(p.id) + '">Editar</button>' +
+      '<button class="btn danger small" type="button" data-paction="delete" data-id="' + esc(p.id) + '">Excluir</button>' +
+      "</div></article>";
+  }
+  function compareGroupLabels(kind, category, a, b){
+    if(a === b) return 0;
+    if(a === "Sem marca / Universal") return 1;
+    if(b === "Sem marca / Universal") return -1;
+    var order = kind === "category" ? allProductCategories()
+      : kind === "type" ? allProductTypes(category)
+      : allProductBrands();
+    var ia = order.indexOf(a), ib = order.indexOf(b);
+    if(ia !== -1 && ib !== -1) return ia - ib;
+    if(ia !== -1) return -1;
+    if(ib !== -1) return 1;
+    return String(a).localeCompare(String(b), "pt-BR", {numeric:true});
+  }
+  function renderProductTree(list, searching){
+    var root = {children:{}, order:[], items:[]};
+    list.forEach(function(p){
+      var cat = productCategoryName(p.category);
+      var type = productTypeOf(p), brand = productBrandOf(p);
+      /* Serviços: tipo → marca. Demais: marca → tipo. Busca: categoria antes. */
+      var path = isServiceCategory(cat)
+        ? [{kind:"type", label:type}, {kind:"brand", label:brand}]
+        : [{kind:"brand", label:brand}, {kind:"type", label:type}];
+      if(searching) path.unshift({kind:"category", label:cat});
+      var node = root;
+      path.forEach(function(step){
+        var key = step.kind + "|" + step.label;
+        if(!node.children[key]){
+          node.children[key] = {kind:step.kind, label:step.label, category:cat,
+            children:{}, order:[], items:[]};
+          node.order.push(key);
+        }
+        node = node.children[key];
+      });
+      node.items.push(p);
+    });
+    function countOf(node){
+      return node.items.length + node.order.reduce(function(sum, key){
+        return sum + countOf(node.children[key]);
+      }, 0);
+    }
+    function renderNode(node, depth){
+      var keys = node.order.slice().sort(function(ka, kb){
+        var a = node.children[ka], b = node.children[kb];
+        return compareGroupLabels(a.kind, a.category, a.label, b.label);
+      });
+      return keys.map(function(key){
+        var child = node.children[key];
+        var count = countOf(child);
+        var meta = child.kind === "category" ? productCategoryMeta(child.label) : null;
+        var dot = meta
+          ? '<span class="g-dot" style="background:linear-gradient(145deg,' + meta.tile + "," + meta.tile2 + ')"></span>'
+          : "";
+        var items = child.items.slice().sort(function(a, b){
+          return String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", {numeric:true});
+        }).map(productCard).join("");
+        var inner = renderNode(child, depth + 1) + items;
+        var cls = depth === 0 ? "prod-group" : "prod-subgroup";
+        return '<details class="' + cls + '" open><summary>' + dot +
+          "<span>" + esc(child.label) + '</span><span class="g-count">· ' + count +
+          (count === 1 ? " cadastro" : " cadastros") + '</span><span class="chev" aria-hidden="true">▸</span></summary>' +
+          '<div class="' + (depth === 0 ? "prod-group-body" : "prod-subgroup-body") + '">' +
+          inner + "</div></details>";
+      }).join("");
+    }
+    return renderNode(root, 0);
+  }
+  function renderProducts(){
+    /* mantém o formulário com as listas atualizadas, sem perder o que foi escolhido */
+    fillProductCategoryOptions($("prCategory").value || selectedProductCategory);
+    fillProductTypeOptions(formProductCategory(), $("prType").value);
+    fillProductBrandOptions($("prBrand").value);
+    toggleNewCatalogInputs();
+
+    var q = normProdText($("productSearch").value);
+    var searching = !!q;
+    var counts = {}, lowCounts = {};
+    state.products.forEach(function(p){
+      var cat = productCategoryName(p.category);
+      counts[cat] = (counts[cat] || 0) + 1;
+      if(!isServiceCategory(cat) && num(p.stock) <= num(p.minStock))
+        lowCounts[cat] = (lowCounts[cat] || 0) + 1;
+    });
+    var cats = allProductCategories();
+    if(cats.indexOf(selectedProductCategory) === -1) selectedProductCategory = cats[0] || "Serviços";
+    $("productCategoryGrid").innerHTML = cats.map(function(cat, idx){
+      var meta = productCategoryMeta(cat);
+      var n = counts[cat] || 0, low = lowCounts[cat] || 0;
+      return '<button class="prod-cat' + (cat === selectedProductCategory && !searching ? " selected" : "") +
+        '" type="button" data-prod-cat="' + esc(cat) + '" aria-pressed="' +
+        (cat === selectedProductCategory && !searching) + '" style="animation-delay:' + (idx * 0.05) + 's">' +
+        '<span class="prod-cat-tile" style="background:linear-gradient(145deg,' + meta.tile + "," + meta.tile2 + ')">' +
+        meta.icon +
+        (low ? '<span class="prod-cat-low" title="' + low + ' item(ns) com estoque acabando">' + low + "</span>" : "") +
+        '</span><span class="prod-cat-name">' + esc(cat) + "</span>" +
+        '<span class="prod-cat-count">' + (n === 0 ? "nenhum cadastro" : n + (n === 1 ? " cadastro" : " cadastros")) + "</span>" +
+        "</button>";
+    }).join("") +
+      '<button class="prod-cat prod-cat-add" type="button" data-catalog-add="category">' +
+      '<span class="prod-cat-tile">' + prodIcon('<path d="M12 5v14M5 12h14"/>') + "</span>" +
+      '<span class="prod-cat-name">Nova categoria</span>' +
+      '<span class="prod-cat-count">adicionar outra</span></button>';
+
+    var list = state.products.filter(function(p){
+      if(searching){
+        var hay = normProdText([p.name, p.model, p.sku, p.description,
+          productCategoryName(p.category), productTypeOf(p), productBrandOf(p)].join(" "));
+        return q.split(" ").every(function(word){ return hay.indexOf(word) !== -1; });
+      }
+      return productCategoryName(p.category) === selectedProductCategory;
+    });
+    $("productsListTitle").textContent = searching
+      ? "Resultados da busca" : selectedProductCategory;
+    $("productsListSub").textContent = searching
+      ? list.length + (list.length === 1 ? " cadastro encontrado" : " cadastros encontrados") +
+        " em todas as categorias, organizados por categoria, tipo e marca."
+      : (counts[selectedProductCategory] || 0) +
+        ((counts[selectedProductCategory] || 0) === 1 ? " cadastro" : " cadastros") +
+        (isServiceCategory(selectedProductCategory)
+          ? " · organizados por tipo e marca" : " · organizados por marca e tipo") +
+        " · " + productCategoryMeta(selectedProductCategory).desc;
+    $("btnNewProductHere").textContent = "+ Cadastrar em " + selectedProductCategory;
+    $("productsList").innerHTML = renderProductTree(list, searching);
+    var showEmpty = list.length === 0;
+    $("productsEmpty").hidden = !showEmpty;
+    if(showEmpty){
+      if(searching){
+        $("productsEmptyTitle").textContent = "Nada encontrado nessa busca";
+        $("productsEmptyText").textContent = "Confira o modelo/marca ou limpe a busca para ver as categorias.";
+      } else if(state.products.length === 0){
+        $("productsEmptyTitle").textContent = "Nenhum produto ou serviço cadastrado ainda";
+        $("productsEmptyText").textContent = "A lista está zerada e pronta para recadastrar: toque em “+ Cadastrar em " +
+          selectedProductCategory + "”, escolha tipo e marca (ex.: Baterias · Samsung) e salve — ele já entra organizado no lugar certo.";
+      } else {
+        $("productsEmptyTitle").textContent = "Nada cadastrado em " + selectedProductCategory + " ainda";
+        $("productsEmptyText").textContent = "Toque em “+ Cadastrar em " + selectedProductCategory +
+          "” para cadastrar o primeiro, já organizado por " +
+          (isServiceCategory(selectedProductCategory) ? "tipo e marca." : "marca e tipo.");
+      }
+    }
+    refreshSaleItemOptions();
+    fillServiceItemOptions();
+  }
   $("productSearch").addEventListener("input", renderProducts);
-  $("productCategoryFilter").addEventListener("change", renderProducts);
-  function resetProductForm(){
+  $("prCategory").addEventListener("change", function(){
+    toggleNewCatalogInputs();
+    if($("prCategory").value === "__new__"){ $("prCategoryNew").focus(); }
+    else {
+      selectedProductCategory = productCategoryName($("prCategory").value);
+      fillProductTypeOptions(selectedProductCategory, "");
+    }
+    applyProductCategoryHints();
+    renderProducts();
+  });
+  $("prCategoryNew").addEventListener("input", applyProductCategoryHints);
+  $("prType").addEventListener("change", function(){
+    toggleNewCatalogInputs();
+    if($("prType").value === "__new__") $("prTypeNew").focus();
+  });
+  $("prBrand").addEventListener("change", function(){
+    toggleNewCatalogInputs();
+    if($("prBrand").value === "__new__") $("prBrandNew").focus();
+  });
+
+  /* adicionar marca / tipo / categoria sem precisar cadastrar produto junto */
+  function openCatalogAdd(kind){
+    catalogAddKind = kind;
+    var cat = selectedProductCategory;
+    var conf = {
+      category:{title:"Nova categoria de produto",
+        hint:"Ela ganha um ícone próprio aqui em Produtos, ao lado de Serviços, Acessórios, Peças e Celulares.",
+        label:"Nome da categoria", ph:"Ex.: Games, Relógios, Informática"},
+      brand:{title:"Nova marca",
+        hint:"A marca entra na lista do cadastro e passa a organizar os produtos dela automaticamente.",
+        label:"Nome da marca", ph:"Ex.: Samsung, Motorola, Xiaomi…"},
+      type:{title:"Novo tipo em " + cat,
+        hint:"O tipo entra na lista de " + cat + " e os cadastros dele ficam agrupados juntos.",
+        label:"Nome do tipo", ph:isServiceCategory(cat)
+          ? "Ex.: Troca de vidro, Banho químico" : "Ex.: o tipo do produto"}
+    }[kind];
+    if(!conf) return;
+    $("catalogAddTitle").textContent = conf.title;
+    $("catalogAddHint").textContent = conf.hint;
+    $("catalogAddLabel").textContent = conf.label;
+    $("catalogAddName").placeholder = conf.ph;
+    $("catalogAddName").value = "";
+    $("catalogAddBox").hidden = false;
+    $("catalogAddBox").scrollIntoView({behavior:"smooth", block:"center"});
+    $("catalogAddName").focus();
+  }
+  function closeCatalogAdd(){
+    catalogAddKind = null;
+    $("catalogAddBox").hidden = true;
+    $("catalogAddName").value = "";
+  }
+  function saveCatalogAdd(){
+    var name = $("catalogAddName").value.trim();
+    if(!name){ toast("Digite o nome para adicionar."); $("catalogAddName").focus(); return; }
+    var kind = catalogAddKind;
+    var saved = registerCatalogValue(kind, name, selectedProductCategory);
+    if(kind === "category") selectedProductCategory = saved;
+    closeCatalogAdd();
+    markDirty();
+    renderOrders();
+    if(kind === "category"){
+      fillProductCategoryOptions(saved);
+      fillProductTypeOptions(saved, "");
+      applyProductCategoryHints();
+      renderProducts();
+      toast("Categoria " + saved + " criada. Toque em “+ Cadastrar em " + saved + "” para usar.");
+    } else if(kind === "brand"){
+      fillProductBrandOptions(saved);
+      toggleNewCatalogInputs();
+      toast("Marca " + saved + " adicionada à lista do cadastro.");
+    } else if(kind === "type"){
+      fillProductTypeOptions(selectedProductCategory, saved);
+      toggleNewCatalogInputs();
+      toast("Tipo " + saved + " adicionado em " + selectedProductCategory + ".");
+    }
+  }
+  $("btnCatalogAddSave").addEventListener("click", saveCatalogAdd);
+  $("btnCatalogAddCancel").addEventListener("click", closeCatalogAdd);
+  $("catalogAddName").addEventListener("keydown", function(ev){
+    if(ev.key === "Enter"){ ev.preventDefault(); saveCatalogAdd(); }
+  });
+  $("tab-produtos").addEventListener("click", function(ev){
+    var catBtn = ev.target.closest("[data-prod-cat]");
+    if(catBtn){
+      selectedProductCategory = productCategoryName(catBtn.getAttribute("data-prod-cat"));
+      $("productSearch").value = "";
+      if(!editingProductId){
+        fillProductCategoryOptions(selectedProductCategory);
+        fillProductTypeOptions(selectedProductCategory, $("prType").value);
+        applyProductCategoryHints();
+      }
+      renderProducts();
+      $("productsListTitle").scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    var addBtn = ev.target.closest("[data-catalog-add]");
+    if(addBtn) openCatalogAdd(addBtn.getAttribute("data-catalog-add"));
+  });
+  $("btnNewProductHere").addEventListener("click", function(){
+    if(editingProductId) resetProductForm(selectedProductCategory);
+    else {
+      fillProductCategoryOptions(selectedProductCategory);
+      fillProductTypeOptions(selectedProductCategory, $("prType").value);
+      applyProductCategoryHints();
+    }
+    $("productFormBox").scrollIntoView({behavior:"smooth", block:"start"});
+    $("prModel").focus();
+  });
+
+  function resetProductForm(category){
     editingProductId = null;
     $("productForm").reset();
     $("prStock").value = ""; $("prMinStock").value = 2;
-    $("prCategory").value = "Serviço (tela + mão de obra)";
+    var cat = productCategoryName(category || selectedProductCategory);
+    fillProductCategoryOptions(cat);
+    fillProductTypeOptions(cat, "");
+    fillProductBrandOptions("");
+    $("prCategoryNew").value = ""; $("prTypeNew").value = ""; $("prBrandNew").value = "";
     applyProductCategoryHints();
-    $("productFormTitle").textContent = "Novo produto";
-    $("btnSaveProduct").textContent = "Salvar produto";
+    $("btnSaveProduct").textContent = "Salvar cadastro";
   }
-  $("btnCancelProduct").addEventListener("click", resetProductForm);
+  $("btnCancelProduct").addEventListener("click", function(){
+    resetProductForm(selectedProductCategory);
+  });
+  function resolveCatalogField(selectId, newId, label){
+    if($(selectId).value !== "__new__") return $(selectId).value;
+    var name = $(newId).value.trim();
+    if(!name){
+      toast("Digite o nome d" + label + " nova ou escolha uma da lista.");
+      $(newId).focus();
+      return null;
+    }
+    return name;
+  }
+  function composeProductName(category, type, brand, model){
+    var parts = [];
+    if(isServiceCategory(category)){
+      var verbs = {"Telas":"Troca de tela", "Baterias":"Troca de bateria",
+        "Conector de carga":"Troca de conector de carga", "Câmeras":"Troca de câmera",
+        "Tampa traseira":"Troca de tampa traseira", "Carcaça":"Troca de carcaça"};
+      parts.push(verbs[type] || type || "Serviço");
+    } else if(type && ["Smartphones","Notebooks","Outros"].indexOf(type) === -1){
+      parts.push(type.replace(/s$/, ""));
+    }
+    if(brand && brand !== "Sem marca / Universal") parts.push(brand.replace(" (iPhone)", ""));
+    if(model) parts.push(model);
+    return parts.join(" ").trim();
+  }
   $("productForm").addEventListener("submit", function(ev){
     ev.preventDefault();
-    var name = $("prName").value.trim();
-    if(!name){ toast("Informe o nome do produto."); $("prName").focus(); return; }
+    var categoryRaw = resolveCatalogField("prCategory", "prCategoryNew", "a categoria");
+    if(categoryRaw === null) return;
+    var typeRaw = resolveCatalogField("prType", "prTypeNew", "o tipo");
+    if(typeRaw === null) return;
+    var brandRaw = resolveCatalogField("prBrand", "prBrandNew", "a marca");
+    if(brandRaw === null) return;
     if($("prPrice").value === "" || num($("prPrice").value) < 0){
-      toast("Informe o preço de venda do produto."); $("prPrice").focus(); return;
+      toast("Informe o preço final."); $("prPrice").focus(); return;
     }
-    var isServiceCat = $("prCategory").value === "Serviço (tela + mão de obra)";
-    var data = {name:name, category:$("prCategory").value, sku:$("prSku").value.trim(),
+    var category = registerCatalogValue("category", categoryRaw);
+    var model = $("prModel").value.trim();
+    var name = $("prName").value.trim();
+    var brand = brandRaw ? registerCatalogValue("brand", brandRaw) : "";
+    var type = typeRaw ? registerCatalogValue("type", typeRaw, category) : "";
+    if(!brand) brand = inferProductBrand([name, model].join(" "));
+    if(!type) type = inferProductType(category, name) ||
+      (function(){ var t = allProductTypes(category); return t[t.length - 1]; })();
+    if(!name) name = composeProductName(category, type, brand, model);
+    if(!name){
+      toast("Informe o nome — ou preencha tipo, marca e modelo que eu monto o nome.");
+      $("prName").focus(); return;
+    }
+    var isServiceCat = isServiceCategory(category);
+    var data = {name:name, category:category, type:type, brand:brand, model:model,
+      sku:$("prSku").value.trim(),
       cost:num($("prCost").value), price:num($("prPrice").value),
-      /* serviço (tela + mão de obra): estoque opcional, sem alerta */
-      stock:isServiceCat
-        ? ($("prStock").value === "" ? null : Math.max(0, Math.round(num($("prStock").value))))
-        : Math.max(0, Math.round(num($("prStock").value))),
+      /* serviço: sem controle de estoque e sem alerta */
+      stock:isServiceCat ? null : Math.max(0, Math.round(num($("prStock").value))),
       minStock:isServiceCat ? null : Math.max(0, Math.round(num($("prMinStock").value))),
       controlStock:!isServiceCat,
       description:$("prDescription").value.trim()};
+    var wasEditing = !!editingProductId;
     if(editingProductId){
       var p = findProduct(editingProductId);
       if(p) Object.assign(p, data);
-      toast("Produto " + name + " atualizado e salvo.");
     } else {
       data.id = uid(); data.createdAt = todayISO();
       state.products.push(data);
-      toast(data.category === "Serviço (tela + mão de obra)"
-        ? "Serviço " + name + " cadastrado. Ele já aparece para escolher na criação da OS."
-        : "Produto " + name + " cadastrado e salvo.");
     }
-    markDirty(); resetProductForm(); renderOrders();
+    selectedProductCategory = category;
+    $("productSearch").value = "";
+    markDirty();
+    resetProductForm(category);
+    renderOrders();
+    $("productsListTitle").scrollIntoView({behavior:"smooth", block:"start"});
+    toast((wasEditing ? "Atualizado" : "Cadastrado") + " em " + category + " › " +
+      (isServiceCat
+        ? type + " › " + (brand || "Sem marca / Universal")
+        : (brand || "Sem marca / Universal") + " › " + type) +
+      ": " + name + " — " + money(data.price) + ".");
   });
   function startEditProduct(p){
     editingProductId = p.id;
-    $("prName").value = p.name || ""; $("prCategory").value = p.category || "Acessório";
+    var cat = productCategoryName(p.category);
+    selectedProductCategory = cat;
+    $("productSearch").value = "";
+    fillProductCategoryOptions(cat);
+    var brand = productBrandOf(p);
+    fillProductTypeOptions(cat, productTypeOf(p));
+    fillProductBrandOptions(brand === "Sem marca / Universal" ? "" : brand);
+    $("prCategoryNew").value = ""; $("prTypeNew").value = ""; $("prBrandNew").value = "";
+    $("prModel").value = p.model || "";
+    $("prName").value = p.name || "";
     $("prSku").value = p.sku || ""; $("prCost").value = p.cost || "";
     $("prPrice").value = p.price == null ? "" : p.price;
     $("prStock").value = p.stock == null ? "" : num(p.stock);
     $("prMinStock").value = p.minStock == null ? 2 : num(p.minStock);
     $("prDescription").value = p.description || "";
     applyProductCategoryHints();
-    $("productFormTitle").textContent = "Editar produto";
+    $("productFormTitle").textContent = "Editar cadastro — " + cat;
     $("btnSaveProduct").textContent = "Salvar alterações";
-    switchTab("produtos"); $("prName").focus();
+    switchTab("produtos");
+    renderProducts();
+    $("productFormBox").scrollIntoView({behavior:"smooth", block:"start"});
+    $("prName").focus();
   }
   $("productsList").addEventListener("click", function(ev){
     var btn = ev.target.closest("[data-paction]");
@@ -3706,21 +4468,45 @@
       toast(p.name + ": " + money(num(p.price)) + " já entrou na nova OS. Dá para alterar o valor.");
     }
     else if(action === "delete"){
-      askDelete("produto", p.id, "Excluir este produto?",
-        "Excluir " + p.name + " do cadastro? As vendas já feitas continuam no histórico e nos relatórios.");
+      askDelete("produto", p.id, "Excluir este cadastro?",
+        "Excluir " + p.name + " de " + productCategoryName(p.category) +
+        "? As OS e vendas já feitas continuam no histórico e nos relatórios.");
     }
   });
 
   /* ----- vendas ----- */
   function productOptions(selectedId){
-    return '<option value="">Selecione o produto</option>' + state.products
-      .filter(function(p){ return p.category !== "Serviço (tela + mão de obra)"; })
+    var cats = allProductCategories();
+    var list = state.products
+      .filter(function(p){ return !isServiceCategory(p.category); })
       .slice().sort(function(a,b){
-      return String(a.name || "").localeCompare(String(b.name || ""));
-    }).map(function(p){
-      return '<option value="' + esc(p.id) + '"' + (String(p.id) === String(selectedId) ? " selected" : "") + ">" +
+        var ca = cats.indexOf(productCategoryName(a.category));
+        var cb = cats.indexOf(productCategoryName(b.category));
+        if(ca !== cb) return ca - cb;
+        var byBrand = compareGroupLabels("brand", productCategoryName(a.category),
+          productBrandOf(a), productBrandOf(b));
+        if(byBrand) return byBrand;
+        var byType = compareGroupLabels("type", productCategoryName(a.category),
+          productTypeOf(a), productTypeOf(b));
+        if(byType) return byType;
+        return String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", {numeric:true});
+      });
+    var html = '<option value="">Selecione o produto</option>';
+    var lastGroup = null;
+    list.forEach(function(p){
+      var group = productCategoryName(p.category) + " › " + productBrandOf(p) +
+        " › " + productTypeOf(p);
+      if(group !== lastGroup){
+        if(lastGroup !== null) html += "</optgroup>";
+        html += '<optgroup label="' + esc(group) + '">';
+        lastGroup = group;
+      }
+      html += '<option value="' + esc(p.id) + '"' +
+        (String(p.id) === String(selectedId) ? " selected" : "") + ">" +
         esc(p.name) + " — " + money(num(p.price)) + " · estoque " + num(p.stock) + "</option>";
-    }).join("");
+    });
+    if(lastGroup !== null) html += "</optgroup>";
+    return html;
   }
   function refreshSaleItemOptions(){
     document.querySelectorAll(".sale-product").forEach(function(sel){
@@ -3807,7 +4593,7 @@
   function restockSale(v){
     (v.items || []).forEach(function(i){
       var p = findProduct(i.productId);
-      if(p && p.category !== "Serviço (tela + mão de obra)")
+      if(p && !isServiceCategory(p.category))
         p.stock = num(p.stock) + num(i.qty || 1);
     });
   }
@@ -3823,7 +4609,7 @@
     items.forEach(function(i){ need[i.productId] = (need[i.productId] || 0) + i.qty; });
     Object.keys(need).forEach(function(id){
       var p = findProduct(id);
-      if(p && p.category !== "Serviço (tela + mão de obra)" && need[id] > num(p.stock))
+      if(p && !isServiceCategory(p.category) && need[id] > num(p.stock))
         problem = p.name + " tem só " + num(p.stock) + " em estoque.";
     });
     if(problem){ toast(problem); return; }
@@ -3844,7 +4630,7 @@
       fiado:fiado, receivedAt: fiado ? "" : ($("saleDate").value || todayISO())};
     items.forEach(function(i){
       var p = findProduct(i.productId);
-      if(p && p.category !== "Serviço (tela + mão de obra)")
+      if(p && !isServiceCategory(p.category))
         p.stock = Math.max(0, num(p.stock) - i.qty);
     });
     state.sales.push(sale);
@@ -4141,7 +4927,7 @@
               display:byProduct[name].qty + "× · " + money(byProduct[name].revenue)};
           }));
       var low = state.products.filter(function(p){
-        return p.category !== "Serviço (tela + mão de obra)" && num(p.stock) <= num(p.minStock);
+        return !isServiceCategory(p.category) && num(p.stock) <= num(p.minStock);
       });
       if(low.length){
         html += "<h3>Estoque acabando (agora)</h3>" + low.map(function(p){
@@ -4527,7 +5313,7 @@
   });
 
   /* ---------- link de orçamento + quiz do cliente ---------- */
-  var QUOTE_CATEGORIES = ["Serviço (tela + mão de obra)", "Peça"];
+  var QUOTE_CATEGORIES = ["Serviços", "Peças", "Serviço (tela + mão de obra)", "Peça"];
   var quoteLinkGenerated = false;
   var lastQuoteLink = "";
 
@@ -4571,8 +5357,15 @@
 
   function quoteServicesFromState(){
     return state.products
-      .filter(function(pr){ return QUOTE_CATEGORIES.indexOf(pr.category) !== -1 && num(pr.price) > 0 && String(pr.name || "").trim(); })
-      .map(function(pr){ return {n:String(pr.name).trim(), p:num(pr.price), c:pr.category}; });
+      .filter(function(pr){
+        return QUOTE_CATEGORIES.indexOf(productCategoryName(pr.category)) !== -1 &&
+          num(pr.price) > 0 && String(pr.name || "").trim();
+      })
+      .map(function(pr){
+        return {n:String(pr.name).trim(), p:num(pr.price),
+          c:productCategoryName(pr.category), t:productTypeOf(pr),
+          b:productBrandOf(pr), m:String(pr.model || "").trim()};
+      });
   }
   function quoteDataFromState(){
     return {
@@ -4597,7 +5390,7 @@
     var payload = {
       v:2,
       e:[data.company.name, data.company.phone, data.company.city],
-      s:data.services.map(function(sv){ return [sv.n, sv.p, sv.c]; }),
+      s:data.services.map(function(sv){ return [sv.n, sv.p, sv.c, sv.t || "", sv.b || "", sv.m || ""]; }),
       b:data.customBrands || [],
       m:data.customModels || {},
       o:data.owner || ""
@@ -4616,7 +5409,8 @@
       return {
         company:{ name:String(e[0] || "Assistência Técnica"), phone:String(e[1] || ""), city:String(e[2] || "") },
         services: payload.s.filter(function(x){ return Array.isArray(x) && x[0] && num(x[1]) > 0; })
-          .map(function(x){ return {n:String(x[0]), p:num(x[1]), c:String(x[2] || "")}; }),
+          .map(function(x){ return {n:String(x[0]), p:num(x[1]), c:String(x[2] || ""),
+            t:String(x[3] || ""), b:String(x[4] || ""), m:String(x[5] || "")}; }),
         customBrands: Array.isArray(payload.b) ? payload.b.filter(function(x){ return typeof x === "string"; }) : [],
         customModels: (payload.m && typeof payload.m === "object") ? payload.m : {},
         owner: /^[0-9a-fA-F-]{36}$/.test(String(payload.o || "")) ? String(payload.o) : ""
@@ -5199,7 +5993,7 @@
     var distinctive = modelTokens.filter(function(t){ return /\d/.test(t); });
     var scored = [];
     (quiz.data.services || []).forEach(function(sv){
-      var nameNorm = normText(sv.n);
+      var nameNorm = normText([sv.n, sv.t, sv.b, sv.m].join(" "));
       var nameTokens = nameNorm.split(" ");
       var padded = " " + nameNorm + " ";
       var keyHit = !problem || problem.id === "outro" || (problem.keys || []).some(function(k){
@@ -5232,7 +6026,7 @@
         }
       }
       if(brandHit) score += 10;
-      if(sv.c === "Serviço (tela + mão de obra)") score += 5;
+      if(isServiceCategory(sv.c)) score += 5;
       scored.push({n:sv.n, p:sv.p, c:sv.c, score:score});
     });
     scored.sort(function(a, b){ return b.score - a.score || a.p - b.p; });
