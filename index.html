@@ -889,6 +889,7 @@
         <div class="field"><label for="fPhone">WhatsApp * <span class="sub">(com DDD)</span></label><input type="tel" id="fPhone" placeholder="(99) 99999-9999" autocomplete="off" /></div>
         <div class="field"><label for="fEmail">E-mail <span class="sub">(opcional)</span></label><input type="email" id="fEmail" placeholder="cliente@email.com" autocomplete="off" /></div>
         <div class="field"><label for="fDoc">CPF/CNPJ <span class="sub">(opcional)</span></label><input type="text" id="fDoc" placeholder="Somente se quiser registrar" autocomplete="off" /></div>
+        <div class="field span2"><label for="fAddress">Endereço do cliente <span class="sub">(opcional — fica salvo no cadastro do cliente)</span></label><input type="text" id="fAddress" placeholder="Rua, número, bairro" autocomplete="off" /></div>
       </div>
 
       <h3>Aparelho</h3>
@@ -976,6 +977,7 @@
         <div class="field"><label for="fWarrantyDays">Garantia (dias)</label><input type="number" id="fWarrantyDays" min="0" step="1" value="90" /></div>
         <div class="field"><label for="fEntry">Data de entrada</label><input type="date" id="fEntry" /></div>
         <div class="field"><label for="fForecast">Previsão de entrega</label><input type="date" id="fForecast" /></div>
+        <div class="field"><label for="fForecastTime">Hora prevista <span class="sub">(para o alerta de entrega)</span></label><input type="time" id="fForecastTime" value="18:00" /></div>
         <div class="field"><label for="fDelivery">Data de entrega</label><input type="date" id="fDelivery" /></div>
       </div>
 
@@ -1048,7 +1050,7 @@
   <!-- ================= PRODUTOS ================= -->
   <section class="panel" id="tab-produtos" role="tabpanel" hidden>
     <h2>Produtos</h2>
-    <p class="hint">Cadastre aqui as <b>telas e serviços já com a mão de obra</b> (ex.: “Tela Galaxy A54 já instalada — R$ 450”) para escolher na hora de criar a OS: o valor entra automático e dá para ajustar na OS. Acessórios e peças para venda têm custo, preço e estoque, que baixa sozinho a cada venda.</p>
+    <p class="hint">Cadastre aqui as <b>telas e serviços já com a mão de obra</b> (ex.: “Tela Galaxy A54 já instalada — R$ 450”) para escolher na hora de criar a OS: o valor entra automático e dá para ajustar na OS. Acessórios e peças para venda têm custo, preço e estoque, que baixa sozinho a cada venda. <b>Serviço (tela + mão de obra) não controla estoque e não gera alerta de estoque baixo</b> — é só cadastrar nome, custo e preço final.</p>
     <div class="form-box">
       <h3 id="productFormTitle">Novo produto</h3>
       <form id="productForm" novalidate>
@@ -1060,8 +1062,9 @@
           <div class="field"><label for="prSku">Código / SKU <span class="sub">(opcional)</span></label><input type="text" id="prSku" placeholder="Ex.: CAP-A54-01" autocomplete="off" /></div>
           <div class="field"><label for="prCost">Custo (R$)</label><input type="number" id="prCost" min="0" step="0.01" placeholder="0,00" /></div>
           <div class="field"><label for="prPrice">Preço final (R$) * <span class="sub">(serviço: já com mão de obra)</span></label><input type="number" id="prPrice" min="0" step="0.01" placeholder="0,00" /></div>
-          <div class="field"><label for="prStock">Estoque atual</label><input type="number" id="prStock" min="0" step="1" value="0" /></div>
-          <div class="field"><label for="prMinStock">Estoque mínimo <span class="sub">(alerta)</span></label><input type="number" id="prMinStock" min="0" step="1" value="2" /></div>
+          <div class="field" id="prStockField"><label for="prStock">Estoque atual</label><input type="number" id="prStock" min="0" step="1" placeholder="0" /></div>
+          <div class="field" id="prMinStockField"><label for="prMinStock">Estoque mínimo <span class="sub">(alerta)</span></label><input type="number" id="prMinStock" min="0" step="1" value="2" /></div>
+          <div class="field span3" id="prStockNote" hidden><p class="hint" style="margin:0"><b>Serviço (tela + mão de obra): estoque opcional.</b> Não controla estoque e <b>nunca gera alerta</b> de estoque baixo ou zerado — pode cadastrar e usar na OS sem ter a tela em estoque.</p></div>
           <div class="field span3"><label for="prDescription">Descrição <span class="sub">(opcional)</span></label><textarea id="prDescription" placeholder="Detalhes do produto, compatibilidade, garantia…"></textarea></div>
         </div>
         <div class="form-actions">
@@ -1235,6 +1238,7 @@
       <button class="config-item" type="button" data-cfg-go="cfgEmpresa"><span class="ci-tile tile-bancada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><span><b>Dados da empresa</b><span>Nome, endereço, telefone, CNPJ e cor do documento</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgLogo"><span class="ci-tile tile-produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span><b>Logo</b><span>Imagem que sai no documento impresso</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgGarantia"><span class="ci-tile tile-os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span><span><b>Garantia e WhatsApp</b><span>Texto do termo e modelo da mensagem ao cliente</span></span></button>
+      <button class="config-item" type="button" data-cfg-go="cfgNotificacoes"><span class="ci-tile tile-os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><span><b>Notificações de entrega</b><span>Alerta antes da entrega e de serviço atrasado</span></span></button>
       <button class="config-item" type="button" data-cfg-go="cfgBackup"><span class="ci-tile tile-config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span><span><b>Backup e ajustes</b><span>Garantia padrão, marcas cadastradas e cópia de segurança</span></span></button>
     </div>
 
@@ -1285,6 +1289,34 @@
         </div>
         <div id="simList"></div>
       </div>
+    </div>
+
+    <div class="account-box" id="cfgNotificacoes">
+      <h3>Notificações de entrega</h3>
+      <p class="hint">O sistema avisa <b>antes da hora prevista de entrega</b> de cada OS aberta (e também se o serviço <b>atrasar</b>). A previsão é a data + <b>hora prevista</b> que você coloca na OS. No <b>app Android</b>, a notificação chega <b>mesmo com o app fechado</b> (a permissão é pedida no app). No <b>navegador</b>, o aviso só chega com o sistema <b>aberto</b> e com a permissão liberada abaixo.</p>
+      <div class="grid">
+        <div class="field"><label for="cfgNotifEnabled">Alerta de entrega / serviço atrasado</label>
+          <select id="cfgNotifEnabled">
+            <option value="1">Ativado</option>
+            <option value="0">Desativado</option>
+          </select>
+        </div>
+        <div class="field"><label for="cfgNotifLead">Avisar com antecedência de</label>
+          <select id="cfgNotifLead">
+            <option value="1">1 hora antes</option>
+            <option value="2">2 horas antes</option>
+            <option value="3">3 horas antes (padrão)</option>
+            <option value="6">6 horas antes</option>
+            <option value="12">12 horas antes</option>
+            <option value="24">24 horas antes</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="btnNotifPermission" type="button">Permitir notificações neste navegador</button>
+        <span class="hint" id="cfgNotifStatus" style="margin:0"></span>
+      </div>
+      <div id="cfgNotifList" style="margin-top:12px"></div>
     </div>
 
     <h3 id="cfgEmpresa">Dados da empresa</h3>
@@ -1468,14 +1500,15 @@
     trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
   };
   function isOverdue(o){
-    return !!o.forecast && o.forecast < todayISO() &&
+    var dt = forecastDateTime(o);
+    return !!dt && dt.getTime() < Date.now() &&
       o.status !== "Entregue" && o.status !== "Cancelado";
   }
   function daysLate(o){
     if(!isOverdue(o)) return 0;
     var a = o.forecast.split("-"), b = todayISO().split("-");
     var ms = new Date(+b[0], +b[1]-1, +b[2]) - new Date(+a[0], +a[1]-1, +a[2]);
-    return Math.max(1, Math.round(ms / 86400000));
+    return Math.max(0, Math.round(ms / 86400000));
   }
   function orderVisual(o){
     var label = isOverdue(o) ? "Atrasado" : (o.status || "Recebido");
@@ -1563,6 +1596,27 @@
     return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
   }
   function deviceName(o){ return [o.brand, o.model].filter(Boolean).join(" ") || o.type; }
+  /* previsão de entrega com hora: OS antiga só com data vale às 18:00 */
+  function forecastTimeOf(o){
+    return /^\d{2}:\d{2}$/.test(String((o && o.forecastTime) || "")) ? o.forecastTime : "18:00";
+  }
+  function forecastDateTime(o){
+    if(!o || !/^\d{4}-\d{2}-\d{2}$/.test(String(o.forecast || ""))) return null;
+    var d = o.forecast.split("-"), t = forecastTimeOf(o).split(":");
+    return new Date(+d[0], +d[1] - 1, +d[2], +t[0], +t[1], 0, 0);
+  }
+  function fmtForecast(o){
+    if(!o || !o.forecast) return "";
+    return fmtDate(o.forecast) + (o.forecastTime ? " às " + forecastTimeOf(o) : "");
+  }
+  function orderClientAddress(o){
+    if(o && o.clientAddress) return o.clientAddress;
+    var c = null;
+    if(o && o.clientId && typeof findClient === "function") c = findClient(o.clientId);
+    if(!c && o && o.phone && typeof digitsOf === "function")
+      c = state.clients.filter(function(x){ return digitsOf(x.phone) === digitsOf(o.phone); })[0];
+    return (c && c.address) || "";
+  }
   function totals(o){
     var service;
     if(o.itemValue != null && o.itemValue !== "" || o.itemName){
@@ -1603,7 +1657,8 @@
       nextSaleNumber: 1,
       customBrands: [],
       customModels: {},
-      settings: { warrantyDays: 90, publicUrl: "https://osora.pages.dev/" },
+      settings: { warrantyDays: 90, publicUrl: "https://osora.pages.dev/",
+        notifications: { enabled: true, leadHours: 3 } },
       finance: defaultFinance(),
       savedAt: 0
     };
@@ -1657,6 +1712,13 @@
         s.settings.publicUrl = /^https?:\/\/(leopessoatrd-prog\.github\.io\/LEO-ASSISTENCIA|leoassistencia\.pages\.dev)\/?$/i.test(savedPublicUrl)
           ? "https://osora.pages.dev/"
           : savedPublicUrl;
+      }
+      /* notificações de entrega: dados antigos ganham o padrão (ativado, 3h) */
+      if(raw.settings.notifications && typeof raw.settings.notifications === "object"){
+        var rn = raw.settings.notifications;
+        if(typeof rn.enabled === "boolean") s.settings.notifications.enabled = rn.enabled;
+        if([1,2,3,6,12,24].indexOf(Math.round(+rn.leadHours)) !== -1)
+          s.settings.notifications.leadHours = Math.round(+rn.leadHours);
       }
     }
     s.company.accent = safeAccent(s.company.accent);
@@ -1750,6 +1812,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       lastLocalFingerprint = fp;
+      if(changed && typeof syncDeliveryAlerts === "function") syncDeliveryAlerts();
       if(changed && typeof scheduleCloudPush === "function") scheduleCloudPush();
       else if(typeof refreshSyncPill === "function") refreshSyncPill();
       else {
@@ -1792,7 +1855,7 @@
     ["inicio","bancada","os","clientes","produtos","vendas","relatorios","financeiro","empresa"].forEach(function(n){ $("tab-" + n).hidden = n !== name; });
     if(name === "relatorios") renderReports();
     if(name === "financeiro"){ fillFinanceForm(); renderFinanceiro(); }
-    if(name === "empresa") loadSimulations(false);
+    if(name === "empresa"){ loadSimulations(false); if(typeof fillNotifForm === "function") fillNotifForm(); }
     window.scrollTo({top:0, behavior:"smooth"});
   }
   document.querySelectorAll(".tab").forEach(function(t){
@@ -1844,6 +1907,7 @@
     $("warrantyText").value = state.warranty;
     $("cfgWarrantyDays").value = state.settings.warrantyDays;
     $("cfgPublicUrl").value = state.settings.publicUrl || "";
+    if(typeof fillNotifForm === "function") fillNotifForm();
     $("whatsappText").value = state.whatsapp;
     renderBrand();
   }
@@ -2008,7 +2072,7 @@
           ' <span class="count">· ' + groupCounts[v.label] + (groupCounts[v.label] === 1 ? " serviço" : " serviços") + "</span></div>";
       }
       var meta = ["Entrada " + fmtDate(o.entry),
-        o.forecast ? "Prev. " + fmtDate(o.forecast) : "",
+        o.forecast ? "Prev. " + fmtForecast(o) : "",
         o.status === "Entregue" && o.delivery ? "Entregue " + fmtDate(o.delivery) : ""]
         .filter(Boolean).join(" · ");
       var osLabel = "OS-" + String(o.number).padStart(4,"0");
@@ -2022,7 +2086,7 @@
             '<div class="order-status">' + esc(o.status) +
             (o.priority === "Urgente" && o.status !== "Entregue" && o.status !== "Cancelado" ? " · Urgente" : "") + "</div></span>" +
           "</div>" +
-          (v.late ? '<span class="late-tag">Atrasado há ' + daysLate(o) + (daysLate(o) === 1 ? " dia" : " dias") + "</span>" : "") +
+          (v.late ? '<span class="late-tag">' + (daysLate(o) === 0 ? "Atrasado hoje" : "Atrasado há " + daysLate(o) + (daysLate(o) === 1 ? " dia" : " dias")) + "</span>" : "") +
           '<div class="who"><b title="' + esc(o.client) + '">' + esc(o.client) + "</b>" +
             '<span title="' + esc(o.type + " — " + deviceName(o)) + '">' + esc(deviceName(o)) + "</span></div>" +
         "</div>" +
@@ -2376,6 +2440,7 @@
     $("fStatus").value = "Recebido"; $("fPriority").value = "Normal";
     $("fReceiveState").value = "recebido";
     $("fWarrantyDays").value = state.settings.warrantyDays; $("fEntry").value = todayISO();
+    $("fForecastTime").value = "18:00";
     $("formTitle").textContent = "Nova ordem de serviço";
     $("tabOsLabel").textContent = "Nova OS";
     $("btnSaveOrder").textContent = "Salvar OS";
@@ -2386,6 +2451,7 @@
     editingId = o.id;
     $("fClient").value = o.client || ""; $("fPhone").value = o.phone || "";
     $("fEmail").value = o.email || ""; $("fDoc").value = o.doc || "";
+    $("fAddress").value = orderClientAddress(o);
     fillClientSelects(); $("fClientSelect").value = o.clientId || "";
     $("fType").value = o.type || "Celular"; applyTypeHints();
     fillBrandOptions(o.brand || ""); fillModelOptions(o.model || "");
@@ -2415,6 +2481,7 @@
     $("fStatus").value = o.status || "Recebido"; $("fPriority").value = o.priority || "Normal";
     $("fWarrantyDays").value = o.warrantyDays == null ? 90 : o.warrantyDays;
     $("fEntry").value = o.entry || todayISO(); $("fForecast").value = o.forecast || "";
+    $("fForecastTime").value = o.forecast ? forecastTimeOf(o) : "18:00";
     $("fDelivery").value = o.delivery || "";
     $("fDiscount").value = o.discount || ""; $("fPaid").value = o.paid || "";
     $("fReceiveState").value = o.fiado === true ? "fiado" : "recebido";
@@ -2439,13 +2506,15 @@
     var clientExisted = state.clients.some(function(c){
       return c.phone.replace(/\D/g,"") === phone.replace(/\D/g,"");
     });
-    var linkedClient = upsertClient(client, phone, $("fEmail").value.trim(), $("fDoc").value.trim(), "", "", "");
+    var linkedClient = upsertClient(client, phone, $("fEmail").value.trim(), $("fDoc").value.trim(),
+      $("fAddress").value.trim(), "", "");
     registerBrandModel(brand, model);
     var serviceItem = currentServiceItem();
     var passType = $("fPasswordType").value;
     var data = {
       clientId: linkedClient ? linkedClient.id : "",
       client: client, phone: phone, email: $("fEmail").value.trim(), doc: $("fDoc").value.trim(),
+      clientAddress: $("fAddress").value.trim() || (linkedClient ? linkedClient.address || "" : ""),
       type: $("fType").value, brand: brand, model: model,
       serial: $("fSerial").value.trim(),
       passwordType: passType,
@@ -2458,7 +2527,9 @@
       partCost: num($("fPartCost").value), freight: num($("fFreight").value),
       status: $("fStatus").value, priority: $("fPriority").value,
       warrantyDays: num($("fWarrantyDays").value),
-      entry: $("fEntry").value || todayISO(), forecast: $("fForecast").value, delivery: $("fDelivery").value,
+      entry: $("fEntry").value || todayISO(), forecast: $("fForecast").value,
+      forecastTime: $("fForecast").value ? ($("fForecastTime").value || "18:00") : "",
+      delivery: $("fDelivery").value,
       discount: num($("fDiscount").value), paid: num($("fPaid").value),
       fiado: $("fReceiveState").value === "fiado",
       clientNotes: $("fClientNotes").value.trim(), internalNotes: $("fInternalNotes").value.trim()
@@ -2511,7 +2582,7 @@
       cliente: o.client, aparelho: deviceName(o),
       os: "OS-" + String(o.number).padStart(4,"0"),
       status: o.status, total: money(t.total), saldo: money(t.balance),
-      previsao: o.forecast ? fmtDate(o.forecast) : "a combinar",
+      previsao: o.forecast ? fmtForecast(o) : "a combinar",
       dias: o.warrantyDays == null ? 90 : o.warrantyDays,
       data: fmtDate(o.delivery || todayISO())
     };
@@ -2698,7 +2769,8 @@
       {s: o.client, bold: true},
       {s: "WhatsApp: " + o.phone},
       o.email ? {s: "E-mail: " + o.email} : null,
-      o.doc ? {s: "CPF/CNPJ: " + o.doc} : null
+      o.doc ? {s: "CPF/CNPJ: " + o.doc} : null,
+      orderClientAddress(o) ? {s: "Endereço: " + orderClientAddress(o)} : null
     ].filter(Boolean));
     var deviceLines = boxLines([
       {s: o.type + " — " + deviceName(o), bold: true},
@@ -2706,7 +2778,7 @@
       {s: "Senha informada: " + (o.passwordType === "padrao" ? (o.pattern ? "Sim (padrão/desenho)" : "Não")
         : o.passwordType === "sem" ? "Sem senha" : (o.password ? "Sim" : "Não"))},
       o.accessories ? {s: "Acessórios: " + o.accessories} : null,
-      {s: "Entrada: " + fmtDate(o.entry) + (o.forecast ? " · Previsão: " + fmtDate(o.forecast) : "") +
+      {s: "Entrada: " + fmtDate(o.entry) + (o.forecast ? " · Previsão: " + fmtForecast(o) : "") +
         (o.delivery ? " · Entrega: " + fmtDate(o.delivery) : "")}
     ].filter(Boolean));
     var boxH = 26 + Math.max(clientLines.length, deviceLines.length) * 14 + 9;
@@ -2996,14 +3068,15 @@
         "<p><b>" + esc(o.client) + "</b></p>" +
         "<p>WhatsApp: " + esc(o.phone) + "</p>" +
         (o.email ? "<p>E-mail: " + esc(o.email) + "</p>" : "") +
-        (o.doc ? "<p>CPF/CNPJ: " + esc(o.doc) + "</p>" : "") + "</div>" +
+        (o.doc ? "<p>CPF/CNPJ: " + esc(o.doc) + "</p>" : "") +
+        (orderClientAddress(o) ? "<p>Endereço: " + esc(orderClientAddress(o)) + "</p>" : "") + "</div>" +
       '<div class="box"><h3>Aparelho</h3>' +
         "<p><b>" + esc(o.type) + " — " + esc(deviceName(o)) + "</b></p>" +
         (o.serial ? "<p>Série/IMEI: " + esc(o.serial) + "</p>" : "") +
         "<p>Senha informada: " + (o.passwordType === "padrao" ? (o.pattern ? "Sim (padrão/desenho)" : "Não")
           : o.passwordType === "sem" ? "Sem senha" : (o.password ? "Sim" : "Não")) + "</p>" +
         (o.accessories ? "<p>Acessórios: " + esc(o.accessories) + "</p>" : "") +
-        "<p>Entrada: " + fmtDate(o.entry) + (o.forecast ? " · Previsão: " + fmtDate(o.forecast) : "") +
+        "<p>Entrada: " + fmtDate(o.entry) + (o.forecast ? " · Previsão: " + fmtForecast(o) : "") +
         (o.delivery ? " · Entrega: " + fmtDate(o.delivery) : "") + "</p></div>" +
     "</div>" +
     (o.condition ? "<section><h3>Estado na entrada</h3><p>" + esc(o.condition) + "</p></section>" : "") +
@@ -3123,7 +3196,7 @@
         if(!raw || (!Array.isArray(raw.orders) && !raw.company && !Array.isArray(raw.clients))) throw new Error("formato");
         state = normalize(raw);
         fillCompanyForm(); resetForm(); resetClientForm(); resetProductForm(); resetSaleForm();
-        renderOrders(); persistNow();
+        renderOrders(); persistNow(); syncDeliveryAlerts();
         toast("Backup importado: " + state.orders.length + " OS, " + state.clients.length + " cliente(s), " +
           state.products.length + " produto(s) e " + state.sales.length + " venda(s).");
       } catch(e){
@@ -3181,6 +3254,156 @@
     });
   });
 
+
+  /* ----- notificações de entrega (configurável) -----
+     Para cada OS aberta com previsão (data + hora), o alerta dispara
+     "leadHours" antes; OS já atrasada alerta na hora. No app Android, a
+     ponte window.OSORAAndroid.agendarAlertas(json) agenda a notificação
+     mesmo com o app fechado. No navegador, usa a Notification API com o
+     sistema aberto, checando a cada minuto sem duplicar o mesmo alerta. */
+  var notifiedDeliveryAlerts = {};
+  function notifConfig(){
+    if(!state.settings.notifications || typeof state.settings.notifications !== "object")
+      state.settings.notifications = { enabled: true, leadHours: 3 };
+    return state.settings.notifications;
+  }
+  function buildDeliveryAlerts(nowMs){
+    var cfg = notifConfig();
+    var lead = [1,2,3,6,12,24].indexOf(Math.round(+cfg.leadHours)) !== -1
+      ? Math.round(+cfg.leadHours) : 3;
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    var alertas = [];
+    if(cfg.enabled){
+      state.orders
+        .filter(function(o){
+          return o.status !== "Entregue" && o.status !== "Cancelado" && forecastDateTime(o);
+        })
+        .sort(function(a,b){ return forecastDateTime(a) - forecastDateTime(b); })
+        .forEach(function(o){
+          var dt = forecastDateTime(o).getTime();
+          var osLabel = "OS-" + String(o.number).padStart(4,"0");
+          var texto = (o.client || "Cliente") + " \u2022 " + deviceName(o) +
+            " \u2022 previs\u00e3o " + fmtDate(o.forecast) + " \u00e0s " + forecastTimeOf(o);
+          if(dt < now){
+            alertas.push({ id: "os-" + o.id,
+              titulo: "Servi\u00e7o atrasado: " + osLabel,
+              texto: texto, quando: now + 60000 });
+          } else {
+            alertas.push({ id: "os-" + o.id,
+              titulo: "Entrega em " + lead + "h: " + osLabel,
+              texto: texto,
+              quando: Math.max(dt - lead * 3600000, now + 60000) });
+          }
+        });
+    }
+    return { ativo: !!cfg.enabled, antecedenciaHoras: lead, alertas: alertas };
+  }
+  function hasAndroidBridge(){
+    return !!(window.OSORAAndroid &&
+      typeof window.OSORAAndroid.agendarAlertas === "function");
+  }
+  function checkBrowserDeliveryAlerts(){
+    if(hasAndroidBridge()) return;
+    var cfg = notifConfig();
+    if(!cfg.enabled) return;
+    if(!("Notification" in window) || Notification.permission !== "granted") return;
+    var payload = buildDeliveryAlerts();
+    var now = Date.now();
+    payload.alertas.forEach(function(a){
+      if(a.quando > now + 60000) return; /* ainda não é a hora do alerta */
+      var o = state.orders.filter(function(x){ return "os-" + x.id === a.id; })[0];
+      var key = a.id + "|" + (o ? o.forecast + " " + forecastTimeOf(o) : "") +
+        "|" + payload.antecedenciaHoras + "|" +
+        (a.titulo.indexOf("atrasado") !== -1 ? "atrasado" : "entrega");
+      if(notifiedDeliveryAlerts[key]) return;
+      notifiedDeliveryAlerts[key] = true;
+      try { new Notification(a.titulo, { body: a.texto, tag: key }); } catch(e){}
+    });
+  }
+  function renderNotifStatus(){
+    var statusEl = $("cfgNotifStatus"), listEl = $("cfgNotifList"),
+        btn = $("btnNotifPermission");
+    if(!statusEl || !listEl) return;
+    var cfg = notifConfig();
+    if(hasAndroidBridge()){
+      if(btn) btn.hidden = true;
+      statusEl.textContent = "App Android conectado: a notifica\u00e7\u00e3o chega mesmo com o app fechado.";
+    } else if(!("Notification" in window)){
+      if(btn) btn.hidden = true;
+      statusEl.textContent = "Este navegador n\u00e3o suporta notifica\u00e7\u00f5es \u2014 no app Android o alerta chega com o app fechado.";
+    } else {
+      if(btn) btn.hidden = Notification.permission === "granted";
+      statusEl.textContent = Notification.permission === "granted"
+        ? "Notifica\u00e7\u00f5es permitidas neste navegador (chegam com o sistema aberto)."
+        : Notification.permission === "denied"
+          ? "Notifica\u00e7\u00f5es bloqueadas neste navegador \u2014 libere nas configura\u00e7\u00f5es do navegador, ou use o app Android."
+          : "No navegador, toque ao lado para permitir o aviso (s\u00f3 com o sistema aberto).";
+    }
+    if(!cfg.enabled){
+      listEl.innerHTML = '<p class="hint" style="margin:0">Alertas desativados \u2014 nenhuma notifica\u00e7\u00e3o ser\u00e1 enviada.</p>';
+      return;
+    }
+    var payload = buildDeliveryAlerts();
+    if(!payload.alertas.length){
+      listEl.innerHTML = '<p class="hint" style="margin:0">Nenhuma OS aberta com previs\u00e3o de entrega \u2014 nada para alertar agora. Coloque data e hora prevista na OS para o alerta funcionar.</p>';
+      return;
+    }
+    listEl.innerHTML = '<p class="hint" style="margin:0 0 6px"><b>Alertas programados:</b></p>' +
+      payload.alertas.map(function(a){
+        var quandoTxt = a.titulo.indexOf("atrasado") !== -1
+          ? "alerta imediato"
+          : "alerta em " + new Date(a.quando).toLocaleString("pt-BR",
+              {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+        return '<div class="item-meta" style="margin:2px 0">\u2022 <b>' + esc(a.titulo) +
+          "</b> \u2014 " + esc(a.texto) + " (" + quandoTxt + ")</div>";
+      }).join("");
+  }
+  function fillNotifForm(){
+    var cfg = notifConfig();
+    if($("cfgNotifEnabled")) $("cfgNotifEnabled").value = cfg.enabled ? "1" : "0";
+    if($("cfgNotifLead")) $("cfgNotifLead").value = String(cfg.leadHours || 3);
+    renderNotifStatus();
+  }
+  function syncDeliveryAlerts(){
+    var payload = buildDeliveryAlerts();
+    if(hasAndroidBridge()){
+      try { window.OSORAAndroid.agendarAlertas(JSON.stringify(payload)); } catch(e){}
+    } else {
+      checkBrowserDeliveryAlerts();
+    }
+    renderNotifStatus();
+    return payload;
+  }
+  $("cfgNotifEnabled").addEventListener("change", function(){
+    notifConfig().enabled = $("cfgNotifEnabled").value === "1";
+    markDirty(); syncDeliveryAlerts();
+    toast(notifConfig().enabled
+      ? "Alerta de entrega ativado: aviso " + notifConfig().leadHours + "h antes da previs\u00e3o e se atrasar."
+      : "Alerta de entrega desativado.");
+  });
+  $("cfgNotifLead").addEventListener("change", function(){
+    notifConfig().leadHours = Math.round(+$("cfgNotifLead").value) || 3;
+    markDirty(); syncDeliveryAlerts();
+    toast("Anteced\u00eancia do alerta: " + notifConfig().leadHours + "h antes da entrega prevista.");
+  });
+  $("btnNotifPermission").addEventListener("click", function(){
+    if(!("Notification" in window)){
+      toast("Este navegador n\u00e3o suporta notifica\u00e7\u00f5es. No app Android o alerta chega com o app fechado.");
+      return;
+    }
+    Notification.requestPermission().then(function(perm){
+      renderNotifStatus();
+      if(perm === "granted"){
+        toast("Notifica\u00e7\u00f5es permitidas neste navegador.");
+        checkBrowserDeliveryAlerts();
+      } else {
+        toast("Permiss\u00e3o n\u00e3o concedida \u2014 o aviso do navegador fica desligado. No app Android ele funciona com o app fechado.");
+      }
+    }).catch(function(){ renderNotifStatus(); });
+  });
+  /* navegador: confere a cada minuto (no Android quem agenda \u00e9 o app) */
+  setInterval(checkBrowserDeliveryAlerts, 60000);
+
   /* ----- clientes ----- */
   var editingClientId = null;
   function upsertClient(name, phone, email, doc, address, city, notes){
@@ -3220,6 +3443,7 @@
     if(!c) return;
     $("fClient").value = c.name || ""; $("fPhone").value = c.phone || "";
     $("fEmail").value = c.email || ""; $("fDoc").value = c.doc || "";
+    $("fAddress").value = c.address || "";
     toast("Cliente " + c.name + " preenchido na OS.");
   });
   $("saleClientSelect").addEventListener("change", function(){
@@ -3250,7 +3474,7 @@
       return String(a.name || "").localeCompare(String(b.name || ""));
     }).filter(function(c){
       if(!q) return true;
-      return [c.name, c.phone, c.email, c.city, c.doc].join(" ").toLowerCase().indexOf(q) !== -1;
+      return [c.name, c.phone, c.email, c.city, c.doc, c.address].join(" ").toLowerCase().indexOf(q) !== -1;
     });
     $("clientsEmpty").hidden = list.length > 0;
     $("clientsList").innerHTML = list.map(function(c){
@@ -3329,6 +3553,7 @@
       fillClientSelects(); $("fClientSelect").value = c.id;
       $("fClient").value = c.name || ""; $("fPhone").value = c.phone || "";
       $("fEmail").value = c.email || ""; $("fDoc").value = c.doc || "";
+      $("fAddress").value = c.address || "";
       $("fModel").focus();
     }
     else if(action === "whats"){
@@ -3362,6 +3587,7 @@
       var low = !isService && stock <= min;
       var margin = num(p.price) - num(p.cost);
       var meta = [p.category, p.sku ? "Cód. " + p.sku : "",
+        isService ? "sem controle de estoque" : "",
         "Custo " + money(num(p.cost)), "Margem " + money(margin)].filter(Boolean).join(" · ");
       return '<article class="item"><div>' +
         '<div class="item-head"><span class="item-title">' + esc(p.name) + "</span>" +
@@ -3386,13 +3612,21 @@
     refreshSaleItemOptions();
     fillServiceItemOptions();
   }
+  function applyProductCategoryHints(){
+    var isService = $("prCategory").value === "Serviço (tela + mão de obra)";
+    $("prStockField").hidden = isService;
+    $("prMinStockField").hidden = isService;
+    $("prStockNote").hidden = !isService;
+  }
+  $("prCategory").addEventListener("change", applyProductCategoryHints);
   $("productSearch").addEventListener("input", renderProducts);
   $("productCategoryFilter").addEventListener("change", renderProducts);
   function resetProductForm(){
     editingProductId = null;
     $("productForm").reset();
-    $("prStock").value = 0; $("prMinStock").value = 2;
+    $("prStock").value = ""; $("prMinStock").value = 2;
     $("prCategory").value = "Serviço (tela + mão de obra)";
+    applyProductCategoryHints();
     $("productFormTitle").textContent = "Novo produto";
     $("btnSaveProduct").textContent = "Salvar produto";
   }
@@ -3404,10 +3638,15 @@
     if($("prPrice").value === "" || num($("prPrice").value) < 0){
       toast("Informe o preço de venda do produto."); $("prPrice").focus(); return;
     }
+    var isServiceCat = $("prCategory").value === "Serviço (tela + mão de obra)";
     var data = {name:name, category:$("prCategory").value, sku:$("prSku").value.trim(),
       cost:num($("prCost").value), price:num($("prPrice").value),
-      stock:Math.max(0, Math.round(num($("prStock").value))),
-      minStock:Math.max(0, Math.round(num($("prMinStock").value))),
+      /* serviço (tela + mão de obra): estoque opcional, sem alerta */
+      stock:isServiceCat
+        ? ($("prStock").value === "" ? null : Math.max(0, Math.round(num($("prStock").value))))
+        : Math.max(0, Math.round(num($("prStock").value))),
+      minStock:isServiceCat ? null : Math.max(0, Math.round(num($("prMinStock").value))),
+      controlStock:!isServiceCat,
       description:$("prDescription").value.trim()};
     if(editingProductId){
       var p = findProduct(editingProductId);
@@ -3427,8 +3666,10 @@
     $("prName").value = p.name || ""; $("prCategory").value = p.category || "Acessório";
     $("prSku").value = p.sku || ""; $("prCost").value = p.cost || "";
     $("prPrice").value = p.price == null ? "" : p.price;
-    $("prStock").value = num(p.stock); $("prMinStock").value = num(p.minStock);
+    $("prStock").value = p.stock == null ? "" : num(p.stock);
+    $("prMinStock").value = p.minStock == null ? 2 : num(p.minStock);
     $("prDescription").value = p.description || "";
+    applyProductCategoryHints();
     $("productFormTitle").textContent = "Editar produto";
     $("btnSaveProduct").textContent = "Salvar alterações";
     switchTab("produtos"); $("prName").focus();
@@ -3566,7 +3807,8 @@
   function restockSale(v){
     (v.items || []).forEach(function(i){
       var p = findProduct(i.productId);
-      if(p) p.stock = num(p.stock) + num(i.qty || 1);
+      if(p && p.category !== "Serviço (tela + mão de obra)")
+        p.stock = num(p.stock) + num(i.qty || 1);
     });
   }
   $("saleForm").addEventListener("submit", function(ev){
@@ -3581,7 +3823,8 @@
     items.forEach(function(i){ need[i.productId] = (need[i.productId] || 0) + i.qty; });
     Object.keys(need).forEach(function(id){
       var p = findProduct(id);
-      if(p && need[id] > num(p.stock)) problem = p.name + " tem só " + num(p.stock) + " em estoque.";
+      if(p && p.category !== "Serviço (tela + mão de obra)" && need[id] > num(p.stock))
+        problem = p.name + " tem só " + num(p.stock) + " em estoque.";
     });
     if(problem){ toast(problem); return; }
     var subtotal = items.reduce(function(s2,i){ return s2 + i.qty * i.value; }, 0);
@@ -3601,7 +3844,8 @@
       fiado:fiado, receivedAt: fiado ? "" : ($("saleDate").value || todayISO())};
     items.forEach(function(i){
       var p = findProduct(i.productId);
-      if(p) p.stock = Math.max(0, num(p.stock) - i.qty);
+      if(p && p.category !== "Serviço (tela + mão de obra)")
+        p.stock = Math.max(0, num(p.stock) - i.qty);
     });
     state.sales.push(sale);
     markDirty(); resetSaleForm(); renderOrders();
@@ -5181,7 +5425,7 @@
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
     fillCompanyForm(); resetForm(); resetClientForm(); resetProductForm(); resetSaleForm();
     fillFinanceForm();
-    renderOrders(); renderQuoteInfo();
+    renderOrders(); renderQuoteInfo(); syncDeliveryAlerts();
   }
   function pushCloud(){
     if(!cloudSession || !cloudReady) return Promise.resolve(false);
@@ -5431,6 +5675,7 @@
   setReportPreset("mes");
   renderOrders();
   renderQuoteInfo();
+  syncDeliveryAlerts();
   persistNow();
   var openedQuiz = checkQuoteLink();
   initCloud(openedQuiz);
