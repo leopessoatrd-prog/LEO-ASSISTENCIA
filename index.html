@@ -463,8 +463,19 @@
   .selected-client .who b{overflow-wrap:anywhere}
   .selected-client .who span{display:block;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
   .selected-client .row{flex:0 0 auto}
-  .os-inline-box{margin-top:14px;margin-bottom:0}
-  .os-inline-box h4{margin:0 0 4px;font-size:1rem}
+  .os-inline-box{margin-top:14px;margin-bottom:0;scroll-margin-top:14px;
+    border:1.5px solid color-mix(in srgb,var(--accent) 65%,transparent);
+    background:color-mix(in srgb,var(--accent) 7%,var(--panel));
+    animation:inlineBoxIn .28s cubic-bezier(.22,1,.36,1) both}
+  .os-inline-box h4{margin:0 0 4px;font-size:1.05rem}
+  @keyframes inlineBoxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .just-selected{animation:justSelected 1.8s ease-out both}
+  @keyframes justSelected{
+    0%,55%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 75%,transparent)}
+    100%{box-shadow:0 0 0 0 transparent}}
+  @media (prefers-reduced-motion:reduce){
+    .os-inline-box,.just-selected{animation:none}
+  }
   /* Nova OS: um ou mais serviços, cada um com valor e custo interno */
   .os-service-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(118px,1fr) minmax(118px,1fr) auto;
     gap:12px;align-items:end;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;
@@ -575,18 +586,27 @@
     display:grid;grid-template-columns:1fr 1fr;
   }
   .order-actions select{
-    grid-column:1/-1;width:100%;min-width:0;min-height:36px;
+    grid-column:1/-1;order:-3;width:100%;min-width:0;min-height:36px;
     padding:5px 8px;font-size:.84rem;font-weight:650;border-radius:9px;
   }
+  /* prévia da impressão: faixa inteira do cartão, logo abaixo do status,
+     para ver como a OS sai antes de baixar o PDF */
+  .order-actions .btn.preview{
+    grid-column:1/-1;order:-1;font-weight:750;
+    border-color:color-mix(in srgb,var(--accent) 65%,transparent);
+    background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+  }
+  .order-actions .btn.preview .preview-short{display:none}
   .order-actions .btn{
     width:100%;min-width:0;min-height:36px;padding:5px 6px;
     font-size:.84rem;border-radius:9px;gap:5px;white-space:nowrap;
   }
   .order-actions .btn svg{width:15px;height:15px}
   .order-actions .btn span{overflow:hidden;text-overflow:ellipsis}
-  .order-actions .btn.receive{grid-column:1/-1;background:var(--good);border-color:var(--good);color:#fff;font-weight:750}
+  .order-actions .btn.receive{grid-column:1/-1;order:-2;background:var(--good);border-color:var(--good);color:#fff;font-weight:750}
   @media (min-width:960px){
-    /* computador: as 4 ações numa linha só, cartão ainda mais baixo */
+    /* computador: prévia em faixa inteira e as outras 4 ações numa linha,
+       sem cortar os rótulos dos botões */
     .order-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
     .order-actions .btn{font-size:.76rem;padding:5px 2px;gap:3px}
     .order-actions .btn svg{width:14px;height:14px}
@@ -631,6 +651,9 @@
     .order-actions .btn svg{width:17px;height:17px}
     .order-actions .btn span{display:none}
     .order-actions .btn.receive span{display:inline;font-size:.74rem}
+    .order-actions .btn.preview{min-height:40px;white-space:normal;line-height:1.15;padding:5px 4px}
+    .order-actions .btn.preview svg{width:16px;height:16px}
+    .order-actions .btn.preview .preview-long{display:inline;font-size:.74rem;overflow:visible;text-overflow:clip}
     .order-group-title{font-size:.88rem}
     .legend-chip{font-size:.78rem;padding:6px 10px;min-height:34px}
   }
@@ -942,7 +965,7 @@
     <h2>Bancada de serviços</h2>
     <details class="fold" id="bancadaFold">
       <summary><span>Como funciona a Bancada<span class="fold-sub">Toque para ver a explicação</span></span><span class="chev" aria-hidden="true">▸</span></summary>
-    <p class="hint">Cada serviço é um cartão colorido pelo estado — <b>vermelho = atrasado</b>, laranja = aguardando peça, verde = pronto/entregue — sempre <b>3 lado a lado</b>. Toque num cartão para abrir a OS. O botão <b>PDF</b> baixa a OS em PDF e o <b>WhatsApp</b> envia esse PDF ao cliente (no celular abre o compartilhamento; no computador baixa o PDF e abre a conversa para você anexar). Ao marcar <b>Entregue</b>, o serviço já consta como <b>recebido</b> e entra no faturamento — só fica <b>a receber</b> se você marcar <b>Fiado</b> na OS (aí aparece o botão <b>Marcar como recebido</b> no cartão). Venda feita também já nasce recebida; fiado só quando você escolher na venda.</p>
+    <p class="hint">Cada serviço é um cartão colorido pelo estado — <b>vermelho = atrasado</b>, laranja = aguardando peça, verde = pronto/entregue — sempre <b>3 lado a lado</b>. Toque num cartão para abrir a OS. O botão <b>Visualizar impressão</b> mostra como a OS vai sair, para conferir antes de baixar; o botão <b>PDF</b> baixa a OS em PDF e o <b>WhatsApp</b> envia esse PDF ao cliente (no celular abre o compartilhamento; no computador baixa o PDF e abre a conversa para você anexar). Ao marcar <b>Entregue</b>, o serviço já consta como <b>recebido</b> e entra no faturamento — só fica <b>a receber</b> se você marcar <b>Fiado</b> na OS (aí aparece o botão <b>Marcar como recebido</b> no cartão). Venda feita também já nasce recebida; fiado só quando você escolher na venda.</p>
     </details>
     <div class="stats">
       <div class="stat"><div class="num" id="statOpen">0</div><div class="lbl">OS abertas na bancada</div></div>
@@ -992,14 +1015,14 @@
           <div class="field"><label for="fClientSearch">Pesquisar cliente</label>
             <input type="text" id="fClientSearch" placeholder="Digite nome, WhatsApp, cidade, endereço…" autocomplete="off" />
           </div>
-          <button class="btn primary" type="button" id="btnOsNewClient">+ Novo cliente</button>
+          <button class="btn primary" type="button" id="btnOsNewClient" aria-expanded="false" aria-controls="osNewClientBox">+ Novo cliente</button>
         </div>
         <div class="client-results" id="osClientResults"></div>
       </div>
       <div class="selected-client empty" id="osClientSummary" aria-live="polite"></div>
       <div class="form-box os-inline-box" id="osNewClientBox" hidden>
-        <h4 id="osNewClientTitle">Novo cliente</h4>
-        <p class="hint">Ao salvar, o cliente entra na <b>lista de clientes</b> e já fica selecionado nesta OS.</p>
+        <h4 id="osNewClientTitle">Cadastrar novo cliente</h4>
+        <p class="hint">Preencha os dados do cliente e toque em <b>Salvar e selecionar cliente</b>: ele entra na <b>lista de clientes</b>, fica <b>selecionado nesta OS</b> e aparece logo abaixo da barra de pesquisa.</p>
         <div class="grid">
           <div class="field span2"><label for="fClient">Nome do cliente *</label><input type="text" id="fClient" placeholder="Ex.: Maria Silva" autocomplete="off" /></div>
           <div class="field"><label for="fPhone">WhatsApp * <span class="sub">(com DDD)</span></label><input type="tel" id="fPhone" placeholder="(99) 99999-9999" autocomplete="off" /></div>
@@ -1008,7 +1031,7 @@
           <div class="field span2"><label for="fAddress">Endereço do cliente <span class="sub">(opcional — fica salvo no cadastro do cliente)</span></label><input type="text" id="fAddress" placeholder="Rua, número, bairro" autocomplete="off" /></div>
         </div>
         <div class="form-actions">
-          <button class="btn primary" type="button" id="btnOsSaveClient">Salvar cliente</button>
+          <button class="btn primary" type="button" id="btnOsSaveClient">Salvar e selecionar cliente</button>
           <button class="btn" type="button" id="btnOsCancelClient">Cancelar</button>
         </div>
       </div>
@@ -1066,15 +1089,15 @@
       </div>
 
       <h3>Serviços — peça já com mão de obra</h3>
-      <p class="hint">Escolha o serviço cadastrado em <b>Produtos</b> (ex.: “Tela Galaxy A54 já instalada”) que o valor entra sozinho na OS — dá para <b>alterar o valor</b> aqui mesmo. Precisa de mais de um? Toque em <b>+ Adicionar outro serviço</b>. Não achou na lista? Toque em <b>+ Cadastrar novo serviço</b>: ao salvar, ele entra na <b>lista de serviços cadastrados</b> e já entra nesta OS.</p>
+      <p class="hint">Escolha o serviço cadastrado em <b>Produtos</b> (ex.: “Tela Galaxy A54 já instalada”) que o valor entra sozinho na OS — dá para <b>alterar o valor</b> aqui mesmo. Precisa de mais de um? Toque em <b>+ Adicionar outro serviço</b>. Não achou na lista? Toque em <b>+ Cadastrar novo serviço</b>: abre logo abaixo o formulário para preencher os dados e salvar — ao salvar, ele entra na <b>lista de serviços cadastrados</b>, fica <b>selecionado nesta OS</b> e aparece na linha do serviço.</p>
       <div id="osServiceItems"></div>
       <div class="row service-actions">
         <button class="btn" type="button" id="btnAddOsService">+ Adicionar outro serviço</button>
-        <button class="btn primary" type="button" id="btnOsNewService">+ Cadastrar novo serviço</button>
+        <button class="btn primary" type="button" id="btnOsNewService" aria-expanded="false" aria-controls="osNewServiceBox">+ Cadastrar novo serviço</button>
       </div>
       <div class="form-box os-inline-box" id="osNewServiceBox" hidden>
-        <h4>Novo serviço</h4>
-        <p class="hint">Ao salvar, o serviço entra em <b>Produtos › Serviços</b> (organizado por tipo e marca) e já entra nesta OS com o valor preenchido.</p>
+        <h4>Cadastrar novo serviço</h4>
+        <p class="hint">Preencha os dados do serviço e toque em <b>Salvar serviço e adicionar na OS</b>: ele entra em <b>Produtos › Serviços</b> (organizado por tipo e marca) e já fica <b>selecionado nesta OS</b>, com o valor preenchido.</p>
         <div class="grid">
           <div class="field span2"><label for="nsName">Nome do serviço <span class="sub">(se deixar vazio, monto pelo tipo + marca + modelo)</span></label>
             <input type="text" id="nsName" placeholder="Ex.: Troca de tela Samsung Galaxy A54" autocomplete="off" /></div>
@@ -1577,7 +1600,7 @@
 <div class="overlay" id="docModal" role="dialog" aria-modal="true" aria-label="Documento da ordem de serviço">
   <div class="sheet">
     <div class="doc-toolbar">
-      <p id="docToolbarText">Confira o documento. Baixe em PDF ou envie o PDF direto no WhatsApp do cliente.</p>
+      <p id="docToolbarText">Prévia da impressão: confira como vai ficar e, se estiver certo, baixe em PDF ou envie o PDF no WhatsApp do cliente.</p>
       <div class="row">
         <button class="btn whats small" id="btnWhatsDoc" type="button" hidden>Enviar PDF no WhatsApp</button>
         <button class="btn primary small" id="btnDownloadDoc" type="button">Baixar PDF</button>
@@ -1680,6 +1703,7 @@
     whats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>',
     pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>',
     edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
     trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
   };
 
@@ -2588,6 +2612,9 @@
             : "") +
           '<button class="btn whats" type="button" data-action="whats" data-id="' + esc(o.id) +
             '" title="Enviar o PDF da ' + osLabel + ' no WhatsApp do cliente" aria-label="Enviar PDF da ' + osLabel + ' no WhatsApp">' + ACTION_ICONS.whats + "<span>Whats</span></button>" +
+          '<button class="btn preview" type="button" data-action="preview" data-id="' + esc(o.id) +
+            '" title="Visualizar a impressão da ' + osLabel + ' antes de baixar o PDF" aria-label="Visualizar impressão da ' + osLabel + '">' + ACTION_ICONS.eye +
+            '<span class="preview-long">Visualizar impressão</span><span class="preview-short">Prévia</span></button>' +
           '<button class="btn" type="button" data-action="doc" data-id="' + esc(o.id) +
             '" title="Baixar a ' + osLabel + ' em PDF" aria-label="Baixar PDF da ' + osLabel + '">' + ACTION_ICONS.pdf + "<span>PDF</span></button>" +
           '<button class="btn" type="button" data-action="edit" data-id="' + esc(o.id) +
@@ -2627,6 +2654,7 @@
       toast("OS-" + String(o.number).padStart(4,"0") + " marcada como recebida: " +
         money(totals(o).total) + ". Recebido no mês: " + money(monthBilling()) + ".");
     }
+    else if(action === "preview") openDoc(o);
     else if(action === "edit") startEdit(o);
     else if(action === "doc") downloadOsPdf(o);
     else if(action === "whats") sendWhats(o);
@@ -2894,6 +2922,7 @@
     $("fEmail").value = c.email || ""; $("fDoc").value = c.doc || "";
     $("fAddress").value = c.address || "";
     $("osNewClientBox").hidden = true;
+    $("btnOsNewClient").setAttribute("aria-expanded", "false");
     osClientEditingId = null; osClientSnapshot = null;
     renderOsClientSummary();
     renderOsClientResults();
@@ -2969,16 +2998,20 @@
       osClientEditingId = null;
       $("fClient").value = ""; $("fPhone").value = "";
       $("fEmail").value = ""; $("fDoc").value = ""; $("fAddress").value = "";
-      $("osNewClientTitle").textContent = "Novo cliente";
-      $("btnOsSaveClient").textContent = "Salvar cliente";
+      $("osNewClientTitle").textContent = "Cadastrar novo cliente";
+      $("btnOsSaveClient").textContent = "Salvar e selecionar cliente";
     }
+    /* abre logo o formulário de dados do cliente, em destaque, já com o
+       cursor no nome — ao salvar, ele fica selecionado e aparece abaixo */
     $("osNewClientBox").hidden = false;
-    $("osNewClientBox").scrollIntoView({behavior:"smooth", block:"center"});
-    $("fClient").focus();
+    $("btnOsNewClient").setAttribute("aria-expanded", "true");
+    $("osNewClientBox").scrollIntoView({behavior:"smooth", block:"start"});
+    $("fClient").focus({preventScroll:true});
   }
   $("btnOsNewClient").addEventListener("click", function(){ openOsClientBox(false); });
   $("btnOsCancelClient").addEventListener("click", function(){
     $("osNewClientBox").hidden = true;
+    $("btnOsNewClient").setAttribute("aria-expanded", "false");
     restoreOsClientSnapshot(osClientSnapshot);
     osClientEditingId = null; osClientSnapshot = null;
   });
@@ -3009,11 +3042,17 @@
     if(!saved) return;
     var wasEditing = !!osClientEditingId;
     $("osNewClientBox").hidden = true;
+    $("btnOsNewClient").setAttribute("aria-expanded", "false");
     osClientEditingId = null; osClientSnapshot = null;
     markDirty();
     renderOrders(); /* atualiza lista de clientes, contadores e a pesquisa da OS */
     selectOsClient(saved, false);
     clearOsClientSearch();
+    /* mostra o cliente já selecionado, logo abaixo da barra de pesquisa */
+    var clientSummary = $("osClientSummary");
+    clientSummary.classList.add("just-selected");
+    setTimeout(function(){ clientSummary.classList.remove("just-selected"); }, 1900);
+    clientSummary.scrollIntoView({behavior:"smooth", block:"center"});
     toast(wasEditing
       ? "Cliente " + saved.name + " atualizado e selecionado nesta OS."
       : existed
@@ -3183,12 +3222,16 @@
       var brand = canonicalName(allProductBrands(), currentBrand());
       if(allProductBrands().indexOf(brand) !== -1) $("nsBrand").value = brand;
     }
+    /* abre logo o formulário de dados do serviço, em destaque, já com o
+       cursor no nome — ao salvar, ele fica selecionado na linha da OS */
     $("osNewServiceBox").hidden = false;
-    $("osNewServiceBox").scrollIntoView({behavior:"smooth", block:"center"});
-    $("nsName").focus();
+    $("btnOsNewService").setAttribute("aria-expanded", "true");
+    $("osNewServiceBox").scrollIntoView({behavior:"smooth", block:"start"});
+    $("nsName").focus({preventScroll:true});
   }
   function closeOsNewService(revertRow){
     $("osNewServiceBox").hidden = true;
+    $("btnOsNewService").setAttribute("aria-expanded", "false");
     if(revertRow && pendingServiceRow){
       var sel = pendingServiceRow.querySelector(".os-service-select");
       if(sel.value === "__new__") sel.value = sel.dataset.prev || "";
@@ -3292,6 +3335,7 @@
       ? pendingServiceRow : (osServiceRows()[0] || addOsServiceRow());
     pendingServiceRow = null;
     $("osNewServiceBox").hidden = true;
+    $("btnOsNewService").setAttribute("aria-expanded", "false");
     ["nsName","nsModel","nsTypeNew","nsBrandNew","nsCost","nsPrice"].forEach(function(id){
       $(id).value = "";
     });
@@ -3300,6 +3344,9 @@
     markDirty();
     renderOrders(); /* serviço já aparece em Produtos e nas listas da OS */
     setOsServiceRowProduct(target, saved, false);
+    /* mostra a linha com o serviço já selecionado nesta OS */
+    target.classList.add("just-selected");
+    setTimeout(function(){ target.classList.remove("just-selected"); }, 1900);
     target.scrollIntoView({behavior:"smooth", block:"center"});
     toast((existing ? "Serviço já existia, atualizei o cadastro: " : "Serviço cadastrado: ") +
       saved.name + " — " + money(num(saved.price)) +
@@ -3334,6 +3381,7 @@
     osSelectedClientId = "";
     clearOsClientSearch();
     $("osNewClientBox").hidden = true;
+    $("btnOsNewClient").setAttribute("aria-expanded", "false");
     osClientEditingId = null; osClientSnapshot = null;
     renderOsClientSummary();
     $("fType").value = "Celular"; applyTypeHints();
@@ -3342,6 +3390,7 @@
     $("osServiceItems").innerHTML = "";
     addOsServiceRow();
     $("osNewServiceBox").hidden = true;
+    $("btnOsNewService").setAttribute("aria-expanded", "false");
     pendingServiceRow = null;
     $("fFreight").value = "";
     $("fStatus").value = "Recebido"; $("fPriority").value = "Normal";
@@ -3368,6 +3417,7 @@
     }
     clearOsClientSearch();
     $("osNewClientBox").hidden = true;
+    $("btnOsNewClient").setAttribute("aria-expanded", "false");
     osClientEditingId = null; osClientSnapshot = null;
     renderOsClientSummary();
     $("fType").value = o.type || "Celular"; applyTypeHints();
@@ -3381,6 +3431,7 @@
     $("fService").value = o.service || "";
     $("osServiceItems").innerHTML = "";
     $("osNewServiceBox").hidden = true;
+    $("btnOsNewService").setAttribute("aria-expanded", "false");
     pendingServiceRow = null;
     var svcItems = orderServiceItems(o);
     if(svcItems.length){
@@ -4083,6 +4134,7 @@
   var docTitleText = "";
   function openGenericDoc(html, filename, title){
     currentDocOrder = null;
+    $("docModal").setAttribute("aria-label", "Prévia do documento");
     docFileName = filename; docTitleText = title;
     $("printDoc").innerHTML = html;
     $("btnWhatsDoc").hidden = true;
@@ -4098,7 +4150,11 @@
     $("printDoc").innerHTML = buildDoc(o);
     $("btnWhatsDoc").hidden = false;
     $("btnDownloadDoc").textContent = "Baixar PDF da OS";
-    $("docToolbarText").textContent = "Confira o documento da OS. Baixe em PDF ou envie o PDF direto no WhatsApp do cliente.";
+    $("docModal").setAttribute("aria-label",
+      "Prévia da impressão da OS-" + String(o.number).padStart(4,"0"));
+    $("docToolbarText").textContent = "Prévia da impressão da OS-" +
+      String(o.number).padStart(4,"0") +
+      " — é assim que ela vai sair no PDF. Confira os dados e, se estiver certo, toque em Baixar PDF (ou envie no WhatsApp do cliente).";
     $("docModal").classList.add("open");
     $("docModal").scrollTop = 0;
   }
