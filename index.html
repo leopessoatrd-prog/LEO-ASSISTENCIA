@@ -441,15 +441,19 @@
   .pattern-info{color:var(--muted);font-size:.93rem;line-height:1.55;max-width:320px}
   .pattern-info b{color:var(--ink)}
   .service-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px}
-  /* Nova OS: cliente cadastrado com pesquisa + botão de novo cliente */
+  /* Nova OS: barra de pesquisa de clientes sempre visível, com os
+     clientes embaixo e o botão "+ Novo cliente" do lado da barra */
   .client-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
-  .client-search-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel-2)}
+  .client-picker .btn{white-space:nowrap}
+  .client-search-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel-2)}
   .client-results{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:264px;overflow-y:auto}
   .client-result{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;text-align:left;width:100%;
     border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:10px 12px;min-height:44px}
   .client-result:hover,.client-result:focus-visible{border-color:var(--accent)}
   .client-result b{overflow-wrap:anywhere}
   .client-result span{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+  .client-result.selected{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--panel))}
+  .client-result .sel-tag{color:var(--good);font-weight:750}
   .client-results-empty{color:var(--muted);font-size:.92rem;padding:6px 2px;line-height:1.5}
   .selected-client{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
     margin-top:12px;border:1px solid color-mix(in srgb,var(--good) 45%,transparent);border-radius:14px;
@@ -467,8 +471,8 @@
     padding:14px;background:var(--panel-2)}
   .service-actions{margin-top:2px}
   @media (max-width:640px){
-    .client-picker{grid-template-columns:1fr}
-    .client-picker .btn{width:100%}
+    .client-picker{gap:8px}
+    .client-picker .btn{padding:10px 12px}
     .os-service-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     .os-service-row .svc-select-field{grid-column:1/-1}
     .os-service-row .btn{grid-column:1/-1}
@@ -980,18 +984,15 @@
   <!-- ================= NOVA / EDITAR OS ================= -->
   <section class="panel" id="tab-os" role="tabpanel" hidden>
     <h2 id="formTitle">Nova ordem de serviço</h2>
-    <p class="hint">Escolha o cliente cadastrado — ao tocar na lista abre também a <b>pesquisa de clientes</b> — ou toque em <b>+ Novo cliente</b> para cadastrar na hora: ele já entra na lista de clientes e fica selecionado nesta OS. Diagnóstico, serviços e valores podem ser completados depois, editando a OS na bancada.</p>
+    <p class="hint">Pesquise o cliente na barra abaixo e toque no nome dele na lista — ou toque em <b>+ Novo cliente</b>, do lado da pesquisa, para cadastrar na hora: ele já entra na lista de clientes e fica selecionado nesta OS. Diagnóstico, serviços e valores podem ser completados depois, editando a OS na bancada.</p>
     <form id="osForm" novalidate>
       <h3>Cliente</h3>
-      <div class="client-picker">
-        <div class="field"><label for="fClientSelect">Cliente cadastrado <span class="sub">(toque para escolher — abre também a pesquisa)</span></label>
-          <select id="fClientSelect"><option value="">Selecione o cliente cadastrado</option></select>
-        </div>
-        <button class="btn primary" type="button" id="btnOsNewClient">+ Novo cliente</button>
-      </div>
-      <div class="client-search-box" id="osClientSearchBox" hidden>
-        <div class="field"><label for="fClientSearch">Pesquisar cliente</label>
-          <input type="text" id="fClientSearch" placeholder="Digite nome, WhatsApp, cidade, endereço…" autocomplete="off" />
+      <div class="client-search-box" id="osClientSearchBox">
+        <div class="client-picker">
+          <div class="field"><label for="fClientSearch">Pesquisar cliente</label>
+            <input type="text" id="fClientSearch" placeholder="Digite nome, WhatsApp, cidade, endereço…" autocomplete="off" />
+          </div>
+          <button class="btn primary" type="button" id="btnOsNewClient">+ Novo cliente</button>
         </div>
         <div class="client-results" id="osClientResults"></div>
       </div>
@@ -2842,16 +2843,18 @@
     applyTypeHints(); fillBrandOptions(""); fillModelOptions("");
   });
 
-  /* ---------- cliente da OS: lista com pesquisa + botão Novo cliente ----------
-     Os dados do cliente não ficam mais abertos na tela: escolhe na lista
-     (ao tocar nela abre a barra de pesquisa) ou cadastra pelo botão
-     "+ Novo cliente" — ao salvar, ele entra na lista de clientes e já
-     fica selecionado nesta OS. Os campos fClient/fPhone/... continuam
-     existindo dentro da caixinha de cadastro e guardam o cliente da OS. */
+  /* ---------- cliente da OS: barra de pesquisa + botão Novo cliente ----------
+     Sem menu encolhido: a barra de pesquisa fica sempre visível, com os
+     clientes embaixo — toca no nome para selecionar — e o botão
+     "+ Novo cliente" fica do lado da barra. Ao salvar um cliente novo,
+     ele entra na lista de clientes e já fica selecionado nesta OS.
+     Os campos fClient/fPhone/... continuam existindo dentro da
+     caixinha de cadastro e guardam o cliente da OS. */
+  var osSelectedClientId = "";
   var osClientEditingId = null;
   var osClientSnapshot = null;
   function osClientSnapshotNow(){
-    return { select: $("fClientSelect").value, client: $("fClient").value,
+    return { clientId: osSelectedClientId, client: $("fClient").value,
       phone: $("fPhone").value, email: $("fEmail").value, doc: $("fDoc").value,
       address: $("fAddress").value };
   }
@@ -2860,9 +2863,9 @@
     $("fClient").value = snap.client; $("fPhone").value = snap.phone;
     $("fEmail").value = snap.email; $("fDoc").value = snap.doc;
     $("fAddress").value = snap.address;
-    $("fClientSelect").value = snap.select;
-    if($("fClientSelect").value !== snap.select) $("fClientSelect").value = "";
+    osSelectedClientId = snap.clientId && findClient(snap.clientId) ? snap.clientId : "";
     renderOsClientSummary();
+    renderOsClientResults();
   }
   function renderOsClientSummary(){
     var box = $("osClientSummary");
@@ -2870,7 +2873,7 @@
     var name = $("fClient").value.trim(), phone = $("fPhone").value.trim();
     if(!name && !phone){
       box.className = "selected-client empty";
-      box.innerHTML = '<div class="who">Nenhum cliente selecionado ainda. Escolha um cliente cadastrado na lista acima, pesquise pelo nome/WhatsApp ou toque em <b>+ Novo cliente</b>.</div>' +
+      box.innerHTML = '<div class="who">Nenhum cliente selecionado ainda. Pesquise na barra acima e toque no nome do cliente na lista, ou toque em <b>+ Novo cliente</b>, do lado da pesquisa.</div>' +
         '<div class="row"><button class="btn small" type="button" id="btnOsSearchClient">Pesquisar cliente</button></div>';
       return;
     }
@@ -2886,20 +2889,15 @@
   }
   function selectOsClient(c, announce){
     if(!c) return;
-    $("fClientSelect").value = c.id;
+    osSelectedClientId = c.id;
     $("fClient").value = c.name || ""; $("fPhone").value = c.phone || "";
     $("fEmail").value = c.email || ""; $("fDoc").value = c.doc || "";
     $("fAddress").value = c.address || "";
     $("osNewClientBox").hidden = true;
     osClientEditingId = null; osClientSnapshot = null;
     renderOsClientSummary();
+    renderOsClientResults();
     if(announce) toast("Cliente " + c.name + " selecionado nesta OS.");
-  }
-  function clearOsClient(){
-    $("fClientSelect").value = "";
-    $("fClient").value = ""; $("fPhone").value = "";
-    $("fEmail").value = ""; $("fDoc").value = ""; $("fAddress").value = "";
-    renderOsClientSummary();
   }
   function renderOsClientResults(){
     var box = $("osClientResults");
@@ -2924,43 +2922,43 @@
     }
     box.innerHTML = list.slice(0, 80).map(function(c){
       var meta = [c.phone, c.city, c.address, c.email].filter(Boolean).join(" · ");
-      return '<button class="client-result" type="button" data-os-client="' + esc(c.id) + '">' +
+      var selected = !!osSelectedClientId && String(c.id) === String(osSelectedClientId);
+      return '<button class="client-result' + (selected ? " selected" : "") +
+        '" type="button" aria-pressed="' + (selected ? "true" : "false") +
+        '" data-os-client="' + esc(c.id) + '">' +
         "<b>" + esc(c.name || "Cliente sem nome") + "</b>" +
-        (meta ? "<span>" + esc(meta) + "</span>" : "") + "</button>";
+        (meta ? "<span>" + esc(meta) + "</span>" : "") +
+        (selected ? '<span class="sel-tag">Selecionado nesta OS</span>' : "") + "</button>";
     }).join("") + (list.length > 80
       ? '<div class="client-results-empty">Mostrando os 80 primeiros — refine a pesquisa para achar mais rápido.</div>' : "");
   }
-  function openOsClientSearch(focusInput){
-    $("osClientSearchBox").hidden = false;
+  /* a barra de pesquisa fica sempre visível, com os clientes embaixo:
+     focar leva até ela e limpar só apaga o texto pesquisado, voltando
+     a mostrar todos os clientes */
+  function focusOsClientSearch(){
     renderOsClientResults();
-    if(focusInput) $("fClientSearch").focus();
+    $("osClientSearchBox").scrollIntoView({behavior:"smooth", block:"center"});
+    $("fClientSearch").focus({preventScroll:true});
   }
-  function closeOsClientSearch(){
-    $("osClientSearchBox").hidden = true;
+  function clearOsClientSearch(){
     $("fClientSearch").value = "";
+    renderOsClientResults();
   }
-  /* tocar na lista de clientes cadastrados mostra também a pesquisa */
-  $("fClientSelect").addEventListener("click", function(){ openOsClientSearch(false); });
-  $("fClientSelect").addEventListener("change", function(){
-    var c = findClient($("fClientSelect").value);
-    if(c){ selectOsClient(c, true); closeOsClientSearch(); }
-    else clearOsClient();
-  });
   $("fClientSearch").addEventListener("input", renderOsClientResults);
   $("osClientResults").addEventListener("click", function(ev){
     var btn = ev.target.closest("[data-os-client]");
     if(!btn) return;
     var c = findClient(btn.getAttribute("data-os-client"));
-    if(c){ selectOsClient(c, true); closeOsClientSearch(); }
+    if(c){ selectOsClient(c, true); clearOsClientSearch(); }
   });
   $("osClientSummary").addEventListener("click", function(ev){
-    if(ev.target.closest("#btnOsSearchClient")) openOsClientSearch(true);
+    if(ev.target.closest("#btnOsSearchClient")) focusOsClientSearch();
     else if(ev.target.closest("#btnOsEditClient")) openOsClientBox(true);
   });
   function openOsClientBox(editing){
     osClientSnapshot = osClientSnapshotNow();
     if(editing){
-      var c = findClient($("fClientSelect").value) ||
+      var c = findClient(osSelectedClientId) ||
         state.clients.filter(function(x){
           return digitsOf(x.phone) && digitsOf(x.phone) === digitsOf($("fPhone").value);
         })[0];
@@ -3013,9 +3011,9 @@
     $("osNewClientBox").hidden = true;
     osClientEditingId = null; osClientSnapshot = null;
     markDirty();
-    renderOrders(); /* atualiza lista de clientes, contadores e as listas de seleção */
+    renderOrders(); /* atualiza lista de clientes, contadores e a pesquisa da OS */
     selectOsClient(saved, false);
-    closeOsClientSearch();
+    clearOsClientSearch();
     toast(wasEditing
       ? "Cliente " + saved.name + " atualizado e selecionado nesta OS."
       : existed
@@ -3333,8 +3331,8 @@
   function resetForm(){
     editingId = null;
     $("osForm").reset();
-    if($("fClientSelect")) $("fClientSelect").value = "";
-    closeOsClientSearch();
+    osSelectedClientId = "";
+    clearOsClientSearch();
     $("osNewClientBox").hidden = true;
     osClientEditingId = null; osClientSnapshot = null;
     renderOsClientSummary();
@@ -3355,20 +3353,20 @@
     $("btnSaveOrder").textContent = "Salvar OS";
     recalcForm();
   }
-  function startNew(){ resetForm(); switchTab("os"); $("fClientSelect").focus(); }
+  function startNew(){ resetForm(); switchTab("os"); $("fClientSearch").focus(); }
   function startEdit(o){
     editingId = o.id;
     $("fClient").value = o.client || ""; $("fPhone").value = o.phone || "";
     $("fEmail").value = o.email || ""; $("fDoc").value = o.doc || "";
     $("fAddress").value = orderClientAddress(o);
-    fillClientSelects(); $("fClientSelect").value = o.clientId || "";
-    if(!$("fClientSelect").value && o.phone){
+    osSelectedClientId = o.clientId || "";
+    if(!osSelectedClientId && o.phone){
       var byPhone = state.clients.filter(function(c){
         return digitsOf(c.phone) && digitsOf(c.phone) === digitsOf(o.phone);
       })[0];
-      if(byPhone) $("fClientSelect").value = byPhone.id;
+      if(byPhone) osSelectedClientId = byPhone.id;
     }
-    closeOsClientSearch();
+    clearOsClientSearch();
     $("osNewClientBox").hidden = true;
     osClientEditingId = null; osClientSnapshot = null;
     renderOsClientSummary();
@@ -3446,8 +3444,8 @@
     var client = $("fClient").value.trim(), phone = $("fPhone").value.trim();
     var brand = currentBrand(), model = currentModel(), defect = $("fDefect").value.trim();
     if(!client){
-      toast("Selecione um cliente cadastrado ou toque em + Novo cliente.");
-      openOsClientSearch(true);
+      toast("Pesquise e toque no cliente na lista — ou toque em + Novo cliente.");
+      focusOsClientSearch();
       return;
     }
     if(phone.replace(/\D/g,"").length < 10){
@@ -4404,8 +4402,7 @@
     }).map(function(c){
       return '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.phone ? " — " + esc(c.phone) : "") + "</option>";
     }).join("");
-    [["fClientSelect", "Selecione o cliente cadastrado"],
-     ["saleClientSelect", "Cliente avulso — preencher abaixo"]].forEach(function(pair){
+    [["saleClientSelect", "Cliente avulso — preencher abaixo"]].forEach(function(pair){
       var sel = $(pair[0]);
       if(!sel) return;
       var current = sel.value;
@@ -4413,7 +4410,8 @@
       sel.value = current;
       if(sel.value !== current) sel.value = "";
     });
-    if($("osClientSearchBox") && !$("osClientSearchBox").hidden) renderOsClientResults();
+    /* a pesquisa de clientes da Nova OS fica sempre visível: atualiza a lista */
+    if($("osClientResults")) renderOsClientResults();
   }
   $("saleClientSelect").addEventListener("change", function(){
     var c = findClient($("saleClientSelect").value);
